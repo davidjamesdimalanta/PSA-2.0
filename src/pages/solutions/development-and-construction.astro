@@ -1,0 +1,25 @@
+---
+/**
+ * Solutions — Development & Construction Stage (`/solutions/development-and-construction`).
+ * Loads product primitives + Development 3D mine-track styles only.
+ */
+import WebflowPageLayout from '../../layouts/WebflowPageLayout.astro';
+import '../../styles/webflow/wf-products.css';
+import '../../styles/webflow/wf-solution-development.css';
+import WfPageIslands from '../../components/webflow/WfPageIslands.astro';
+import { getPageByRoute } from '../../lib/webflow/loadPage';
+
+const page = getPageByRoute('/solutions/development-and-construction');
+---
+
+<WebflowPageLayout
+  title={page.title}
+  description={page.description}
+  archetype={page.archetype}
+  bodyClass={page.bodyClass}
+  hasSubNav={page.features.hasSubNav}
+>
+  {page.subnavHtml && <Fragment slot="subnav" set:html={page.subnavHtml} />}
+  <Fragment set:html={page.mainHtml} />
+  <WfPageIslands features={page.features} />
+</WebflowPageLayout>

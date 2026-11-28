@@ -1,0 +1,102 @@
+.mine-track > [data-mine-opening-backdrop] {
+  --mine-opening-native: 1;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  display: none;
+  height: var(--mine-view-height, 100svh);
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--mine-opening-background, #f8fafc);
+}
+
+.mine-track [data-mine-opening-scene] {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.mine-track [data-mine-opening-scene] > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .mine-track [data-mine-opening-scene] { top: 260px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mine-track > [data-mine-opening-backdrop] { display: block; }
+
+  .mine-track[data-mine-ready] > [data-mine-opening-backdrop] {
+    position: sticky;
+    top: var(--mine-nav-inset, 0px);
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+
+  .mine-track [data-mine-opening-glow] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    aspect-ratio: 1600 / 945;
+    opacity: var(--mine-opening-opacity, 1);
+    background: radial-gradient(ellipse 40% 50% at 76% 57%, #0094f8 0%, transparent 85%);
+    transform-origin: 76% 57%;
+    animation: mine-opening-glow-reveal 300ms cubic-bezier(.2, 0, 0, 1) both;
+  }
+
+  .mine-track [data-mine-opening-scene] {
+    top: 0;
+    height: var(--mine-view-height, 100svh);
+    overflow: hidden;
+  }
+
+  .mine-track [data-mine-opening-scene] > img {
+    width: 105%;
+    max-width: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .mine-track[data-mine-ready] [data-mine-opening-scene] { visibility: hidden; }
+}
+
+@keyframes mine-opening-glow-reveal {
+  from { transform: scale(.05); }
+  to { transform: scale(1); }
+}
+
+/* On narrow phones, keep the existing hero and place opening art after its copy. */
+@media (max-width: 479px) {
+  .mine-track > [data-mine-step="0"]:has(> [data-mine-hero] .hero-layout) > [data-mine-opening-scene] {
+    --mine-opening-art-fallback-top: clamp(24rem, calc(39rem - 55vw), 30rem);
+    top: var(--mine-opening-art-top, var(--mine-opening-art-fallback-top));
+    height: auto;
+    aspect-ratio: 1600 / 945;
+    overflow: hidden;
+  }
+
+  @supports (top: anchor(bottom)) {
+    .mine-track > [data-mine-step="0"] { anchor-scope: --mine-opening-copy; }
+    .mine-track > [data-mine-step="0"] > [data-mine-hero] .hero-layout {
+      anchor-name: --mine-opening-copy;
+    }
+    .mine-track > [data-mine-step="0"]:has(> [data-mine-hero] .hero-layout) > [data-mine-opening-scene] {
+      position-anchor: --mine-opening-copy;
+      top: var(--mine-opening-art-top, anchor(bottom, var(--mine-opening-art-fallback-top)));
+    }
+  }
+}
+
+/* Keep the opening edges single and reserve the marquee's final layout before initialization. */
+.mine-track [data-mine-hero] .section-container { border-left-width: 0; border-right-width: 0; }
+.mine-track [data-mine-marquee] .client-logo-strip::before,
+.mine-track [data-mine-marquee] .client-logo-strip::after { content: none; }
+.mine-track [data-mine-marquee] .client-logo-strip:not(.marquee-ready) { gap: 64px; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .mine-track [data-mine-marquee] .client-logo-strip:not(.marquee-ready) { flex-wrap: wrap; justify-content: center; gap: 32px; }
+}
+

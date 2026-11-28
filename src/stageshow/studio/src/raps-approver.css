@@ -1,0 +1,33 @@
+.ra{font:14px Lato,Arial,sans-serif;color:#292633;background:#f2f1f4;overflow:hidden}.ra-window{position:absolute;inset:0;background:#f8f7f9;overflow:hidden}.ra-toolbar{display:flex}.ra-toolbar [data-target]{transition:background-color 140ms ease}.ra-table{padding:16px 20px}.ra-row{display:grid;grid-template-columns:.75fr 1.55fr .65fr 1.2fr 1fr;align-items:center}.ra-row>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}:where(.ss-stage[data-layout="compact"]) .ra-toolbar>span:nth-child(1),:where(.ss-stage[data-layout="compact"]) .ra-toolbar>span:nth-child(2),:where(.ss-stage[data-layout="compact"]) .ra-toolbar>span:nth-child(3),:where(.ss-stage[data-layout="compact"]) .ra-toolbar>span:last-child{display:none}:where(.ss-stage[data-layout="compact"]) .ra-table{padding:16px}:where(.ss-stage[data-layout="compact"]) .ra-row{grid-template-columns:22% 45% 33%}:where(.ss-stage[data-layout="compact"]) .ra-row>span:nth-child(3),:where(.ss-stage[data-layout="compact"]) .ra-row>span:nth-child(4){display:none}
+@media(prefers-reduced-motion:reduce){.ra-toolbar [data-target]{transition:none}}
+.ra-overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background-color:#201c2a00;visibility:hidden;pointer-events:none;transition:background-color 160ms ease-out,visibility 0s linear 220ms}
+.ra-overlay[data-open]{visibility:visible;background-color:#201c2a55;transition-delay:0s}
+.ra-dialog{position:relative;box-sizing:border-box;flex:0 1 570px;width:calc(100% - 32px);max-width:calc(100% - 32px);min-width:0;background:#fff;box-shadow:0 8px 30px #17122038;transform:translateY(12px) scale(.97);transition:transform 220ms cubic-bezier(.2,.8,.2,1);will-change:transform}
+.ra-overlay[data-open] .ra-dialog{transform:none}
+.ra-dialog-title{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e8e6eb;font-size:15px}
+.ra-dialog-title span{color:#777}
+.ra-dialog-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 20px;
+}
+.ra-dialog-order, .ra-dialog-supplier { grid-column: 1 / -1; }
+.ra-dialog-fields { display: grid; gap: 8px; }
+.ra-dialog-order .ra-dialog-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ra-dialog-supplier .ra-dialog-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ra-dialog-body section{min-width:0}
+.ra-dialog-body h3{margin:0 0 6px;color:#6e6874;font-size:10px;font-weight:400}
+.ra-dialog-actions{display:flex;justify-content:flex-end;padding:4px 20px 16px}
+.ra-dialog-actions button{min-width:62px;height:27px;border:1px solid #9787ad;background:#fff;color:#444;font:11px Lato,Arial,sans-serif}
+:where(.ss-stage[data-layout="compact"]) .ra-toolbar>span:nth-child(2){display:block}:where(.ss-stage[data-layout="compact"]) .ra-toolbar>span:nth-child(6){display:none}:where(.ss-stage[data-layout="compact"]) .ra-dialog-title{padding:12px 14px;font-size:14px}:where(.ss-stage[data-layout="compact"]) .ra-dialog-body{padding-inline:14px}:where(.ss-stage[data-layout="compact"]) .ra-dialog-actions{padding:5px 14px 14px}
+@media(prefers-reduced-motion:reduce){.ra-overlay,.ra-dialog{transition:none}}
+/* The configurable approval choice is anchored to its toolbar command. */
+.ra-toolbar>.ra-approve{position:relative;z-index:2}
+.ra-menu{position:absolute;left:0;top:calc(100% + 5px);width:170px;box-sizing:border-box;background:#fff;border-left:2px solid #31a9d1;box-shadow:0 5px 16px #20192b33;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 160ms cubic-bezier(.2,.8,.2,1),visibility 0s 160ms;color:#292633}
+.ra-menu[data-open]{visibility:visible;clip-path:inset(0);transition-delay:0s}
+.ra-toolbar .ra-menu>span{display:block;padding:10px 12px}
+.ra-toolbar .ra-menu>.ra-menu-title{display:flex;justify-content:space-between;border-bottom:1px solid #d8dce1}
+.ra-menu-title b{font-size:14px;font-weight:400}
+.ra-menu [data-hover]{background:#e8f6fb}
+@media(prefers-reduced-motion:reduce){.ra-menu{transition:none}}

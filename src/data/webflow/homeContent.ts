@@ -47,7 +47,7 @@ export const HERO_CONTENT = {
     alt: 'SOC 2 — A-LIGN',
   },
   primaryCta: { label: 'Contact us', href: '/contact' },
-  secondaryCta: { label: 'Explore mining ERP', href: '/mining-erp' },
+  secondaryCta: { label: 'Explore mining ERP', href: '/products/mining-suite/pronto-for-mining' },
 };
 
 export const CLIENT_LOGOS: ClientLogo[] = [
@@ -88,7 +88,7 @@ export const METRIC_FIGURES: MetricFigure[] = [
     title: 'Years developing mining ERP tools',
     body: 'From planning to implementation, PSA brings 15+ years of industry and enterprise platform experience to help teams modernize their mine site with confidence.',
     actionLabel: 'Explore our implementation approach',
-    href: '/mining-erp',
+    href: '/products/mining-suite/pronto-for-mining',
   },
   {
     id: 'psa-figure-action-1',
@@ -96,7 +96,7 @@ export const METRIC_FIGURES: MetricFigure[] = [
     title: 'Mining organizations using Pronto Xi globally',
     body: 'More than 400 mining organizations use Pronto Xi implemented by PSA to automate workflows, strengthen financial control and support better decisions.',
     actionLabel: 'Learn more about Pronto Xi',
-    href: '/pronto-xi',
+    href: '/products/platform/pronto-xi',
   },
   {
     id: 'psa-figure-action-2',
@@ -104,7 +104,7 @@ export const METRIC_FIGURES: MetricFigure[] = [
     title: 'Purpose-built Pronto Xi modules and enhancements',
     body: 'Tailor your software to your operational needs with PSA enhancements for Pronto Xi, developed around the practical needs of mining teams.',
     actionLabel: 'PSA enhancements',
-    href: '/mining-erp#features',
+    href: '/products/mining-suite/pronto-for-mining#features',
   },
 ];
 
@@ -125,7 +125,7 @@ export const MINING_LIFECYCLE_CONTENT = {
       ariaLabel: 'Explore mining ERP for Exploration',
       description:
         'Control exploration spending with PSA’s Mining Exploration Platform, connecting project costs, purchasing and finance in Pronto Xi Mining Exploration Platform.',
-      href: '/stages/exploration',
+      href: '/solutions/mining-exploration',
       fallbackImage: '/assets/webflow-home/mine0-fallback.webp',
     },
     {
@@ -135,7 +135,7 @@ export const MINING_LIFECYCLE_CONTENT = {
       ariaLabel: 'Explore ERP for Development and Construction',
       description:
         'Control the cost to finish your mine with PSA’s Pronto for Mining, connecting capital budgets, commitments and forecasts with Pronto Xi for Mining.',
-      href: '/stages/development',
+      href: '/solutions/development-and-construction',
       fallbackImage: '/assets/webflow-home/mine1-fallback.webp',
     },
     {
@@ -145,7 +145,7 @@ export const MINING_LIFECYCLE_CONTENT = {
       ariaLabel: 'Explore ERP for Production',
       description:
         'Keep equipment ready and operating costs under control with PSA’s Pronto Xi tools for maintenance, inventory and finance.',
-      href: '/stages/production',
+      href: '/solutions/production',
       fallbackImage: '/assets/webflow-home/mine2-fallback.webp',
     },
   ] satisfies MiningStage[],
@@ -157,7 +157,7 @@ export const PRONTO_CONTENT = {
     'Bring finance, purchasing, inventory, projects and maintenance into one ERP platform. PSA implements and configures Pronto Xi around the way your mining business operates, connecting site activity with financial control.',
     'As your needs evolve, PSA’s own applications, automation and mining reporting extend that foundation.',
   ],
-  cta: { label: 'Explore Pronto Xi', href: '/pronto-xi' },
+  cta: { label: 'Explore Pronto Xi', href: '/products/platform/pronto-xi' },
   image: {
     src: '/assets/webflow-home/pronto-reporting-portal.png',
     alt: 'Pronto Xi reporting portal with financial and operational dashboards',
@@ -175,7 +175,7 @@ export const SOLUTIONS_CONTENT = {
       description:
         'Bring finance, projects, purchasing and operational information together for stronger cost control and reporting.',
       actionLabel: 'Explore Mining ERP',
-      href: '/mining-erp',
+      href: '/products/mining-suite/pronto-for-mining',
     },
     {
       id: 'psa-module-1',
@@ -184,7 +184,7 @@ export const SOLUTIONS_CONTENT = {
       description:
         'Support equipment reliability, improve maintenance planning and gain clearer insight into asset costs and performance.',
       actionLabel: 'Explore asset management',
-      href: '/products/enterprise-asset-management',
+      href: '/products/platform/pronto-xi-erp/enterprise-asset-management',
     },
     {
       id: 'psa-module-2',
@@ -193,7 +193,7 @@ export const SOLUTIONS_CONTENT = {
       description:
         'Extend enterprise systems with tailored applications, connected workflows and automation.',
       actionLabel: 'Explore Tekton OS',
-      href: '/products/tekton-os',
+      href: '/products/approvals-automation/tekton-os',
     },
     {
       id: 'psa-module-3',
@@ -202,7 +202,7 @@ export const SOLUTIONS_CONTENT = {
       description:
         'Turn financial and operational data into accessible dashboards, timely reporting and actionable insight.',
       actionLabel: 'Explore IBM Cognos Analytics',
-      href: '/products/cognos-analytics',
+      href: '/products/business-intelligence/ibm-cognos-analytics',
     },
   ] satisfies SolutionModule[],
 };
@@ -213,13 +213,13 @@ export const EXPERTISE_CONTENT = {
     'Successful technology investments depend on more than the initial implementation. PSA works with mining organizations to support adoption, optimize systems and respond as operational needs evolve.',
     'Whether you are introducing a new platform, improving existing processes or preparing for growth, our team brings practical mining knowledge and technical expertise to help protect the value of your investment.',
   ],
-  cta: { label: 'Our Services', href: '/services' },
+  cta: { label: 'Our Services', href: '/about-us/services' },
 };
 
 export const SUPPORT_CONTENT = {
   title: 'Global Support, Aligned To How You Operate',
   body: 'PSA supports organizations across North America and globally, with experience working across regions, time zones, and operational environments. Our approach ensures consistency, responsiveness, and alignment regardless of where operations are based.',
-  cta: { label: 'Meet the team', href: 'https://www.psainc.ca/about-psa' },
+  cta: { label: 'Meet the team', href: '/about-us/our-team' },
   fallbackImage: '/assets/webflow-home/globe-fallback.png',
 };
 

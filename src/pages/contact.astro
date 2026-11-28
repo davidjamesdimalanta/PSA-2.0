@@ -1,4 +1,23 @@
 ---
-import ContactView from '../views/ContactView.astro';
+/**
+ * Contact PSA (`/contact`).
+ * Exact Webflow 2.0 layout, offices, and accessible contact form.
+ */
+import WebflowPageLayout from '../layouts/WebflowPageLayout.astro';
+import '../styles/webflow/wf-company-contact.css';
+import WfPageIslands from '../components/webflow/WfPageIslands.astro';
+import { getPageByRoute } from '../lib/webflow/loadPage';
+
+const page = getPageByRoute('/contact');
 ---
-<ContactView edition="full" />
+
+<WebflowPageLayout
+  title={page.title}
+  description={page.description}
+  archetype={page.archetype}
+  bodyClass={page.bodyClass}
+  hasSubNav={page.features.hasSubNav}
+>
+  <Fragment set:html={page.mainHtml} />
+  <WfPageIslands features={page.features} />
+</WebflowPageLayout>

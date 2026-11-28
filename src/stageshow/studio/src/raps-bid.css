@@ -1,0 +1,8 @@
+.rb .ss-stage{overflow:hidden;background:#f2f1f4;color:#292633;font:12px Lato,Arial,sans-serif}.rb-window{position:absolute;inset:0;background:#f8f7f9;overflow:hidden}.rb-table{margin:16px 20px;border:1px solid #e5e1e9}.rb-row{display:grid;grid-template-columns:1fr 1.8fr 1fr 1fr;align-items:center}.rb-row>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rb-row>span:nth-child(3){text-align:right}:where(.rb .ss-stage[data-layout=compact]) .rb-table{margin:12px 10px}:where(.rb .ss-stage[data-layout=compact]) .rb-row{grid-template-columns:.9fr 1.45fr .85fr 1fr}
+
+/* Match the Pronto window and grid used by Project Maintenance. */
+.rb .ss-stage{font-family:ProntoLato,Lato,Arial,sans-serif;color:#151719}
+.rb .pronto-chrome__title>span{min-width:0;text-overflow:ellipsis;white-space:nowrap}
+.rb .rb-table{border:0}
+
+.rb-window{background:#fff}

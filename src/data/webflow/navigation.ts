@@ -3,7 +3,7 @@
  *
  * Mirrors the exact Webflow Site Header (`Solutions`, `Products`, `Resources`,
  * `About Us`, `Get Pricing`) and Site Footer (`Stages`, `Products`, `Resources`,
- * `Company` + `Socials`) structure, wired to local Astro routes where available.
+ * `Company` + `Socials`) structure, wired to the exact published Webflow 2.0 routes.
  */
 
 export interface NavLink {
@@ -33,9 +33,9 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
       {
         title: 'By Stage',
         links: [
-          { label: 'Exploration', href: '/stages/exploration' },
-          { label: 'Development & Construction', href: '/stages/development' },
-          { label: 'Production', href: '/stages/production' },
+          { label: 'Exploration', href: '/solutions/mining-exploration' },
+          { label: 'Development & Construction', href: '/solutions/development-and-construction' },
+          { label: 'Production', href: '/solutions/production' },
         ],
       },
     ],
@@ -48,34 +48,34 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
       {
         title: 'Platform',
         links: [
-          { label: 'Pronto Xi ERP', href: '/pronto-xi' },
-          { label: 'PSA Cloud', href: '/services' },
+          { label: 'Pronto Xi ERP', href: '/products/platform/pronto-xi' },
+          { label: 'PSA Cloud', href: '/about-us/psa-cloud' },
         ],
       },
       {
         title: 'Mining Suite',
         links: [
-          { label: 'Mining Exploration Platform', href: '/products/mep' },
-          { label: 'Mining ERP', href: '/mining-erp' },
+          { label: 'Mining Exploration Platform', href: '/products/mining-suite/mining-exploration-platform' },
+          { label: 'Mining ERP', href: '/products/mining-suite/pronto-for-mining' },
         ],
       },
       {
         title: 'Approvals & Automation',
         links: [
-          { label: 'Tekton OS', href: '/products/tekton-os' },
-          { label: 'AP Automation (PSA Air)', href: '/products/ap-automation' },
-          { label: 'Requisition Approval (RAPS)', href: '/products/raps' },
-          { label: 'Document Register', href: '/products/document-register' },
-          { label: 'Global Upload', href: '/products/global-upload' },
-          { label: 'Rotables', href: '/products/rotables' },
+          { label: 'Tekton OS', href: '/products/approvals-automation/tekton-os' },
+          { label: 'AP Automation (PSA Air)', href: '/products/approvals-automation/ap-automation' },
+          { label: 'Requisition Approval (RAPS)', href: '/products/approvals-automation/requisition-approval' },
+          { label: 'Document Register', href: '/products/approvals-automation/document-register' },
+          { label: 'Global Upload', href: '/products/approvals-automation/global-upload' },
+          { label: 'Rotables', href: '/products/approvals-automation/rotables' },
         ],
       },
       {
         title: 'Business Intelligence',
         links: [
-          { label: 'IBM Cognos Analytics', href: '/products/cognos-analytics' },
-          { label: 'Pronto iQ Livelink', href: '/products/pronto-iq-livelink' },
-          { label: 'Data Intelligence', href: '/products/data-intelligence' },
+          { label: 'IBM Cognos Analytics', href: '/products/business-intelligence/ibm-cognos-analytics' },
+          { label: 'Pronto iQ Livelink', href: '/products/business-intelligence/pronto-iq-livelink' },
+          { label: 'Data Intelligence', href: '/products/business-intelligence/data-intelligence' },
         ],
       },
     ],
@@ -85,9 +85,9 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     label: 'Resources',
     layout: 'compact',
     links: [
-      { label: 'All resources', href: 'https://www.psainc.ca/resources' },
-      { label: 'Blog', href: 'https://www.psainc.ca/resources?type=article#resources' },
-      { label: 'Webinars', href: 'https://www.psainc.ca/resources?type=webinar#resources' },
+      { label: 'All resources', href: '/resources' },
+      { label: 'Blog', href: '/resources?type=article#resources' },
+      { label: 'Webinars', href: '/resources?type=webinar#resources' },
     ],
   },
   {
@@ -95,9 +95,9 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     label: 'About Us',
     layout: 'compact',
     links: [
-      { label: 'Our Team', href: 'https://www.psainc.ca/about-psa' },
-      { label: 'Services', href: '/services' },
-      { label: 'PSA Cloud', href: '/services' },
+      { label: 'Our Team', href: '/about-us/our-team' },
+      { label: 'Services', href: '/about-us/services' },
+      { label: 'PSA Cloud', href: '/about-us/psa-cloud' },
     ],
   },
 ];
@@ -125,45 +125,45 @@ export const FOOTER_GROUPS: FooterGroup[] = [
   {
     title: 'Stages',
     items: [
-      { label: 'Exploration', href: '/stages/exploration' },
-      { label: 'Development & Construction', href: '/stages/development' },
-      { label: 'Production', href: '/stages/production' },
+      { label: 'Exploration', href: '/solutions/mining-exploration' },
+      { label: 'Development & Construction', href: '/solutions/development-and-construction' },
+      { label: 'Production', href: '/solutions/production' },
     ],
   },
   {
     title: 'Products',
     items: [
-      { label: 'Pronto Xi ERP', href: '/pronto-xi' },
-      { label: 'PSA Cloud', href: '/services' },
-      { label: 'Mining Exploration Platform', href: '/products/mep' },
-      { label: 'Pronto for Mining', href: '/mining-erp' },
-      { label: 'General Ledger', href: '/products/general-ledger' },
-      { label: 'Supply Chain', href: '/products/supply-chain' },
-      { label: 'Enterprise Asset Management', href: '/products/enterprise-asset-management' },
-      { label: 'Project Costing', href: '/products/project-costing' },
-      { label: 'Tekton OS', href: '/products/tekton-os' },
-      { label: 'AP Automation', href: '/products/ap-automation' },
-      { label: 'Requisition Management (RAPS)', href: '/products/raps' },
-      { label: 'Document Register', href: '/products/document-register' },
-      { label: 'Global Upload', href: '/products/global-upload' },
-      { label: 'Rotables', href: '/products/rotables' },
-      { label: 'IBM Cognos Analytics', href: '/products/cognos-analytics' },
-      { label: 'Pronto iQ Livelink', href: '/products/pronto-iq-livelink' },
-      { label: 'Data Intelligence', href: '/products/data-intelligence' },
+      { label: 'Pronto Xi ERP', href: '/products/platform/pronto-xi' },
+      { label: 'PSA Cloud', href: '/about-us/psa-cloud' },
+      { label: 'Mining Exploration Platform', href: '/products/mining-suite/mining-exploration-platform' },
+      { label: 'Pronto for Mining', href: '/products/mining-suite/pronto-for-mining' },
+      { label: 'General Ledger', href: '/products/platform/pronto-xi-erp/general-ledger' },
+      { label: 'Supply Chain', href: '/products/platform/pronto-xi-erp/supply-chain' },
+      { label: 'Enterprise Asset Management', href: '/products/platform/pronto-xi-erp/enterprise-asset-management' },
+      { label: 'Project Costing', href: '/products/platform/pronto-xi-erp/project-costing' },
+      { label: 'Tekton OS', href: '/products/approvals-automation/tekton-os' },
+      { label: 'AP Automation', href: '/products/approvals-automation/ap-automation' },
+      { label: 'Requisition Management (RAPS)', href: '/products/approvals-automation/requisition-approval' },
+      { label: 'Document Register', href: '/products/approvals-automation/document-register' },
+      { label: 'Global Upload', href: '/products/approvals-automation/global-upload' },
+      { label: 'Rotables', href: '/products/approvals-automation/rotables' },
+      { label: 'IBM Cognos Analytics', href: '/products/business-intelligence/ibm-cognos-analytics' },
+      { label: 'Pronto iQ Livelink', href: '/products/business-intelligence/pronto-iq-livelink' },
+      { label: 'Data Intelligence', href: '/products/business-intelligence/data-intelligence' },
     ],
   },
   {
     title: 'Resources',
     items: [
-      { label: 'Blogs', href: 'https://www.psainc.ca/resources?type=article#resources' },
-      { label: 'Webinars', href: 'https://www.psainc.ca/resources?type=webinar#resources' },
+      { label: 'Blogs', href: '/resources?type=article#resources' },
+      { label: 'Webinars', href: '/resources?type=webinar#resources' },
     ],
   },
   {
     title: 'Company',
     items: [
-      { label: 'About us', href: 'https://www.psainc.ca/about-psa' },
-      { label: 'Services', href: '/services' },
+      { label: 'About us', href: '/about-us/our-team' },
+      { label: 'Services', href: '/about-us/services' },
       { label: 'Pricing', href: '/contact' },
       // Webflow renders Safety as plain text inside the Company group.
       { label: 'Safety' },

@@ -1,0 +1,82 @@
+/* Keep the native slots and managed picture. The picture occupies only the hero row,
+   so the fallback stays clipped even before the layout script runs. */
+.mine-track:has(> .mine-opening-layout.w-variant-0797fb62-32b2-9467-6da8-4ad5f3e1c472) {
+  & > [data-mine-opening-backdrop] { display: none; }
+
+  & > .mine-opening-layout.w-variant-0797fb62-32b2-9467-6da8-4ad5f3e1c472 {
+    display: grid;
+    grid-template: 1fr auto / minmax(0, 1fr);
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+
+    & > [data-mine-hero] {
+      grid-area: 1 / 1;
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+    }
+
+    & > [data-mine-marquee] { grid-area: 2 / 1; }
+
+    & > [data-mine-opening-scene] {
+      grid-area: 1 / 1 / 2 / 2;
+      inset: 0;
+      width: auto;
+      height: auto;
+      aspect-ratio: auto;
+      overflow: hidden;
+      position-anchor: auto;
+      background: #f8fafc;
+    }
+
+    & > [data-mine-opening-scene] > img {
+      position: absolute;
+      left: 0;
+      top: var(--mine-poster-top, max(0px, calc(100% - 43.115625cqw)));
+      width: 105%;
+      max-width: none;
+      aspect-ratio: 16 / 9;
+    }
+
+    @media (max-width: 479px) {
+      & > [data-mine-opening-scene] > img {
+        top: var(--mine-poster-top, max(calc(100% - 43.115625cqw), calc(100% - 155px)));
+      }
+    }
+
+    & [data-mine-hero-art] {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+      background: #f8fafc;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mine-track > .mine-opening-layout.w-variant-0797fb62-32b2-9467-6da8-4ad5f3e1c472 :is([data-mine-opening-scene], [data-mine-hero-art])::before {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--mine-layout-header-height, 91px));
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1600 / 945;
+    background: radial-gradient(ellipse 40% 50% at 76% 57%, #0094f8 0%, transparent 85%);
+    transform-origin: 76% 57%;
+    animation: mine-opening-glow-reveal 300ms cubic-bezier(.2, 0, 0, 1) both;
+  }
+
+  .mine-track:is(:not([data-mine-ready]), [data-mine-live-stage]) [data-mine-hero-art] {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mine-track:has(> .mine-opening-layout.w-variant-0797fb62-32b2-9467-6da8-4ad5f3e1c472) > .mine-opening-layout > [data-mine-opening-scene] > img {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+}

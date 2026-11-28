@@ -1,0 +1,3 @@
+.ap-process-host .ss-cursor { --ss-cursor-size: 1.2; }
+.ap-process-departments { width: min(100%, 356px); }
+.ap-process-scene .ap-resolve-row { transition: background-color 220ms ease, color 220ms ease; }

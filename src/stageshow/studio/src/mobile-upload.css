@@ -1,0 +1,33 @@
+.mu-stage .ss-stage{overflow:hidden;background:#fff;color:#222631;font-family:ProntoLato,Lato,Arial,sans-serif}
+.mu-scene{position:absolute;inset:0}
+.mu-phone{position:absolute;left:14px;top:15px;z-index:2}
+.mu-phone-screen{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:32px 26px 38px;background:#f5f5fa;font:24px/1.35 Arial,sans-serif}
+.mu-image{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:15px;background:#ed7b81;color:#fff}
+.mu-photo{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:100%;flex:1;min-height:0;margin:32px 0 24px;padding:24px;border:1px solid #d7d7df;border-radius:6px;background:#fff;font-size:20px}
+.mu-photo>span{padding:3px 6px;background:#bd3152;color:#fff;font-size:16px}
+.mu-photo-image{position:absolute;left:50%;top:53%;display:grid;place-items:center;width:88px;height:88px;border-radius:28px;transform:translate(-50%,-50%);background:#ed7b81;color:#fff}
+.mu-photo-image{transition:opacity 120ms ease-out}.mu-photo-image[data-flying]{opacity:0}
+.mu-phone-screen button{flex:none;width:100%;padding:14px;border:0;border-radius:2px;background:#26205c;color:#fff;font:20px/1.35 Arial,sans-serif;transition:background-color 100ms ease-out}
+.mu-phone-screen button[data-pressed]{background:#514389}
+.mu-folder{position:absolute;left:304px;top:0;width:416px;height:620px}
+.mu-folder .ss-window{height:100%}.mu-folder .ss-window__body{height:calc(100% - 38px);overflow:hidden;background:#f1f1f3}
+.mu-folder-body{padding:16px;color:#272461;font-size:11px}.mu-folder-head>strong{display:block;margin-bottom:16px;font-size:15px}
+.mu-path{padding:9px 10px;background:#fff;color:#777}.mu-tools{display:flex;align-items:center;gap:6px;margin-top:10px;white-space:nowrap}.mu-tools span:first-child{flex:1;min-width:0;padding:8px;background:#fff;color:#888}.mu-tools span:nth-child(n+3){padding:8px 6px;background:#26205c;color:white}
+.mu-files{display:flex;gap:10px;margin-top:22px}.mu-file{box-sizing:border-box;width:112px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px;background:#fff;text-align:center;font-size:10px;overflow-wrap:anywhere}.mu-file-icon{padding:7px 4px;border:1px solid #b93636;color:#b93636}
+.mu-file-photo,.mu-flying-photo{display:grid;place-items:center;box-sizing:border-box;flex:none;background:#ed7b81;color:#fff;border-radius:30%}.mu-file-photo{width:36px;height:36px}.mu-flying-photo{width:100%;height:100%}.mu-flying-photo svg{width:26px;height:26px}
+.mu-fly{opacity:0;transition:transform 650ms cubic-bezier(.35,0,.2,1),opacity 325ms ease-out!important}.mu-fly[data-go]{opacity:1}.mu-scene[data-landing] .mu-fly{opacity:0;transition:transform 650ms cubic-bezier(.35,0,.2,1),opacity 120ms ease-out!important}
+.mu-arrival{opacity:0;transition:opacity 180ms ease-out}.mu-arrival[data-show]{opacity:1}
+.mu-stage .ss-stage[data-layout=compact] .mu-phone{left:39px;top:15px;opacity:1;visibility:visible;transition:opacity 100ms linear 120ms,visibility 0s linear 220ms}
+.mu-stage .ss-stage[data-layout=compact] .mu-scene[data-folder-open] .mu-phone{opacity:0;visibility:hidden}
+.mu-stage .ss-stage[data-layout=compact] .mu-folder{z-index:3;left:0;top:0;width:358px;height:620px;visibility:hidden;will-change:transform;transform:scale(.98);transition:transform 220ms cubic-bezier(.23,1,.32,1),visibility 0s linear 220ms}
+.mu-stage .ss-stage[data-layout=compact] .mu-scene[data-folder-open] .mu-folder{visibility:visible;transform:translateY(0);transition-delay:0s}
+.mu-stage .ss-stage[data-layout=compact] .mu-folder-body{padding:14px}.mu-stage .ss-stage[data-layout=compact] .mu-folder-head>strong{font-size:14px}.mu-stage .ss-stage[data-layout=compact] .mu-tools{gap:5px;font-size:10px}.mu-stage .ss-stage[data-layout=compact] .mu-tools span:nth-child(n+3){padding:8px 5px}
+@media(prefers-reduced-motion:reduce){.mu-arrival,.mu-photo-image,.mu-phone-screen button,.mu-stage .ss-stage[data-layout=compact] .mu-folder,.mu-stage .ss-stage[data-layout=compact] .mu-phone{transition:none}.mu-fly{transition:none!important}}
+
+.mu-record{display:grid;gap:12px;width:100%;font-size:16px}
+.mu-record>strong{margin-bottom:18px;font-size:20px}
+.mu-record-field{min-height:24px;padding:8px;background:#fff;border:1px solid #d7d7df}
+.mu-record-folder{display:grid;gap:12px;margin-top:16px}
+.mu-record button{padding:9px;font-size:16px}
+
+.mu-image img,.mu-photo-image img,.mu-file-photo img,.mu-flying-photo img{display:block;max-width:100%;max-height:100%}

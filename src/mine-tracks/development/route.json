@@ -1,0 +1,1228 @@
+{
+  "kind": "mine-site",
+  "scene": {
+    "kind": "mine-site",
+    "name": "Dark technical",
+    "backgroundColor": "#303D47",
+    "structureColor": "#0094F8",
+    "dotColor": "#0094F8",
+    "terrainColor": "#0094F8",
+    "activityColor": "#0094F8",
+    "pointSize": 1.25,
+    "dotSpacing": 0.75,
+    "lineOpacity": 1,
+    "terrainOpacity": 1,
+    "terrainRelief": 0.65,
+    "terrainSpacing": 2,
+    "showDots": false,
+    "showLines": true,
+    "showTerrain": true,
+    "showVegetation": true,
+    "showRoads": true,
+    "showRoutes": false,
+    "trafficCount": 0,
+    "trafficSpeed": 1,
+    "machineSpeed": 1,
+    "microMotion": 1,
+    "cameraAzimuth": 45,
+    "cameraElevation": 35.264,
+    "cameraZoom": 1,
+    "focus": "site",
+    "objects": {},
+    "routes": [
+      {
+        "id": "western",
+        "name": "Western drilling support",
+        "speed": 2.8,
+        "stops": [
+          {
+            "station": "warehouse",
+            "duration": 5
+          },
+          {
+            "station": "western-pad",
+            "duration": 8
+          },
+          {
+            "station": "core",
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "id": "central",
+        "name": "Central drilling support",
+        "speed": 2.6,
+        "stops": [
+          {
+            "station": "fuel",
+            "duration": 6
+          },
+          {
+            "station": "central-pad",
+            "duration": 9
+          },
+          {
+            "station": "warehouse",
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "id": "eastern",
+        "name": "Eastern drilling support",
+        "speed": 2.7,
+        "stops": [
+          {
+            "station": "workshop",
+            "duration": 6
+          },
+          {
+            "station": "eastern-pad",
+            "duration": 8
+          },
+          {
+            "station": "core",
+            "duration": 5
+          }
+        ]
+      }
+    ],
+    "schemaVersion": 5,
+    "showFills": true,
+    "surfaceColor": "#303D47",
+    "trafficScale": 1,
+    "artefacts": {},
+    "terrainFillMix": 0.1,
+    "equipmentLineColor": "#0094F8",
+    "colorTreatment": "source",
+    "siteLayout": "hi-fi",
+    "technicalLandmarks": true
+  },
+  "website": {
+    "enabled": true,
+    "width": 100,
+    "x": 0,
+    "y": 0,
+    "pageAfter": 0,
+    "start": {
+      "target": [
+        -47.13560008577446,
+        17.244996965821176,
+        4.540851726916847
+      ],
+      "cameraZoom": 1.4805464150621706,
+      "cameraAzimuth": 25.578125000000156,
+      "cameraElevation": 28.619902777778037
+    },
+    "end": {
+      "target": [
+        21.70165510794525,
+        51.86122838604888,
+        -26.640262143978422
+      ],
+      "cameraZoom": 1.9259677013107366,
+      "cameraAzimuth": 39.81413274605103,
+      "cameraElevation": 15.793503341433734
+    },
+    "endEasing": "ease-in-out",
+    "stops": [
+      {
+        "id": "requirements",
+        "name": "Requirements",
+        "camera": {
+          "target": [
+            -6.946821673837795,
+            36.306823757372165,
+            -58.00526133154401
+          ],
+          "cameraZoom": 1.9390877716790023,
+          "cameraAzimuth": 19.42820767664998,
+          "cameraElevation": 21.894582821881755
+        }
+      },
+      {
+        "id": "work-breakdown",
+        "name": "Work breakdown",
+        "camera": {
+          "target": [
+            31.191572208518807,
+            0.4230525165129827,
+            -71.55007977543477
+          ],
+          "cameraZoom": 2.9070269565324494,
+          "cameraAzimuth": -38.006563550433796,
+          "cameraElevation": 20.168986984594724
+        },
+        "easing": "ease-in-out",
+        "content": {
+          "title": "How do we break down the build?",
+          "body": "Split the mine build into areas and work packages. Use a work breakdown structure (WBS) in Pronto Xi Project Costing to set a budget for each package.",
+          "records": [
+            {
+              "target": "9204:8709",
+              "title": "Pit development and earthworks",
+              "fields": [
+                [
+                  "WBS",
+                  "MINE0200"
+                ],
+                [
+                  "Approved budget",
+                  "$18M"
+                ]
+              ]
+            },
+            {
+              "target": "9204:8777",
+              "title": "Processing plant",
+              "fields": [
+                [
+                  "WBS",
+                  "PLT00000"
+                ],
+                [
+                  "Approved budget",
+                  "$220M"
+                ],
+                [
+                  "Example package",
+                  "Crushing and screening"
+                ]
+              ]
+            }
+          ],
+          "cardColumn": 1,
+          "annotations": []
+        }
+      },
+      {
+        "id": "purchase-orders",
+        "name": "Purchase orders",
+        "camera": {
+          "target": [
+            73.11031824809231,
+            -4.112463757985231,
+            -14.772734704619824
+          ],
+          "cameraZoom": 2.3926341109863825,
+          "cameraAzimuth": 60.77502292108281,
+          "cameraElevation": 44.50742273017519
+        },
+        "easing": "ease-in-out",
+        "content": {
+          "title": "Are orders charged to the right work?",
+          "body": "Code equipment, materials, and contractor orders to the work they support. Check the package code and approval before you issue an order. Split shared orders across the packages they serve.",
+          "records": [
+            {
+              "target": "9204:8749",
+              "title": "Primary crusher order",
+              "fields": [
+                [
+                  "Purchase order",
+                  "PO-1061"
+                ],
+                [
+                  "Work package",
+                  "CRU00000"
+                ],
+                [
+                  "Category",
+                  "Equipment"
+                ],
+                [
+                  "Order value",
+                  "$30M"
+                ]
+              ]
+            },
+            {
+              "target": "9204:8774",
+              "title": "Structural steel order",
+              "fields": [
+                [
+                  "Purchase order",
+                  "PO-1094"
+                ],
+                [
+                  "Work package",
+                  "UTIL0200"
+                ],
+                [
+                  "Category",
+                  "Materials"
+                ],
+                [
+                  "Order value",
+                  "$12M"
+                ]
+              ]
+            }
+          ],
+          "cardColumn": 1,
+          "annotations": []
+        }
+      },
+      {
+        "id": "spent-and-committed",
+        "name": "Spend and commitments",
+        "camera": {
+          "target": [
+            108.56560140906771,
+            12.295297859726286,
+            -66.92497147740116
+          ],
+          "cameraZoom": 10.393003943745065,
+          "cameraAzimuth": 18.788676209080705,
+          "cameraElevation": 21.011895944382104
+        },
+        "easing": "ease-in-out",
+        "content": {
+          "title": "What have we spent or committed?",
+          "body": "Compare recorded costs and open purchase orders with the approved budget. Use the same reporting date for each figure. Check receipts and invoices to see what has been recorded and what remains open.",
+          "records": [
+            {
+              "target": "9204:8749",
+              "title": "Primary crusher order",
+              "fields": [
+                [
+                  "Purchase order",
+                  "PO-1061"
+                ],
+                [
+                  "Order value",
+                  "$30M"
+                ],
+                [
+                  "Recorded against order",
+                  "$12M"
+                ],
+                [
+                  "Open commitment",
+                  "$18M"
+                ]
+              ]
+            },
+            {
+              "target": "9204:8758",
+              "title": "Crusher-to-screen conveyor",
+              "fields": [
+                [
+                  "Work package",
+                  "CRU03000"
+                ],
+                [
+                  "Stock issue",
+                  "ISS-0712"
+                ],
+                [
+                  "Recorded cost",
+                  "$180,000"
+                ]
+              ]
+            }
+          ],
+          "cardColumn": 1,
+          "annotations": []
+        }
+      },
+      {
+        "id": "forecast",
+        "name": "Forecast",
+        "camera": {
+          "target": [
+            114.53010826001794,
+            11.778272897736322,
+            -78.87886119069442
+          ],
+          "cameraZoom": 13.590932584436198,
+          "cameraAzimuth": 36.89267791970796,
+          "cameraElevation": 42.940208941605825
+        },
+        "easing": "ease-in-out",
+        "content": {
+          "title": "What will the package cost in total?",
+          "body": "Site teams report what work is left. Finance estimates what it will cost to finish, including open orders for that work. Add that estimate to recorded costs and compare the total with the approved budget.",
+          "records": [
+            {
+              "target": "9204:8758",
+              "title": "Crushing and screening forecast",
+              "fields": [
+                [
+                  "Approved budget",
+                  "$42M"
+                ],
+                [
+                  "Recorded costs",
+                  "$24M"
+                ],
+                [
+                  "Cost to complete",
+                  "$21M"
+                ],
+                [
+                  "Estimate at completion",
+                  "$45M"
+                ]
+              ]
+            }
+          ],
+          "cardColumn": 1,
+          "annotations": []
+        }
+      },
+      {
+        "id": "trace-costs",
+        "name": "Cost traceability",
+        "camera": {
+          "target": [
+            -49.502096020178136,
+            16.34813493078842,
+            7.505896753638531
+          ],
+          "cameraZoom": 5.547396197130992,
+          "cameraAzimuth": 39.84032846715326,
+          "cameraElevation": 24.664091240875905
+        },
+        "easing": "ease-in-out",
+        "content": {
+          "title": "Can finance trace each cost?",
+          "body": "Review costs by account and period in the General Ledger. Follow a reported cost back to its invoice, stock issue, or journal entry before you close the period.",
+          "records": [
+            {
+              "target": "9204:8725",
+              "title": "Project office",
+              "fields": [
+                [
+                  "Account",
+                  "Construction in progress"
+                ],
+                [
+                  "Period",
+                  "September"
+                ],
+                [
+                  "Source",
+                  "ISS-0712"
+                ],
+                [
+                  "Work package",
+                  "CRU03000"
+                ]
+              ]
+            }
+          ],
+          "cardColumn": 1,
+          "annotations": []
+        }
+      },
+      {
+        "id": "handover",
+        "name": "Handover",
+        "camera": {
+          "target": [
+            92.15390353155755,
+            11.24276357914984,
+            -58.75657878451305
+          ],
+          "cameraZoom": 3.6752649013647543,
+          "cameraAzimuth": 52.14162457539185,
+          "cameraElevation": 28.574982275101654
+        },
+        "easing": "ease-in-out",
+        "content": {
+          "title": "What needs to be ready for handover?",
+          "body": "Finance records the asset’s value in Fixed Assets. Maintenance sets up the equipment record and service plan in Enterprise Asset Management (EAM). Confirm who checks each record before the equipment enters service.",
+          "records": [
+            {
+              "target": "9204:8749",
+              "title": "Primary crusher",
+              "fields": [
+                [
+                  "Asset ID",
+                  "CR-01"
+                ],
+                [
+                  "Fixed Assets",
+                  "Capitalization review"
+                ],
+                [
+                  "EAM",
+                  "Equipment setup in progress"
+                ]
+              ]
+            },
+            {
+              "target": "9204:8750",
+              "title": "Haul truck",
+              "fields": [
+                [
+                  "Asset ID",
+                  "HT-01"
+                ],
+                [
+                  "Status",
+                  "In service"
+                ],
+                [
+                  "Maintenance plan",
+                  "Set up"
+                ]
+              ]
+            }
+          ],
+          "cardColumn": 1,
+          "annotations": []
+        }
+      }
+    ],
+    "openingGlow": {
+      "desktop": {
+        "shape": "ellipse",
+        "x": 91,
+        "y": 100,
+        "radiusX": 84,
+        "radiusY": 80
+      }
+    }
+  },
+  "routePreset": "development",
+  "variant": "full-to-dark",
+  "lightScene": {
+    "kind": "mine-site",
+    "name": "Dark technical",
+    "backgroundColor": "#F8FAFC",
+    "structureColor": "#5D6259",
+    "dotColor": "#718591",
+    "terrainColor": "#8A7D66",
+    "activityColor": "#F86400",
+    "pointSize": 1.25,
+    "dotSpacing": 0.75,
+    "lineOpacity": 1,
+    "terrainOpacity": 1,
+    "terrainRelief": 0.65,
+    "terrainSpacing": 2,
+    "showDots": false,
+    "showLines": true,
+    "showTerrain": true,
+    "showVegetation": true,
+    "showRoads": true,
+    "showRoutes": false,
+    "trafficCount": 0,
+    "trafficSpeed": 1,
+    "machineSpeed": 1,
+    "microMotion": 1,
+    "cameraAzimuth": 45,
+    "cameraElevation": 35.264,
+    "cameraZoom": 1,
+    "focus": "site",
+    "objects": {},
+    "routes": [
+      {
+        "id": "western",
+        "name": "Western drilling support",
+        "speed": 2.8,
+        "stops": [
+          {
+            "station": "warehouse",
+            "duration": 5
+          },
+          {
+            "station": "western-pad",
+            "duration": 8
+          },
+          {
+            "station": "core",
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "id": "central",
+        "name": "Central drilling support",
+        "speed": 2.6,
+        "stops": [
+          {
+            "station": "fuel",
+            "duration": 6
+          },
+          {
+            "station": "central-pad",
+            "duration": 9
+          },
+          {
+            "station": "warehouse",
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "id": "eastern",
+        "name": "Eastern drilling support",
+        "speed": 2.7,
+        "stops": [
+          {
+            "station": "workshop",
+            "duration": 6
+          },
+          {
+            "station": "eastern-pad",
+            "duration": 8
+          },
+          {
+            "station": "core",
+            "duration": 5
+          }
+        ]
+      }
+    ],
+    "schemaVersion": 5,
+    "showFills": true,
+    "surfaceColor": "#E0E7EC",
+    "trafficScale": 1,
+    "artefacts": {},
+    "terrainFillMix": 1,
+    "equipmentLineColor": null,
+    "colorTreatment": "full",
+    "siteLayout": "hi-fi"
+  },
+  "version": 3,
+  "responsive": {
+    "version": 2,
+    "breakpoints": {
+      "phone": 479,
+      "mobileLandscape": 767,
+      "tablet": 991
+    },
+    "profiles": {
+      "desktop": {
+        "start": {
+          "camera": {
+            "target": [
+              -47.13560008577446,
+              17.244996965821176,
+              4.540851726916847
+            ],
+            "cameraZoom": 1.4805464150621706,
+            "cameraAzimuth": 25.578125000000156,
+            "cameraElevation": 28.619902777778037
+          },
+          "placement": {
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "end": {
+          "camera": {
+            "target": [
+              21.70165510794525,
+              51.86122838604888,
+              -26.640262143978422
+            ],
+            "cameraZoom": 1.9259677013107366,
+            "cameraAzimuth": 39.81413274605103,
+            "cameraElevation": 15.793503341433734
+          },
+          "placement": {
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "stops": {
+          "requirements": {
+            "camera": {
+              "target": [
+                -6.946821673837795,
+                36.306823757372165,
+                -58.00526133154401
+              ],
+              "cameraZoom": 1.9390877716790023,
+              "cameraAzimuth": 19.42820767664998,
+              "cameraElevation": 21.894582821881755
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "work-breakdown": {
+            "camera": {
+              "target": [
+                31.191572208518807,
+                0.4230525165129827,
+                -71.55007977543477
+              ],
+              "cameraZoom": 2.9070269565324494,
+              "cameraAzimuth": -38.006563550433796,
+              "cameraElevation": 20.168986984594724
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "purchase-orders": {
+            "camera": {
+              "target": [
+                73.11031824809231,
+                -4.112463757985231,
+                -14.772734704619824
+              ],
+              "cameraZoom": 2.3926341109863825,
+              "cameraAzimuth": 60.77502292108281,
+              "cameraElevation": 44.50742273017519
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "spent-and-committed": {
+            "camera": {
+              "target": [
+                108.56560140906771,
+                12.295297859726286,
+                -66.92497147740116
+              ],
+              "cameraZoom": 10.393003943745065,
+              "cameraAzimuth": 18.788676209080705,
+              "cameraElevation": 21.011895944382104
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "forecast": {
+            "camera": {
+              "target": [
+                114.53010826001794,
+                11.778272897736322,
+                -78.87886119069442
+              ],
+              "cameraZoom": 13.590932584436198,
+              "cameraAzimuth": 36.89267791970796,
+              "cameraElevation": 42.940208941605825
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "trace-costs": {
+            "camera": {
+              "target": [
+                -49.502096020178136,
+                16.34813493078842,
+                7.505896753638531
+              ],
+              "cameraZoom": 5.547396197130992,
+              "cameraAzimuth": 39.84032846715326,
+              "cameraElevation": 24.664091240875905
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "handover": {
+            "camera": {
+              "target": [
+                92.15390353155755,
+                11.24276357914984,
+                -58.75657878451305
+              ],
+              "cameraZoom": 3.6752649013647543,
+              "cameraAzimuth": 52.14162457539185,
+              "cameraElevation": 28.574982275101654
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          }
+        }
+      },
+      "tablet": {
+        "start": {
+          "camera": {
+            "target": [
+              5.752086919319052,
+              0,
+              5.752086919319052
+            ],
+            "cameraZoom": 0.56,
+            "cameraAzimuth": 45,
+            "cameraElevation": 35.264
+          },
+          "placement": {
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "end": {
+          "camera": {
+            "target": [
+              -0.5441163302058563,
+              0,
+              -0.5441163302058563
+            ],
+            "cameraZoom": 0.62,
+            "cameraAzimuth": 45,
+            "cameraElevation": 35.264
+          },
+          "placement": {
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "stops": {
+          "requirements": {
+            "camera": {
+              "target": [
+                -26.42850746714159,
+                0,
+                -26.42850746714159
+              ],
+              "cameraZoom": 0.62,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "work-breakdown": {
+            "camera": {
+              "target": [
+                83.52592775216526,
+                0,
+                -24.450440472672287
+              ],
+              "cameraZoom": 1.55,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "purchase-orders": {
+            "camera": {
+              "target": [
+                132.78189965664575,
+                0,
+                -43.85774512014582
+              ],
+              "cameraZoom": 1.95,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "spent-and-committed": {
+            "camera": {
+              "target": [
+                126.16879127661164,
+                0,
+                -66.62691857122795
+              ],
+              "cameraZoom": 2.2,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "forecast": {
+            "camera": {
+              "target": [
+                138.1724348227549,
+                0,
+                -63.23984306297697
+              ],
+              "cameraZoom": 1.83,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "trace-costs": {
+            "camera": {
+              "target": [
+                -20.60904992836034,
+                0,
+                7.394796194789545
+              ],
+              "cameraZoom": 2.21,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "handover": {
+            "camera": {
+              "target": [
+                112.4915435591856,
+                0,
+                -57.14713968681851
+              ],
+              "cameraZoom": 2.14,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          }
+        }
+      },
+      "mobileLandscape": {
+        "start": {
+          "camera": {
+            "target": [
+              5.752086919319052,
+              0,
+              5.752086919319052
+            ],
+            "cameraZoom": 0.98,
+            "cameraAzimuth": 45,
+            "cameraElevation": 35.264
+          },
+          "placement": {
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "end": {
+          "camera": {
+            "target": [
+              5.285701493428318,
+              0,
+              5.285701493428318
+            ],
+            "cameraZoom": 1.02,
+            "cameraAzimuth": 45,
+            "cameraElevation": 35.264
+          },
+          "placement": {
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "stops": {
+          "requirements": {
+            "camera": {
+              "target": [
+                5.285701493428318,
+                0,
+                5.285701493428318
+              ],
+              "cameraZoom": 1.02,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "work-breakdown": {
+            "camera": {
+              "target": [
+                26.10372475966036,
+                0,
+                -25.32641571650914
+              ],
+              "cameraZoom": 2.16,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "purchase-orders": {
+            "camera": {
+              "target": [
+                85.8752913726216,
+                0,
+                -44.98883570286727
+              ],
+              "cameraZoom": 2.9,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "spent-and-committed": {
+            "camera": {
+              "target": [
+                81.80089407411077,
+                0,
+                -66.56563682834678
+              ],
+              "cameraZoom": 3.5,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "forecast": {
+            "camera": {
+              "target": [
+                85.09648695115821,
+                0,
+                -49.80665639209268
+              ],
+              "cameraZoom": 2.55,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "trace-costs": {
+            "camera": {
+              "target": [
+                -62.18830085287981,
+                0,
+                12.129598473941037
+              ],
+              "cameraZoom": 3.35,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "handover": {
+            "camera": {
+              "target": [
+                71.52297821351192,
+                0,
+                -53.95579383829428
+              ],
+              "cameraZoom": 3.15,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          }
+        }
+      },
+      "phone": {
+        "start": {
+          "camera": {
+            "target": [
+              5.752086919319052,
+              0,
+              5.752086919319052
+            ],
+            "cameraZoom": 1.07,
+            "cameraAzimuth": 45,
+            "cameraElevation": 35.264
+          },
+          "placement": {
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "end": {
+          "camera": {
+            "target": [
+              -0.5441163302058563,
+              0,
+              -0.5441163302058563
+            ],
+            "cameraZoom": 0.4,
+            "cameraAzimuth": 45,
+            "cameraElevation": 35.264
+          },
+          "placement": {
+            "width": 100,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "stops": {
+          "requirements": {
+            "camera": {
+              "target": [
+                -27.36127831892306,
+                0,
+                -27.36127831892306
+              ],
+              "cameraZoom": 0.4,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "work-breakdown": {
+            "camera": {
+              "target": [
+                99.3830322324502,
+                0,
+                -8.593335992387338
+              ],
+              "cameraZoom": 0.91,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "purchase-orders": {
+            "camera": {
+              "target": [
+                145.63390762951673,
+                0,
+                -29.659398391354202
+              ],
+              "cameraZoom": 1.3,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "spent-and-committed": {
+            "camera": {
+              "target": [
+                135.26330708148095,
+                0,
+                -57.532402766358636
+              ],
+              "cameraZoom": 1.47,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "forecast": {
+            "camera": {
+              "target": [
+                160.96283689228633,
+                0,
+                -41.25724424699795
+              ],
+              "cameraZoom": 1.18,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "trace-costs": {
+            "camera": {
+              "target": [
+                -12.079478386735062,
+                0,
+                15.655099985230688
+              ],
+              "cameraZoom": 1.45,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "handover": {
+            "camera": {
+              "target": [
+                125.55033548412615,
+                0,
+                -44.08834776187796
+              ],
+              "cameraZoom": 1.34,
+              "cameraAzimuth": 45,
+              "cameraElevation": 35.264
+            },
+            "placement": {
+              "width": 100,
+              "x": 0,
+              "y": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

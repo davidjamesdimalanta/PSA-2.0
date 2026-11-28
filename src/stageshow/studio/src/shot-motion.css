@@ -1,0 +1,56 @@
+.shot-amount {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.shot-amount-reserve { opacity: 0; }
+.shot-amount-value { position: absolute; inset-inline-start: 0; white-space: nowrap; }
+
+@keyframes shot-row-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+[data-shot-intro] :is(.pronto-grid__row:not(.pronto-grid__heading), tbody > tr, [data-shot-row], .pronto-field[data-invalid]) {
+  --row-delay: 0ms;
+}
+[data-shot-intro] :is(.pronto-grid__row, tbody > tr, [data-shot-row], .pronto-field[data-invalid]):nth-child(2) { --row-delay: 35ms; }
+[data-shot-intro] :is(.pronto-grid__row, tbody > tr, [data-shot-row], .pronto-field[data-invalid]):nth-child(3) { --row-delay: 70ms; }
+[data-shot-intro] :is(.pronto-grid__row, tbody > tr, [data-shot-row], .pronto-field[data-invalid]):nth-child(4) { --row-delay: 105ms; }
+[data-shot-intro] :is(.pronto-grid__row, tbody > tr, [data-shot-row], .pronto-field[data-invalid]):nth-child(5) { --row-delay: 140ms; }
+[data-shot-intro] :is(.pronto-grid__row, tbody > tr, [data-shot-row], .pronto-field[data-invalid]):nth-child(6) { --row-delay: 175ms; }
+[data-shot-intro] :is(.pronto-grid__row, tbody > tr, [data-shot-row], .pronto-field[data-invalid]):nth-child(n+7) { --row-delay: 210ms; }
+[data-shot-intro="false"] :is(.pronto-grid__row:not(.pronto-grid__heading), tbody > tr, [data-shot-row], .pronto-field[data-invalid]) {
+  opacity: 0;
+}
+[data-shot-intro="true"] :is(.pronto-grid__row:not(.pronto-grid__heading), tbody > tr, [data-shot-row], .pronto-field[data-invalid]) {
+  animation: shot-row-fade 210ms ease-out var(--row-delay) both;
+}
+
+[data-shot-intro] [data-chart-grow] {
+  transition: transform 520ms cubic-bezier(.22, 1, .36, 1);
+  transform-origin: left center;
+}
+[data-shot-intro] [data-chart-grow="negative-x"] { transform-origin: right center; }
+[data-shot-intro] [data-chart-grow="y"] { transform-origin: center bottom; }
+[data-shot-intro] [data-chart-grow="down"] { transform-origin: center top; }
+[data-shot-intro="false"] :is([data-chart-grow="x"], [data-chart-grow="negative-x"]) { transform: scaleX(0); }
+[data-shot-intro="false"] :is([data-chart-grow="y"], [data-chart-grow="down"]) { transform: scaleY(0); }
+
+@property --shot-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
+[data-shot-intro] [data-chart-sweep] {
+  transition: --shot-sweep 620ms cubic-bezier(.22, 1, .36, 1);
+}
+[data-shot-intro="false"] [data-chart-sweep] { --shot-sweep: 0deg; }
+
+[data-shot-intro] [data-chart-line] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 520ms cubic-bezier(.22, 1, .36, 1);
+}
+[data-shot-intro="false"] [data-chart-line] { stroke-dashoffset: 1; }
+[data-shot-intro="false"] [data-chart-label] { opacity: 0; }
+[data-shot-intro="true"] [data-chart-label] { animation: shot-row-fade 140ms ease-out 380ms both; }

@@ -1,0 +1,88 @@
+/* Native mine UI shared by Exploration and Development. Scene/layout code stays separate. */
+:is([data-mine-track],[data-development-track]) {
+ --mine-ui-surface:#303d47;
+ --mine-ui-text:#edf1f4;
+ --mine-ui-muted:#c7d0d6;
+ --mine-ui-accent:#40d4ff;
+ --mine-ui-focus:#007fcf;
+ --mine-ui-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.49408 3.57741C6.81951 3.25197 7.34703 3.25197 7.67246 3.57741L13.5058 9.41074C13.8312 9.73618 13.8312 10.2637 13.5058 10.5891L7.67246 16.4225C7.34703 16.7479 6.81951 16.7479 6.49408 16.4225C6.16864 16.097 6.16864 15.5695 6.49408 15.2441L11.7382 9.99994L6.49408 4.7558C6.16864 4.43036 6.16864 3.90285 6.49408 3.57741Z' fill='%23EDF1F4'/%3E%3C/svg%3E");
+}
+:is([data-mine-track],[data-development-track]) :is(.mine-step-card,.development-question) {
+ box-sizing:border-box; padding:24px; border:1px solid var(--mine-ui-accent);
+ background:var(--mine-ui-surface); color:var(--mine-ui-text);
+ box-shadow:0 8px 12px #0d171f24; overflow-wrap:anywhere;
+}
+:is([data-mine-track],[data-development-track]) :is(.mine-step-card,.development-question) :is(h2,h3) { margin:0; font-size:33.18px; line-height:36px; color:inherit; }
+:is([data-mine-track],[data-development-track]) :is(.mine-step-card,.development-question) p { margin:16px 0 0; font-size:16px; line-height:24px; color:var(--mine-ui-muted); }
+:is([data-mine-track],[data-development-track]) :is(.mine-annotation,.development-record) {
+ box-sizing:border-box; min-width:0; padding:12px 16px; border:1px solid var(--mine-ui-accent);
+ background:var(--mine-ui-surface); color:#edf2f5; font-family:inherit; font-size:12px; line-height:16px;
+ overflow:auto; overflow-wrap:anywhere;
+}
+:is([data-mine-track],[data-development-track]) :is(.mine-annotation-title,.development-record h4) { display:block; margin:0 0 12px; text-align:center; font:inherit; font-weight:700; }
+:is([data-mine-track],[data-development-track]) :is(.mine-annotation-fields,.mine-annotation dl,.development-record dl) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin:0; }
+:is([data-mine-track],[data-development-track]) :is(.mine-annotation-fields,.mine-annotation dl,.development-record dl) > div { min-width:0; }
+:is([data-mine-track],[data-development-track]) :is(.mine-annotation-label,.mine-annotation-value,.mine-annotation dt,.mine-annotation dd) { white-space:normal; overflow-wrap:anywhere; }
+:is([data-mine-track],[data-development-track]) :is(.mine-annotation-label,.mine-annotation dt,.development-record dt) { color:#c7d1d6; }
+:is([data-mine-track],[data-development-track]) :is(.mine-annotation-value,.mine-annotation dd,.development-record dd) { margin:0; font-size:16px; line-height:20px; font-weight:700; }
+:is([data-mine-track],[data-development-track]) .mine-annotation-fields > div:has(> .mine-annotation-label:empty):has(> .mine-annotation-value:empty) { display:none; }
+:is([data-mine-track],[data-development-track]) [data-annotation-offscreen] { display:none !important; }
+
+/* The native Exploration nav includes the progress links and arrows in one row. */
+[data-mine-track] .mine-step-nav { display:flex; align-items:center; justify-content:center; gap:4px; min-width:0; }
+[data-mine-track] .mine-step-nav > a:where(:not([aria-label="Previous step"]):not([aria-label="Next step"])) { flex:none; position:relative; display:grid; place-items:center; width:16px; height:32px; border:0; padding:0; background:none; font-size:0; }
+[data-mine-track] .mine-step-nav > a:where(:not([aria-label="Previous step"]):not([aria-label="Next step"]))::before { content:''; position:absolute; inset:0; margin:auto; width:100%; height:4px; border-radius:2px; background:#b4c4cf; }
+[data-mine-track] .mine-step-nav > a[aria-current=step] { width:40px; }
+[data-mine-track] .mine-step-nav > a[aria-current=step]::before { background:var(--mine-ui-accent); }
+[data-mine-track] .mine-step-nav > a:is([aria-label="Previous step"],[aria-label="Next step"]),
+[data-mine-track] :is([data-mine-step="2"] .mine-step-nav:not([data-mine-live-nav])::before,[data-mine-step="7"] .mine-step-nav:not([data-mine-live-nav])::after) { flex:none; position:relative; display:block; width:40px; height:40px; padding:0; background:var(--mine-ui-surface); font-size:0; }
+[data-mine-track] .mine-step-nav > a:is([aria-label="Previous step"],[aria-label="Next step"])::before { content:''; position:absolute; inset:0; margin:auto; width:20px; height:20px; border-radius:0; background:center / 20px no-repeat var(--mine-ui-chevron); }
+[data-mine-track] .mine-step-nav > a[aria-label="Previous step"] { margin-inline-end:auto; }
+[data-mine-track] .mine-step-nav > a[aria-label="Previous step"]::before { transform:scaleX(-1); }
+[data-mine-track] .mine-step-nav > a[aria-label="Next step"] { margin-inline-start:auto; }
+[data-mine-track] :is([data-mine-step="2"] .mine-step-nav:not([data-mine-live-nav])::before,[data-mine-step="7"] .mine-step-nav:not([data-mine-live-nav])::after) { content:''; opacity:.45; background:var(--mine-ui-surface) center / 20px no-repeat var(--mine-ui-chevron); }
+[data-mine-track] [data-mine-step="2"] .mine-step-nav:not([data-mine-live-nav])::before { margin-inline-end:auto; transform:scaleX(-1); }
+[data-mine-track] [data-mine-step="7"] .mine-step-nav:not([data-mine-live-nav])::after { margin-inline-start:auto; }
+[data-development-track] .development-controls { gap:12px; }
+[data-development-track] .development-progress { justify-content:safe center; gap:4px; }
+[data-development-track] .development-arrow { position:relative; width:40px; height:40px; color:var(--mine-ui-text); font-size:0; }
+[data-development-track] .development-arrow::before { content:''; width:20px; height:20px; background:center / 20px no-repeat var(--mine-ui-chevron); }
+[data-development-track] .development-arrow[aria-label="Previous stop"]::before { transform:scaleX(-1); }
+[data-development-track] .development-arrow[aria-disabled=true] { opacity:.45; cursor:default; pointer-events:none; }
+[data-mine-track][data-mine-ready][data-mine-renderer] .mine-step-nav { --mine-step-chevron:var(--mine-ui-chevron); }
+[data-mine-track][data-mine-ready][data-mine-renderer] .mine-step-nav > a:is([aria-label="Previous step"],[aria-label="Next step"])::before { width:20px; height:20px; background-size:20px; }
+[data-mine-track][data-mine-ready][data-mine-renderer] :is([data-mine-step="2"] .mine-step-nav::before,[data-mine-step="7"] .mine-step-nav::after) { background-size:20px; }
+:is([data-mine-track],[data-development-track]) :is(a,[tabindex]):focus-visible { outline:2px solid var(--mine-ui-focus); outline-offset:3px; }
+[data-development-track] .development-details:focus-visible { outline-offset:2px; }
+
+/* Shared native components inherit Development's existing responsive placement. */
+/* Exploration has seven cards now: its sixth question has a real Next link. */
+.mine-track[data-mine-ready] [data-mine-step="7"] .mine-step-nav:has(> a[aria-label="Next step"])::after { content:none; display:none; }
+@media (max-width:479px) {
+ body:has(.w-webflow-badge) .mine-track[data-mine-ready] .mine-step-content { padding-bottom:64px; }
+}
+[data-development-track] .mine-step-card { max-width:none; min-height:0; overflow:visible; }
+[data-development-track] .development-records > .mine-annotation { width:auto; max-width:none; max-height:none; }
+[data-development-track] .development-annotations > .mine-annotation { position:absolute; width:260px; max-width:45%; max-height:calc(100% - 16px); pointer-events:auto; }
+[data-development-track]:not([data-development-ready]) .development-pin,
+[data-development-track][data-development-ready] .development-annotations .development-pin { display:none; }
+@media (max-width:991px) {
+ /* Designer's native breakpoint rules carry priority; keep this override scoped to these two bars. */
+ .product-page-navigation[data-mine-page-navigation] { height:auto !important; min-height:0 !important; padding-top:16px; }
+ .product-page-navigation[data-mine-page-navigation] .product-navigation-row { height:auto !important; min-height:0 !important; flex:none; flex-direction:column; align-items:stretch; row-gap:4px !important; padding-inline:16px !important; }
+ .product-page-navigation[data-mine-page-navigation] .page-breadcrumb { width:100%; padding:0 !important; }
+ .product-page-navigation[data-mine-page-navigation] .page-nav-links { width:100%; max-width:100%; min-width:0; flex-shrink:0; padding-inline:0 !important; gap:24px !important; overflow-x:auto; }
+ :is([data-mine-track],[data-development-track]) :is(.mine-step-card,.development-question) { padding:16px; }
+ :is([data-mine-track],[data-development-track]) :is(.mine-step-card,.development-question) :is(h2,h3) { font-size:24px; line-height:28px; }
+ :is([data-mine-track],[data-development-track]) :is(.mine-annotation,.development-record) { padding:8px; font-size:11px; line-height:14px; }
+ :is([data-mine-track],[data-development-track]) :is(.mine-annotation-title,.development-record h4) { margin-bottom:6px; }
+ :is([data-mine-track],[data-development-track]) :is(.mine-annotation-fields,.mine-annotation dl,.development-record dl) { gap:6px; }
+ :is([data-mine-track],[data-development-track]) :is(.mine-annotation-value,.mine-annotation dd,.development-record dd) { font-size:12px; line-height:16px; }
+}
+@media (max-width:991px) and (max-height:560px) {
+ :is([data-mine-track],[data-development-track]) :is(.mine-step-card,.development-question) :is(h2,h3) { font-size:20px; line-height:24px; }
+ :is([data-mine-track],[data-development-track]) :is(.mine-step-card,.development-question) p { margin-top:12px; font-size:14px; line-height:20px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ :is([data-mine-track],[data-development-track]) :is(a,[tabindex]) { scroll-behavior:auto; }
+}

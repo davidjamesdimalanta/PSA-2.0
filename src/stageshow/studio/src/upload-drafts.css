@@ -1,0 +1,176 @@
+.gu-stage .ss-stage{overflow:hidden;background:#fff;font-family:ProntoLato,Lato,Arial,sans-serif;color:#161719}.gu-window{position:absolute;left:16px;top:12px;width:720px;height:456px;background:#fff;overflow:hidden;border:1px solid #c7c9cc;box-shadow:0 8px 30px #1f293720}.gu-window .pronto-chrome__tabs{margin-top:8px}.gu-body{padding:12px 18px}.gu-toolbar{display:flex;gap:18px;align-items:center;font-size:12px;height:34px;color:#30353a}.gu-toolbar [data-target]{font-weight:700;white-space:nowrap}.gu-table,.gu-preview-table{border:1px solid #ddd}.gu-tr{display:grid;grid-template-columns:1.1fr 2.2fr .7fr;align-items:center}.gu-tr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gu-scrim{position:absolute;inset:0;background:#17202c55;opacity:0;pointer-events:none;transition:opacity 180ms cubic-bezier(.23,1,.32,1)}.gu-scrim[data-open]{opacity:1}.gu-dialog,.gu-picker-wrap,.gu-preview-wrap{position:absolute;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1),visibility 0s linear 180ms;pointer-events:none}.gu-dialog[data-open],.gu-picker-wrap[data-open],.gu-preview-wrap[data-open]{opacity:1;visibility:visible;transform:translateY(0);transition-delay:0s;pointer-events:auto}.gu-dialog,.gu-picker,.gu-preview{background:#fff;border:1px solid #bbb;box-shadow:0 12px 28px #1a243950}.gu-dialog{left:90px;top:96px;width:520px;min-height:220px}.gu-dialog-title{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;font-size:15px;border-bottom:1px solid #e0e0e0}.gu-dialog-title span{color:#777}.gu-field{display:flex;align-items:center;gap:10px;padding:24px 20px 0;font-size:12px}.gu-field>div{flex:1;height:30px;border:1px solid #aaa;padding:7px;background:#fff}.gu-window button{font:inherit;font-size:12px;padding:6px 14px;border:1px solid #bcaaa8;background:#f9e5e2;color:#222}.gu-check{font-size:12px;margin:18px 20px}.gu-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin:18px 20px}.gu-picker-wrap{left:155px;top:46px;width:460px}.gu-picker{min-height:245px}.gu-picker-path{margin:14px 16px;padding:7px;background:#f2f2f2;font-size:12px}.gu-file,.gu-file-muted{display:flex;justify-content:space-between;margin:0 16px;padding:10px;font-size:12px}.gu-file{background:#dbeef8}.gu-file span,.gu-file-muted span{color:#777}.gu-picker-actions{display:flex;gap:8px;align-items:center;margin:14px 16px;font-size:12px}.gu-picker-actions>div{flex:1;border:1px solid #aaa;padding:6px}.gu-preview-wrap{inset:30px 12px 12px;background:white}.gu-preview{height:100%;padding:16px}.gu-panel-title{font-size:18px}.gu-preview .gu-tr{grid-template-columns:1fr 2fr .5fr}.gu-result{top:132px;min-height:170px}.gu-result-body{display:flex;align-items:center;gap:14px;padding:24px 22px 0;font-size:12px}.gu-result-body strong{color:#5135a3}.gu-result-body div div{margin-top:6px;color:#666}.gu-checkmark{color:#5135a3;font-size:24px}.gu-taskbody{display:flex;height:350px}.gu-sidebar{width:230px;background:#f4f2f7;border-right:1px solid #ddd;padding:18px 10px;font-size:12px}.gu-sidebar>div{padding:9px 10px}.gu-task{background:#dcd3ec;border:1px solid #a296b6}.gu-taskcontent{padding:24px;font-size:16px;flex:1}.gu-placeholder{height:9px;background:#e7e8ea;width:60%;margin-top:24px}.gu-placeholder.short{width:40%;margin-top:14px}.gu-taskdialog{top:104px}.gu-stage .ss-stage[data-layout=compact] .gu-window{left:8px;top:8px;width:365px;height:452px}.gu-stage .ss-stage[data-layout=compact] .gu-body{padding:10px}.gu-stage .ss-stage[data-layout=compact] .gu-toolbar{gap:9px;font-size:10px}.gu-stage .ss-stage[data-layout=compact] .gu-toolbar > span:nth-child(2),.gu-stage .ss-stage[data-layout=compact] .gu-toolbar > span:nth-child(3){display:none}.gu-stage .ss-stage[data-layout=compact] .gu-tr{grid-template-columns:1fr 2fr}.gu-stage .ss-stage[data-layout=compact] .gu-tr span:last-child{display:none}.gu-stage .ss-stage[data-layout=compact] .gu-dialog{left:15px;width:328px}.gu-stage .ss-stage[data-layout=compact] .gu-picker-wrap{left:15px;width:328px}.gu-stage .ss-stage[data-layout=compact] .gu-preview-wrap{inset:28px 8px 12px}.gu-stage .ss-stage[data-layout=compact] .gu-sidebar{width:210px}.gu-stage .ss-stage[data-layout=compact] .gu-taskcontent{padding:16px}.gu-stage .ss-stage[data-layout=compact] .gu-picker-actions>span{display:none}@media(prefers-reduced-motion:reduce){.gu-stage .gu-dialog,.gu-stage .gu-picker-wrap,.gu-stage .gu-preview-wrap,.gu-stage .gu-scrim{transition:none}}
+
+/* The window is the ground; overlays settle without re-layering their text. */
+.gu-preview .gu-tr{grid-template-columns:1fr 1fr 2fr}
+.gu-window{left:0;top:0;width:720px;height:460px;box-shadow:none}
+.gu-dialog,.gu-picker-wrap,.gu-preview-wrap{will-change:transform}
+.gu-preview .gu-toolbar [data-target]{padding-right:20px}
+.gu-stage .ss-stage[data-layout=compact] .gu-window{left:0;top:0;width:358px;height:460px}
+.gu-stage .ss-stage[data-layout=compact] .gu-dialog{left:15px;width:328px}
+.gu-window{border:0}
+.gu-dialog-title{padding:20px}
+.gu-stage .ss-stage[data-layout=compact] .gu-body{padding:16px}
+
+.gu-grids{position:relative;min-height:290px}.gu-grid-layer{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 180ms cubic-bezier(.23,1,.32,1),visibility 0s linear 180ms}.gu-grid-layer[data-show]{opacity:1;visibility:visible;transition-delay:0s}.gu-check[data-target]{width:max-content;padding:4px 8px;margin-left:12px}@media(prefers-reduced-motion:reduce){.gu-grid-layer{transition:none}}
+.gu-options{display:flex;gap:22px;padding:16px 20px 0;font-size:12px;color:#555}.gu-upload .gu-check{margin-top:9px;margin-bottom:9px}.gu-upload{min-height:270px;top:70px}.gu-source{top:120px;left:165px;width:390px;min-height:130px}.gu-source-actions{display:flex;justify-content:center;gap:12px;padding:25px}.gu-source-actions button:first-child{background:#d8f2f7;border-color:#70b3bd}.gu-stage .ss-stage[data-layout=compact] .gu-source{left:38px;width:280px}.gu-stage .ss-stage[data-layout=compact] .gu-options{gap:8px;font-size:10px}.gu-stage .ss-stage[data-layout=compact] .gu-upload{top:55px}
+
+.gu-tool-slot{position:relative;min-width:145px;height:26px}.gu-tool-slot>span{position:absolute;left:0;top:5px;opacity:0;visibility:hidden;white-space:nowrap;transition:opacity 160ms cubic-bezier(.23,1,.32,1),visibility 0s linear 160ms}.gu-tool-slot>span[data-show]{opacity:1;visibility:visible;transition-delay:0s}@media(prefers-reduced-motion:reduce){.gu-tool-slot>span{transition:none}}
+/* Opaque windows avoid exposing underlying interface text during a handoff. */
+.gu-dialog,.gu-picker-wrap,.gu-preview-wrap{opacity:1;transform:translateY(18px) scale(.94);transition:transform 220ms cubic-bezier(.23,1,.32,1),visibility 0s linear 220ms}
+.gu-dialog[data-open],.gu-picker-wrap[data-open],.gu-preview-wrap[data-open]{opacity:1;transform:translateY(0) scale(1);transition-delay:0s}
+.gu-task{background:transparent;border-color:transparent;transition:background-color 120ms ease-out,border-color 120ms ease-out}
+.gu-task[data-hover],.gu-task[data-open]{background:#dcd3ec;border-color:#a296b6}
+@media(prefers-reduced-motion:reduce){.gu-dialog,.gu-picker-wrap,.gu-preview-wrap{transition:none}}
+@media(prefers-reduced-motion:reduce){.gu-task{transition:none}}
+.gu-stage .ss-stage[data-layout=compact] .gu-preview .gu-tr{grid-template-columns:1fr 1.7fr}
+.gu-preview .gu-tr{grid-template-columns:1fr 1fr 1fr 2fr}
+/* The preview numbers the heading and data rows as shown in the walkthrough. */
+.gu-preview .gu-tr{grid-template-columns:42px 1fr .85fr .85fr 1.7fr}
+.gu-stage .ss-stage[data-layout=compact] .gu-preview .gu-tr{grid-template-columns:28px 1fr .8fr 1.5fr}
+.gu-mapping-identity{display:flex;align-items:center;gap:12px;margin:2px 0 10px;font-size:11px;white-space:nowrap}
+.gu-mapping-identity span:first-child{color:#687078}
+.gu-mapping-identity b{font-weight:600}
+.gu-mapping .gu-tr{grid-template-columns:1.1fr .65fr 1.5fr 1.1fr}
+.gu-stage .ss-stage[data-layout=compact] .gu-mapping .gu-tr{grid-template-columns:1fr .6fr 1.35fr}
+.gu-stage .ss-stage[data-layout=compact] .gu-mapping-identity{gap:7px;font-size:10px}
+.gu-stage .ss-stage[data-layout=compact] .gu-mapping-identity span:last-child{overflow:hidden;text-overflow:ellipsis}
+.gu-upload-template{display:flex;gap:14px;margin:18px 20px 0;font-size:12px}
+.gu-taskdialog{top:70px}.gu-taskdialog .gu-field{padding-top:12px}.gu-taskdialog .gu-check{margin-top:9px;margin-bottom:9px}.gu-stage .ss-stage[data-layout=compact] .gu-taskdialog{top:55px}
+.gu-task-choices{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;margin:14px 20px 0;font-size:11px;color:#777}.gu-task-choices>div{display:flex;flex-direction:column;gap:5px}.gu-task-choices b{font-weight:400;color:#555}.gu-task-config{color:#777}
+.gu-upload .gu-field{padding-top:12px}
+.gu-file-stats{display:flex;justify-content:flex-end;gap:6px;height:14px;margin:2px 20px -6px;font-size:11px;color:#555;opacity:0;transition:opacity 140ms ease-out;font-variant-numeric:tabular-nums}
+.gu-file-stats[data-show]{opacity:1}
+.gu-upload .gu-upload-choices{margin-top:4px}
+.gu-upload::after{content:"";position:absolute;inset:0;background:#17202c55;opacity:0;pointer-events:none;transition:opacity 180ms cubic-bezier(.23,1,.32,1)}
+.gu-upload[data-covered]::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.gu-upload::after,.gu-file-stats{transition:none}}
+.gu-window .gu-browse-icon{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;padding:0;background:#30353a;color:#fff;border-color:#30353a}
+.gu-picker{background:#202020;color:#f0f0f0;border-color:#555}
+.gu-picker .gu-dialog-title{border-color:#444}.gu-picker .gu-dialog-title span{color:#ddd}
+.gu-picker-path{background:#343434;color:#eee}.gu-file{background:transparent}.gu-file[data-selected]{background:#38526a}
+.gu-file span,.gu-file-muted span{color:#c8c8c8}.gu-picker-actions>div{box-sizing:border-box;height:30px;line-height:16px;min-width:0;color:#fff;background:#2c2c2c;border-color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gu-window .gu-picker-actions button{background:#3a3a3a;color:#fff;border-color:#777}
+.gu-stage .ss-stage[data-layout=compact] .gu-picker-wrap{top:14px}
+.gu-stage .ss-stage[data-layout=compact] .gu-picker-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px}
+.gu-stage .ss-stage[data-layout=compact] .gu-picker-actions>span{display:block;grid-column:1/-1}
+.gu-upload .gu-field label{white-space:nowrap}
+.gu-exception-stage .ss-stage{background:#fff;overflow:hidden;color:#252329;font-family:ProntoLato,Lato,Arial,sans-serif}
+.gu-exception-window{position:absolute;inset:0;background:#fff}
+.gu-exception-app{display:flex;height:100%}
+.gu-exception-sidebar{width:198px;flex:none;background:#f4f0f8;border-right:1px solid #ddd7e4;font-size:11px}
+.gu-exception-sidebar div{padding:9px 12px;background:#e6def1;border-bottom:1px solid #d0c5df}
+.gu-exception-sidebar span{display:block;padding:9px 14px;white-space:nowrap}
+.gu-exception-sidebar .gu-exception-selected{color:#51329a;font-weight:700}
+.gu-exception-main{flex:1;min-width:0;background:#eaf5fc}
+.gu-exception-title{height:52px;padding:16px 18px;background:#f7f7f8;border-bottom:1px solid #ddd;font-size:17px}
+.gu-exception-report{padding:14px 18px;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#202630}
+.gu-exception-label{font-weight:700}.gu-exception-rule{height:1px;background:#7b8c99;margin:3px 0 3px}.gu-exception-line{max-width:480px;white-space:normal}
+.gu-exception-stage .ss-stage[data-layout=compact] .gu-exception-sidebar{width:112px;font-size:10px}
+.gu-exception-stage .ss-stage[data-layout=compact] .gu-exception-sidebar div{padding:8px 7px;white-space:normal}
+.gu-exception-stage .ss-stage[data-layout=compact] .gu-exception-sidebar span{padding:8px 7px;white-space:normal}
+.gu-exception-stage .ss-stage[data-layout=compact] .gu-exception-sidebar span:nth-of-type(2),.gu-exception-stage .ss-stage[data-layout=compact] .gu-exception-sidebar span:nth-of-type(3){display:none}
+.gu-exception-stage .ss-stage[data-layout=compact] .gu-exception-title{font-size:15px;padding:16px 12px}
+.gu-exception-stage .ss-stage[data-layout=compact] .gu-exception-report{padding:14px 12px;font-size:10px;line-height:1.5}
+
+/* Stock lookup following the upload. The detail surface is a separate Pronto view. */
+.gu-stock-stage .ss-stage{background:#fff;overflow:hidden;color:#20252b;font-family:ProntoLato,Lato,Arial,sans-serif}
+.gu-stock-window{position:absolute;inset:0;background:#fff;overflow:hidden}
+.gu-stock-list,.gu-stock-detail-view{position:absolute;inset:var(--pronto-title-height) 0 0;background:#fff}
+.gu-stock-toolbar{display:flex}
+.gu-stock-tab{height:30px;padding:8px 18px;border-bottom:1px solid #dedede;font-size:11px}
+.gu-stock-table{margin:0 15px;border:1px solid #e4e4e4;font-size:11px}
+.gu-stock-row{display:grid;grid-template-columns:.8fr 2.4fr 1.5fr 1.4fr;align-items:center}
+.gu-stock-row span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gu-stock-detail-view{visibility:hidden;opacity:0;transform:translateY(3px);will-change:transform;transition:opacity 120ms ease-out,transform 120ms ease-out,visibility 0s linear 120ms}
+.gu-stock-list{opacity:1;visibility:visible;transition:opacity 80ms ease-out,visibility 0s linear 80ms}
+.gu-stock-list[data-leaving]{opacity:0;visibility:hidden;pointer-events:none}
+.gu-stock-detail-view[data-open]{visibility:visible;opacity:1;transform:translateY(0);transition-delay:0s}
+.gu-stock-tabs{display:flex}.gu-stock-tabs span:first-child{align-self:stretch;display:flex}
+.gu-stock-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 18px;
+}
+.gu-stock-detail-grid > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.gu-stock-primary {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.2fr);
+}
+.gu-stock-detail-grid h3 { font-size: 11px; margin: 0 0 2px; }
+.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-toolbar span:nth-child(3),.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-toolbar span:nth-child(4),.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-toolbar span:nth-child(5),.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-toolbar span:nth-child(8){display:none}
+.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-table{margin:0 12px;font-size:10px}
+.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-row{grid-template-columns:.85fr 1.8fr 1.25fr}.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-row span:last-child{display:none}.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-tabs span:nth-child(n+5){display:none}
+.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+}
+.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-primary {
+  grid-template-columns: minmax(54px, .5fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.gu-stock-stage .ss-stage[data-layout=compact] .gu-stock-dimensions {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gu-stock-dimensions h3 { grid-column: 1 / -1; }
+@media(prefers-reduced-motion:reduce){.gu-stock-list,.gu-stock-detail-view{transition:none}}
+
+/* Uploading result follows the recorded gear, row count, and status layout. */
+.gu-result-body{align-items:flex-start;gap:18px;padding:20px 22px 0}
+.gu-result-badge{display:flex;flex:none;align-items:flex-start;justify-content:flex-start;width:44px;height:34px;padding:5px;color:#fff;background:#6036a7;clip-path:polygon(0 0,100% 0,0 100%)}
+.gu-result-content{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.gu-result-body .gu-result-rows{display:flex;gap:8px;margin:0;color:#252329;font-variant-numeric:tabular-nums}
+.gu-result-content strong{font-size:12px;color:#5135a3}
+
+/* Replace the previous grid first, then reveal the mapping on a white surface. */
+.gu-grids{background:#fff}
+.gu-grid-layer:first-child,.gu-tool-slot>span:first-child{opacity:1;visibility:hidden;transition:none}
+.gu-grid-layer:first-child[data-show],.gu-tool-slot>span:first-child[data-show]{visibility:visible}
+.gu-grid-layer:last-child,.gu-tool-slot>span:last-child{opacity:0;visibility:hidden;transition:opacity 150ms cubic-bezier(.23,1,.32,1),visibility 0s 150ms}
+.gu-grid-layer:last-child[data-show],.gu-tool-slot>span:last-child[data-show]{opacity:1;visibility:visible;transition-delay:0s}
+.gu-tool-slot>span[data-target=mapping]{padding-right:14px}
+@media(prefers-reduced-motion:reduce){.gu-grid-layer:last-child,.gu-tool-slot>span:last-child{transition:none}}
+
+/* The list and mapping views have different action order, as in Pronto. */
+.gu-main-toolbar{height:34px;position:relative}
+.gu-toolbar-view{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity 150ms cubic-bezier(.23,1,.32,1),visibility 0s 150ms}
+.gu-toolbar-view:first-child{opacity:1;transition:none}
+.gu-toolbar-view[data-show]{visibility:visible;opacity:1;transition-delay:0s}
+.gu-stage .ss-stage[data-layout=compact] .gu-main-toolbar .gu-toolbar-view>span{display:inline}
+@media(prefers-reduced-motion:reduce){.gu-toolbar-view{transition:none}}
+/* The example keeps the heading visible when the optional preview is enabled. */
+.gu-upload .gu-subcheck{font-size:12px;margin:0 20px 4px 40px;color:#a4a4a4}
+.gu-upload .gu-subcheck[data-enabled]{color:#30353a}
+.gu-taskdialog .gu-subcheck{font-size:12px;margin:0 20px 4px 40px;color:#a4a4a4}
+.gu-stage .ss-stage[data-layout=compact] .gu-preview .gu-toolbar>span:nth-child(2){display:block}
+
+/* The recorded import briefly creates the spool before upload completion. */
+.gu-result .gu-dialog-title .ss-roll,.gu-result .gu-dialog-title .ss-roll span{color:#161719}
+.gu-result-content{position:relative;flex:1;min-height:55px}
+.gu-progress-phase,.gu-complete-phase{position:absolute;inset:0 auto auto 0;opacity:0;visibility:hidden;transition:opacity 140ms ease,visibility 0s linear 140ms}
+.gu-progress-phase[data-show],.gu-complete-phase[data-show]{opacity:1;visibility:visible;transition-delay:0s}
+.gu-progress-phase{display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:11px;color:#555}
+.gu-progress-track{width:110px;height:8px;border:1px solid #aaa;background:#fff}
+.gu-progress-track i{display:block;width:100%;height:100%;background:#6036a7;transform:scaleX(.05);transform-origin:left;transition:transform 500ms cubic-bezier(.23,1,.32,1)}
+.gu-progress-track[data-uploading] i{transform:scaleX(.7)}
+.gu-complete-phase{display:flex;flex-direction:column;gap:4px;white-space:nowrap}
+.gu-result .gu-dialog-actions{opacity:0;visibility:hidden;transition:opacity 140ms ease,visibility 0s linear 140ms}
+.gu-result .gu-dialog-actions[data-complete]{opacity:1;visibility:visible;transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.gu-progress-phase,.gu-complete-phase,.gu-progress-track i,.gu-result .gu-dialog-actions{transition:none}}
+.gu-result-body .gu-progress-phase,.gu-result-body .gu-complete-phase,.gu-result-body .gu-progress-track{margin-top:0}
+
+/* Keep template action visible in the compact comparison. */
+.gu-stage .ss-stage[data-layout=compact] .gu-template-table .gu-tr{grid-template-columns:.95fr 1.55fr .43fr;column-gap:5px}
+.gu-stage .ss-stage[data-layout=compact] .gu-template-table .gu-tr span:last-child{display:block}
+.gu-mapping-title>span{min-width:0}
+
+.gu-preview{padding:0}
+.gu-preview-table{margin:12px 14px}
+.gu-stage .ss-stage[data-layout=compact] .gu-preview .gu-tr>span{display:block}
+.gu-stage .ss-stage[data-layout=compact] .gu-preview .gu-tr>span:nth-child(4){display:none}

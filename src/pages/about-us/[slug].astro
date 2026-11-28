@@ -1,0 +1,35 @@
+---
+/**
+ * About Us pages (`/about-us/our-team`, `/about-us/services`, `/about-us/psa-cloud`).
+ * Loads only `wf-company-contact.css`.
+ */
+import WebflowPageLayout from '../../layouts/WebflowPageLayout.astro';
+import '../../styles/webflow/wf-company-contact.css';
+import WfPageIslands from '../../components/webflow/WfPageIslands.astro';
+import { getPagesByPrefix, type WebflowPageRecord } from '../../lib/webflow/loadPage';
+
+export function getStaticPaths() {
+  return getPagesByPrefix('/about-us/').map((page) => ({
+    params: { slug: page.route.replace(/^\/about-us\//, '') },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: WebflowPageRecord;
+}
+
+const { page } = Astro.props;
+---
+
+<WebflowPageLayout
+  title={page.title}
+  description={page.description}
+  archetype={page.archetype}
+  bodyClass={page.bodyClass}
+  hasSubNav={page.features.hasSubNav}
+>
+  {page.subnavHtml && <Fragment slot="subnav" set:html={page.subnavHtml} />}
+  <Fragment set:html={page.mainHtml} />
+  <WfPageIslands features={page.features} />
+</WebflowPageLayout>

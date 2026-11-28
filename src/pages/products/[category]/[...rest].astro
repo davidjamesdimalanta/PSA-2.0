@@ -1,0 +1,39 @@
+---
+/**
+ * Dynamic static route for all 16 Webflow 2.0 Product pages + Capabilities reference page
+ * (`/products/<category>/<slug...>`). Imports only `wf-products.css`.
+ */
+import WebflowPageLayout from '../../../layouts/WebflowPageLayout.astro';
+import '../../../styles/webflow/wf-products.css';
+import WfPageIslands from '../../../components/webflow/WfPageIslands.astro';
+import { getPagesByPrefix, type WebflowPageRecord } from '../../../lib/webflow/loadPage';
+
+export function getStaticPaths() {
+  return getPagesByPrefix('/products/').map((page) => {
+    const segments = page.route.replace(/^\/products\//, '').split('/');
+    const [category, ...restParts] = segments;
+    return {
+      params: { category, rest: restParts.join('/') },
+      props: { page },
+    };
+  });
+}
+
+interface Props {
+  page: WebflowPageRecord;
+}
+
+const { page } = Astro.props;
+---
+
+<WebflowPageLayout
+  title={page.title}
+  description={page.description}
+  archetype={page.archetype}
+  bodyClass={page.bodyClass}
+  hasSubNav={page.features.hasSubNav}
+>
+  {page.subnavHtml && <Fragment slot="subnav" set:html={page.subnavHtml} />}
+  <Fragment set:html={page.mainHtml} />
+  <WfPageIslands features={page.features} />
+</WebflowPageLayout>

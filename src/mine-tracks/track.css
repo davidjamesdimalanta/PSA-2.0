@@ -1,0 +1,109 @@
+.mine-track {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1441px;
+  margin-inline: auto;
+  border-inline: 1px solid var(--_website--semantic-colours---outline-variant, #c7d0d6);
+  overflow-x: clip;
+}
+.mine-canvas-stage { height: 0; overflow: clip; }
+.mine-step { position: relative; scroll-margin-top: 0; }
+.mine-opening-fixture { aspect-ratio: 1440 / 750; }
+.mine-track .mine-opening-fixture [data-mine-opening-scene] { top: 0; }
+.mine-step-image-desktop, .mine-step-image-mobile { display: block; width: 100%; height: auto; }
+.mine-step-image-mobile { display: none; }
+.mine-step-content { position: relative; margin-inline: auto; max-width: 1200px; padding: 24px 16px; }
+.mine-entry-link {
+  position: absolute;
+  z-index: 2;
+  margin-top: 12px;
+  padding: 8px 12px;
+  color: #303d47;
+  background: #edf1f4;
+  text-decoration: underline;
+  outline: 2px solid #0094f8;
+  outline-offset: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+.mine-entry-link:focus { opacity: 1; pointer-events: auto; }
+.mine-step-card {
+  box-sizing: border-box;
+  max-width: 440px;
+  padding: 24px;
+  background: #303d47;
+  border: 1px solid #40d4ff;
+  color: #edf1f4;
+}
+.mine-step-card h3 { margin: 0; font-size: clamp(24px, 3vw, 33.18px); line-height: 1.12; }
+.mine-step-card p { margin: 16px 0 0; color: #c7d0d6; white-space: pre-line; }
+.mine-step-nav { display: flex; gap: 8px; align-items: center; margin-top: 16px; }
+.mine-step-link { color: #edf1f4; background: #303d47; padding: 8px 12px; }
+.mine-step-link[aria-current="step"] { border-bottom: 3px solid #40d4ff; }
+.mine-step-link:focus-visible { outline: 2px solid #007fcf; outline-offset: 3px; }
+
+.mine-annotation {
+  box-sizing: border-box;
+  width: 260px;
+  max-width: 45%;
+  padding: 12px 16px;
+  background: #303d47;
+  border: 1px solid #40d4ff;
+  color: #edf2f5;
+  font-size: 12px;
+  line-height: 16px;
+}
+.mine-annotation-title {
+  display: block;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.mine-annotation-offscreen { margin-bottom: 8px; color: #c7d1d6; }
+.mine-annotation dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+}
+.mine-annotation dt { color: #c7d1d6; }
+.mine-annotation dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .mine-track { border-inline-width: 0; }
+  .mine-opening-fixture { aspect-ratio: 390 / 700; }
+  .mine-step-image-desktop { display: none; }
+  .mine-step-image-mobile { display: block; }
+  .mine-step-card { padding: 16px; }
+  .mine-annotation {
+    max-width: 47%;
+    padding: 8px;
+    font-size: 11px;
+    line-height: 14px;
+  }
+  .mine-annotation-title { margin-bottom: 6px; }
+  .mine-annotation dl { gap: 6px; }
+  .mine-annotation dd {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .mine-annotation {
+    max-width: calc(50% - 12px);
+    padding: 6px;
+    font-size: 10px;
+    line-height: 12px;
+  }
+  .mine-annotation-title { margin-bottom: 4px; }
+  .mine-annotation dl { gap: 4px; }
+  .mine-annotation dd { font-size: 11px; line-height: 13px; }
+}

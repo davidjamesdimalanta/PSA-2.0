@@ -1,0 +1,22 @@
+.rr-stage .ss-stage{overflow:hidden;background:#fff;color:#1c2932;font-family:ProntoLato,Lato,Arial,sans-serif}
+.rr-window,.rr-request,.rr-order{position:absolute;inset:0;background:#fff;overflow:hidden}
+.rr-window .pronto-chrome{box-sizing:border-box}
+.rr-content{padding:16px 20px}.rr-badge{flex:none;padding:6px 11px;border-radius:20px;background:#e1f2f4;color:#087c8e;font-size:11px;font-weight:700;white-space:nowrap}
+.rr-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.rr-action button{border:0;border-radius:3px;padding:9px 12px;background:#087e90;color:#fff;font:600 11px Lato,Arial,sans-serif}.rr-action button[data-pressed]{background:#075f6d}
+.rr-table,.rr-order-table{border:1px solid #e0e4e7}.rr-row,.rr-order-row{display:grid;grid-template-columns:1.2fr 1fr .8fr;align-items:center}.rr-row span,.rr-order-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rr-fields{display:grid;grid-template-columns:1.4fr .8fr 1.2fr;gap:12px;margin:0 0 16px}.rr-fields div{min-width:0}.rr-fields span{display:block;margin-bottom:5px;color:#6d7881;font-size:10px}.rr-fields strong{display:block;overflow:hidden;padding:8px;border:1px solid #d6dde2;background:#f6f8f9;font-size:11px;white-space:nowrap;text-overflow:ellipsis}.rr-section-title{display:block;margin-bottom:10px;font-size:13px}.rr-order-row{grid-template-columns:2fr .7fr .8fr 1fr}
+.rr-order{visibility:hidden;will-change:transform;transform:scale(.98);transition:transform 220ms cubic-bezier(.23,1,.32,1),visibility 0s linear 220ms}.rr-order[data-open]{visibility:visible;transform:translateY(0);transition-delay:0s}.rr-stage .ss-stage[data-layout=compact] .rr-content{padding:16px 14px}.rr-stage .ss-stage[data-layout=compact] .rr-row{grid-template-columns:1.1fr 1fr .8fr}.rr-stage .ss-stage[data-layout=compact] .rr-fields{grid-template-columns:1.4fr 1fr;gap:8px}.rr-stage .ss-stage[data-layout=compact] .rr-fields div:last-child{grid-column:1/-1}.rr-stage .ss-stage[data-layout=compact] .rr-order-row{grid-template-columns:1.4fr .75fr 1fr}.rr-stage .ss-stage[data-layout=compact] .rr-order-row span:nth-child(3){display:none}
+@media(prefers-reduced-motion:reduce){.rr-order{transition:none}}
+
+.rr-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  background: #e4e6e9;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border: 1px solid #c7c6c7;
+  border-radius: 3px;
+}
+.rr-route span{font-size:10px;color:#5e5b66}
+.rr-route strong{font-size:11px;font-weight:500}

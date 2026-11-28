@@ -1,0 +1,68 @@
+.di-project-stage .ss-stage{background:#fff;overflow:hidden;color:#292633;font:12px Lato,Arial,sans-serif}
+.di-project-window{position:absolute;inset:0;background:#fff;overflow:hidden}
+.di-project-window button{font:inherit;color:inherit;border:0;background:transparent;cursor:default}
+.di-project-browser{height:30px;background:#eef0f3;border-bottom:1px solid #d6d9de;display:flex;align-items:center;gap:16px;padding:0 12px;color:#5e6470;box-sizing:border-box}
+.di-project-browser>span:nth-child(2){flex:1;background:#fff;border-radius:12px;padding:3px 12px;font-size:10px}.di-project-browser button{position:relative;padding:4px;display:flex}.di-project-browser i{position:absolute;right:2px;top:2px;width:5px;height:5px;border-radius:50%;background:#3268c9}.di-project-title div{min-width:0;flex-direction:column}.di-project-title strong{white-space:nowrap;text-overflow:ellipsis}
+.di-project-toolbar{display:flex}
+.di-project-view-wrap{height:36px}.di-project-view{height:36px;box-sizing:border-box;display:flex;align-items:center;gap:18px;padding:0 18px;color:#514b58;opacity:1;transition:opacity 140ms ease-out}.di-project-view-wrap[data-hiding] .di-project-view{opacity:0}.di-project-view button{display:flex;align-items:center;padding:11px 7px}.di-project-view>span:last-child{background:#f0eef2;padding:5px 8px}
+.di-project-grid{margin:0 18px;border:1px solid #e1dce7;transform:translateY(0);will-change:transform;transition:transform 180ms cubic-bezier(.23,1,.32,1)}.di-project-grid-state[data-exporting] .di-project-grid{transform:translateY(-36px)}.di-project-row{display:grid;grid-template-columns:1fr .95fr 2.35fr 1.35fr;align-items:center}.di-project-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.di-project-menu,.di-project-downloads{position:absolute;z-index:5;background:#fff;border:1px solid #d4d0d9;box-shadow:0 8px 22px #241c2e26;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity 150ms ease-out,transform 150ms ease-out,visibility 0s 150ms}.di-project-menu[data-open],.di-project-downloads[data-open]{opacity:1;visibility:visible;transform:translateY(0);transition-delay:0s}
+.di-project-menu{left:91px;top:calc(30px + var(--pronto-title-height) + 70px);width:180px}.di-project-menu>div,.di-project-downloads>div:first-child{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f7f6f8;font-weight:700}.di-project-menu>span{display:block;padding:6px 12px;line-height:14px}.di-project-menu>span[aria-disabled=true]{color:#a4a0a9}.di-project-menu>span[data-hover]{background:#e5dff0}
+.di-project-menu{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 150ms cubic-bezier(.23,1,.32,1),visibility 0s linear 150ms}.di-project-menu[data-open]{clip-path:inset(0);transform:none;transition-delay:0s}
+.di-project-progress-wrap{position:absolute;inset:30px 0 0;z-index:6;background:#25202c55;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 160ms ease-out,visibility 0s 160ms}.di-project-progress-wrap[data-open]{opacity:1;visibility:visible;transition-delay:0s}.di-project-progress{position:relative;width:240px;background:#fff;box-shadow:0 8px 24px #241c2e33;padding:15px 18px 20px;display:flex;flex-direction:column;gap:12px}.di-project-progress>div{display:flex;justify-content:space-between;font-size:15px}.di-project-progress>strong{font-size:11px}.di-project-progress>span{align-self:start;background:#e8def3;padding:4px 7px;font-size:10px}.di-project-progress i{position:absolute;right:28px;top:47px;width:28px;height:28px;border:4px solid #e5e1ed;border-top-color:#625181;border-radius:50%;animation:di-project-spin 1s linear infinite}
+@keyframes di-project-spin{to{transform:rotate(360deg)}}
+.di-project-downloads{top:27px;right:8px;width:250px}.di-project-downloads>div:last-child{padding:12px;display:flex;flex-direction:column;gap:5px}.di-project-downloads small{color:#69636d}.di-project-downloads [data-hover]{background:#f1eef5}
+.di-project-excel-wrap{position:absolute;inset:0;z-index:7;visibility:hidden;transform:translateY(10px);transition:transform 220ms cubic-bezier(.23,1,.32,1),visibility 0s 220ms}.di-project-excel-wrap[data-open]{visibility:visible;transform:translateY(0);transition-delay:0s}.di-project-excel{height:100%;background:#fff;overflow:hidden;box-shadow:0 8px 24px #142d1f28}.di-project-excel-title{height:38px;background:#f2f3f2;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid #d5d8d5}.di-project-excel-title b{color:#217346;font-size:15px}.di-project-excel-title span:nth-child(2){flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.di-project-ribbon{height:38px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #d5d8d5;white-space:nowrap}.di-project-formula{height:26px;display:flex;align-items:center;gap:20px;padding:0 16px;border-bottom:1px solid #d6dad6;color:#526055}.di-project-formula span{border-left:1px solid #d6dad6;padding-left:16px;flex:1}.di-project-sheet{padding:0 16px}.di-project-sheet-row{display:grid;grid-template-columns:1fr .95fr 2.35fr 1.35fr;min-height:28px;background:#fffde6}.di-project-sheet-row span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:6px;border-right:1px solid #dadbcf;border-bottom:1px solid #dadbcf;font-size:11px}.di-project-sheet-head{background:#252b26;color:#fff;font-weight:700}.di-project-sheet-tab{margin:12px 16px;color:#217346;font-weight:700}
+.di-project-excel{position:relative}.di-project-sheet-empty{background:#fff}.di-project-sheet-tab{position:absolute;bottom:0;left:0;right:0;margin:0;padding:8px 16px;background:#f7f8f7;border-top:1px solid #d5d8d5}
+/* Keep the modal opaque while the backdrop changes; text never mixes with the grid. */
+.di-project-progress-wrap{opacity:1;background-color:transparent;transition:background-color 160ms ease-out,visibility 0s 160ms}.di-project-progress-wrap[data-open]{background-color:#25202c55;transition-delay:0s}.di-project-progress{transform:translateY(8px);will-change:transform;transition:transform 180ms cubic-bezier(.23,1,.32,1)}.di-project-progress-wrap[data-open] .di-project-progress{transform:translateY(0)}
+.di-project-progress i{animation-play-state:paused}.di-project-progress-wrap[data-open] i{animation-play-state:running}
+.di-project-menu,.di-project-downloads,.di-project-excel-wrap{will-change:transform}.di-project-excel-wrap{transform:translateY(10px) scale(.96);transform-origin:center}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-toolbar span:nth-child(3),:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-toolbar span:nth-child(4){display:none}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-view{padding-inline:12px}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-grid{margin-inline:12px}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-row{grid-template-columns:1fr 2fr}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-sheet-row{grid-template-columns:1fr 2fr}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-row>span:nth-child(2),:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-row>span:nth-child(4){display:none}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-sheet-row>span:nth-child(2),:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-sheet-row>span:nth-child(4){display:none}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-menu{left:86px}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-downloads{width:230px}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-sheet-row span{font-size:10px}
+@media(prefers-reduced-motion:reduce){.di-project-menu,.di-project-downloads,.di-project-progress-wrap,.di-project-progress,.di-project-excel-wrap,.di-project-view-wrap,.di-project-view,.di-project-grid{transition:none}.di-project-progress i{animation:none}}
+
+.di-project-protected{min-height:28px;display:flex;align-items:center;gap:8px;padding:8px 12px;box-sizing:border-box;background:#fff9d9;border-bottom:1px solid #e2dab0;color:#4c4a38;font-size:10px}.di-project-protected strong{white-space:nowrap}.di-project-protected span{flex:1}.di-project-protected button{flex:none;border:1px solid #c9c7b5;background:#fff;padding:3px 7px;font-size:10px;white-space:nowrap}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-protected{flex-wrap:wrap}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-protected span{flex-basis:calc(100% - 100px);line-height:1.25}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-protected button{margin-left:auto}
+:where(.di-project-stage .ss-stage[data-layout=wide]) .di-project-sheet-empty:nth-child(n+9){display:none}
+
+/* The recording opens a separate Excel window, then maximizes it. */
+.di-project-excel-wrap{inset:24px 64px;transform:translateY(8px) scale(.98);transition:inset 220ms cubic-bezier(.23,1,.32,1),transform 220ms cubic-bezier(.23,1,.32,1),visibility 0s 220ms}
+.di-project-excel-wrap[data-open]{transform:none;transition-delay:0s}
+.di-project-excel-wrap[data-maximized]{inset:0}
+.di-project-excel-title button{min-width:28px;min-height:26px;padding:4px 6px;line-height:1;display:grid;place-items:center}
+.di-project-protected button{min-height:24px}
+.di-project-protected span{flex:0 0 250px;line-height:1.25}
+.di-project-excel{display:flex;flex-direction:column}
+.di-project-excel-title,.di-project-ribbon,.di-project-protected-wrap,.di-project-formula,.di-project-sheet-tab{flex:none}
+.di-project-sheet{flex:1;min-height:0;overflow:hidden;mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}
+.di-project-sheet-tab{position:static}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-excel-wrap{inset:28px 12px}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-excel-wrap[data-maximized]{inset:0}
+:where(.di-project-stage .ss-stage[data-layout=compact]) .di-project-protected span{flex:0 0 160px}
+@media(prefers-reduced-motion:reduce){.di-project-excel-wrap{transition:none;transform:none}}
+.di-project-protected-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;transition:grid-template-rows 180ms ease-out}
+.di-project-protected-wrap[data-dismissed] {
+  grid-template-rows: 0fr;
+  transition-delay: 80ms;
+}
+.di-project-protected{min-height:0;overflow:hidden;transition:opacity 80ms ease-out,padding 180ms ease-out,border-width 180ms ease-out}
+.di-project-protected-wrap[data-dismissed] .di-project-protected {
+  opacity: 0;
+  padding-block: 0;
+  border-bottom-width: 0;
+  transition-delay: 0s, 80ms, 80ms;
+}
+@media(prefers-reduced-motion:reduce){.di-project-protected-wrap,.di-project-protected{transition:none}}
+
+.di-project-title>span:first-child{min-width:0}

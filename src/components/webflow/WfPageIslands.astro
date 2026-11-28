@@ -1,0 +1,41 @@
+---
+/**
+ * WfPageIslands — Conditional client-island hydrator for Webflow 2.0 parity pages.
+ *
+ * Mounts ONLY the interactive controllers required by the current page's feature flags
+ * so static pages (Blog, Services, Capabilities) ship near-zero client JavaScript.
+ */
+
+import type { WebflowPageFeatures } from '../../lib/webflow/loadPage';
+import WfProductSubNav from './WfProductSubNav';
+import WfHeroLottie from './WfHeroLottie';
+import WfShowcaseTabs from './WfShowcaseTabs';
+import WfStageshowHydrator from './WfStageshowHydrator';
+import WfKeyboardScroller from './WfKeyboardScroller';
+import WfExpandingPhotoCards from './WfExpandingPhotoCards';
+import WfTeamGlobe from './WfTeamGlobe';
+import WfCloudHero from './WfCloudHero';
+import WfResourceBrowser from './WfResourceBrowser';
+import WfWebinarAction from './WfWebinarAction';
+import WfContactForm from './WfContactForm';
+import WfScrollingMineStage from './WfScrollingMineStage';
+
+interface Props {
+  features: WebflowPageFeatures;
+}
+
+const { features } = Astro.props;
+---
+
+{features.hasSubNav && <WfProductSubNav client:load />}
+{features.hasLottie && <WfHeroLottie client:load />}
+{features.hasTabs && <WfShowcaseTabs client:idle />}
+{features.hasStageshows && <WfStageshowHydrator client:idle />}
+{features.hasDiagramsOrMarquee && <WfKeyboardScroller client:idle />}
+{features.hasExpandingCards && <WfExpandingPhotoCards client:idle />}
+{features.hasTeamGlobe && <WfTeamGlobe client:idle />}
+{features.hasCloudHero && <WfCloudHero client:load />}
+{features.hasResourceBrowser && <WfResourceBrowser client:load />}
+{features.hasWebinarAction && <WfWebinarAction client:load />}
+{features.hasContactForm && <WfContactForm client:load />}
+{features.mineStage && <WfScrollingMineStage stage={features.mineStage} client:load />}

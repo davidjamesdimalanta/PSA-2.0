@@ -1,0 +1,23 @@
+---
+/**
+ * Resources Hub (`/resources`).
+ * Featured editorial band + interactive search, type/topic filter, sort, and URL-sync browser.
+ */
+import WebflowPageLayout from '../layouts/WebflowPageLayout.astro';
+import '../styles/webflow/wf-editorial.css';
+import WfPageIslands from '../components/webflow/WfPageIslands.astro';
+import { getPageByRoute } from '../lib/webflow/loadPage';
+
+const page = getPageByRoute('/resources');
+---
+
+<WebflowPageLayout
+  title={page.title}
+  description={page.description}
+  archetype={page.archetype}
+  bodyClass={page.bodyClass}
+  hasSubNav={page.features.hasSubNav}
+>
+  <Fragment set:html={page.mainHtml} />
+  <WfPageIslands features={page.features} />
+</WebflowPageLayout>

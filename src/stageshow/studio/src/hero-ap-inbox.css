@@ -1,0 +1,84 @@
+.ap-inbox-host { width: 100%; max-width: 700px; }
+.ap-inbox-host .ss-stage { background: transparent; }
+.ap-inbox-scene {
+  position: absolute;
+  inset: 0;
+  color: #17191d;
+  font: 14px/1.35 ProntoLato, Lato, Arial, sans-serif;
+  --pronto-title-height: 44px;
+  --ap-inbox-row-height: 44px;
+}
+.ap-inbox-mail, .ap-inbox-capture {
+  position: absolute;
+  background: white;
+  border: 1px solid #dce1e6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ap-inbox-mail { top: 65px; left: 0; width: 456px; height: calc(var(--pronto-title-height) + var(--ap-inbox-rows) * var(--ap-inbox-row-height) + 18px); }
+.ap-inbox-messages { margin-block: 8px; height: calc(var(--ap-inbox-rows) * var(--ap-inbox-row-height)); overflow: hidden; }
+.ap-inbox-message {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 10px;
+  height: var(--ap-inbox-row-height);
+  padding: 0 16px;
+  border-bottom: 1px solid #edf0f3;
+  color: #505a68;
+}
+.ap-inbox-message strong { color: #243142; }
+.ap-inbox-message > :is(strong, span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-inbox-row {
+  height: var(--ap-inbox-row-height);
+  overflow: hidden;
+  transition: height 440ms cubic-bezier(.2,.7,.2,1), opacity 320ms ease;
+}
+.ap-inbox-row[data-collapsed="true"] { height: 0; opacity: 0; }
+.ap-inbox-row .ap-inbox-message { transition: transform 440ms cubic-bezier(.2,.7,.2,1); }
+.ap-inbox-row[data-collapsed="true"] .ap-inbox-message { transform: translateY(calc(-1 * var(--ap-inbox-row-height))); }
+.ap-inbox-row[data-edge="bottom"] .ap-inbox-message {
+  transform: translateY(100%);
+  transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ap-inbox-scene[data-phase="queued"] .ap-inbox-row[data-collapsed="true"],
+.ap-inbox-scene[data-phase="queued"] .ap-inbox-row[data-collapsed="true"] .ap-inbox-message {
+  transition: none;
+}
+.ap-inbox-scene:is([data-phase="received"], [data-phase="flying"]) .ap-inbox-message[data-new="true"] { background: #ebf5ff; }
+.ap-inbox-icon {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+  background: white;
+}
+.ap-inbox-icon img { width: 24px; height: 24px; display: block; }
+.ap-inbox-icon[data-visible="false"] { visibility: hidden; }
+.ap-inbox-capture { top: 338px; left: 63px; right: 0; box-shadow: 0 14px 20px #1e374b29; }
+.ap-inbox-capture-title { position: relative; }
+.ap-inbox-capture-title > .ap-inbox-icon { position: absolute; top: 4px; right: 12px; }
+.ap-inbox-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; align-items: start; }
+.ap-inbox-fields { display: grid; gap: 11px; }
+.ap-inbox-value { display: block; transition: opacity 180ms ease; }
+.ap-inbox-value[data-visible="false"] { opacity: 0; }
+.ap-inbox-paper { min-width: 0; }
+.ap-inbox-scene[data-phase="capturing"] .ap-inbox-paper { animation: ap-inbox-document 240ms ease both; }
+@keyframes ap-inbox-document { from { opacity: 0; transform: translateY(4px); } }
+
+.ss-stage[data-layout="compact"] .ap-inbox-scene { font-size: 12px; --pronto-title-height: 40px; --ap-inbox-row-height: 38px; }
+.ss-stage[data-layout="compact"] .ap-inbox-mail { inset: 14px 28px auto 0; width: auto; }
+.ss-stage[data-layout="compact"] .ap-inbox-message { grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 6px; padding-inline: 6px; }
+.ss-stage[data-layout="compact"] .ap-inbox-capture { inset: 253px 0 auto 16px; }
+.ss-stage[data-layout="compact"] .ap-inbox-body { grid-template-columns: 1.1fr 1fr; gap: 8px; padding: 12px; }
+.ss-stage[data-layout="compact"] .ap-inbox-capture-title > .ap-inbox-icon { top: 2px; }
+.ss-stage[data-layout="compact"] .ap-inbox-fields { gap: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .ap-inbox-scene * { animation: none !important; transition: none !important; }
+}
+
+.ap-inbox-fields .pronto-field { gap: 3px; }
+.ap-inbox-row .ap-inbox-message { will-change: transform; }

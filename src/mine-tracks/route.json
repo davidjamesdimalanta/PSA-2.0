@@ -1,0 +1,512 @@
+{
+  "version": 3,
+  "responsive": {
+    "version": 2,
+    "breakpoints": {
+      "phone": 479,
+      "mobileLandscape": 767,
+      "tablet": 991
+    },
+    "profiles": {
+      "desktop": {
+        "start": {
+          "camera": {
+            "cameraZoom": 1.3006857599635526,
+            "cameraAzimuth": 18.958288321338106,
+            "cameraElevation": 15,
+            "target": [
+              -76.25766533896774,
+              27.44377347415591,
+              29.634319869237327
+            ]
+          },
+          "placement": {
+            "width": 105,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "end": {
+          "camera": {
+            "cameraZoom": 1.6179073972391003,
+            "cameraAzimuth": 37.183717390518865,
+            "cameraElevation": 24.883657094594582,
+            "target": [
+              -24.09414715428097,
+              18.543068795161602,
+              24.403491363666554
+            ]
+          },
+          "placement": {
+            "width": 105,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "stops": {
+          "a9d4f3f6-8047-4e82-b4de-9bb17d1ac9cc": {
+            "camera": {
+              "cameraZoom": 2.5633287340360478,
+              "cameraAzimuth": 17.043538260245285,
+              "cameraElevation": 15.310282258064504,
+              "target": [
+                -33.32949486099466,
+                30.335294855217008,
+                -27.751757709215166
+              ]
+            },
+            "placement": {
+              "width": 105,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "c2f2780b-11a3-4d71-9cd7-7df1b16c9498": {
+            "camera": {
+              "cameraZoom": 2.3836443174804205,
+              "cameraAzimuth": 12.064756206486972,
+              "cameraElevation": 19.083562618596005,
+              "target": [
+                -55.0523503951337,
+                14.836327586138463,
+                -23.858324630901333
+              ]
+            },
+            "placement": {
+              "width": 105,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "1f79b749-ae29-4491-9304-7b660ea534e9": {
+            "camera": {
+              "cameraZoom": 5.858536750709717,
+              "cameraAzimuth": -35.09491277816171,
+              "cameraElevation": 13.525011859582477,
+              "target": [
+                -42.7596830737938,
+                0.03335238862425108,
+                58.93153268775898
+              ]
+            },
+            "placement": {
+              "width": 105,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "8ff5c92d-0b06-4653-9594-1a70e7de6ea4": {
+            "camera": {
+              "cameraZoom": 6.836679551192141,
+              "cameraAzimuth": 26.913962208116686,
+              "cameraElevation": 15,
+              "target": [
+                -8.777312478545278,
+                5.4772214219528035,
+                57.63117556737136
+              ]
+            },
+            "placement": {
+              "width": 105,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "f2dfa634-072a-4f10-a7eb-53477b9380fb": {
+            "camera": {
+              "cameraZoom": 1.9281991065456332,
+              "cameraAzimuth": 30.81778947674985,
+              "cameraElevation": 22.05330882352925,
+              "target": [
+                -59.93171950189429,
+                6.849968404214547,
+                64.79452000273628
+              ]
+            },
+            "placement": {
+              "width": 105,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "6ac31d5f-137d-40e7-8fa3-273f8186e7c0": {
+            "camera": {
+              "cameraZoom": 7.390332550662884,
+              "cameraAzimuth": -45.17885669107144,
+              "cameraElevation": 11.897058823529278,
+              "target": [
+                3.8427493323686344,
+                -4.138911318873622,
+                22.198288885409603
+              ]
+            },
+            "placement": {
+              "width": 105,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "f3156431-b8d9-4db5-9e78-39fb6a714117": {
+            "camera": {
+              "cameraZoom": 1.456673760048791,
+              "cameraAzimuth": -21.919565855713003,
+              "cameraElevation": 27.4466911764706,
+              "target": [
+                -83.36495879925705,
+                5.3684238843560275,
+                -71.3560010725668
+              ]
+            },
+            "placement": {
+              "width": 105,
+              "x": 0,
+              "y": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "scene": {
+    "kind": "mine-site",
+    "name": "Dark technical",
+    "backgroundColor": "#303D47",
+    "structureColor": "#0094F8",
+    "dotColor": "#0094F8",
+    "terrainColor": "#0094F8",
+    "activityColor": "#0094F8",
+    "pointSize": 1.25,
+    "dotSpacing": 0.75,
+    "lineOpacity": 1,
+    "terrainOpacity": 1,
+    "terrainRelief": 0.65,
+    "terrainSpacing": 2,
+    "showDots": false,
+    "showLines": true,
+    "showTerrain": true,
+    "showVegetation": true,
+    "showRoads": true,
+    "showRoutes": false,
+    "trafficCount": 6,
+    "trafficSpeed": 1,
+    "machineSpeed": 1,
+    "microMotion": 1,
+    "cameraAzimuth": 45,
+    "cameraElevation": 35.264,
+    "cameraZoom": 1,
+    "focus": "site",
+    "objects": {},
+    "routes": [
+      {
+        "id": "western",
+        "name": "Western drilling support",
+        "speed": 2.8,
+        "stops": [
+          {
+            "station": "warehouse",
+            "duration": 5
+          },
+          {
+            "station": "western-pad",
+            "duration": 8
+          },
+          {
+            "station": "core",
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "id": "central",
+        "name": "Central drilling support",
+        "speed": 2.6,
+        "stops": [
+          {
+            "station": "fuel",
+            "duration": 6
+          },
+          {
+            "station": "central-pad",
+            "duration": 9
+          },
+          {
+            "station": "warehouse",
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "id": "eastern",
+        "name": "Eastern drilling support",
+        "speed": 2.7,
+        "stops": [
+          {
+            "station": "workshop",
+            "duration": 6
+          },
+          {
+            "station": "eastern-pad",
+            "duration": 8
+          },
+          {
+            "station": "core",
+            "duration": 5
+          }
+        ]
+      }
+    ],
+    "schemaVersion": 5,
+    "showFills": true,
+    "surfaceColor": "#303D47",
+    "trafficScale": 1,
+    "artefacts": {},
+    "terrainFillMix": 0.1,
+    "equipmentLineColor": "#0094F8",
+    "colorTreatment": "source",
+    "siteLayout": "hi-fi"
+  },
+  "website": {
+    "enabled": true,
+    "width": 105,
+    "x": 0,
+    "y": 0,
+    "start": {
+      "cameraZoom": 1.3006857599635526,
+      "cameraAzimuth": 18.958288321338106,
+      "cameraElevation": 15,
+      "target": [
+        -76.25766533896774,
+        27.44377347415591,
+        29.634319869237327
+      ]
+    },
+    "end": {
+      "cameraZoom": 1.6179073972391003,
+      "cameraAzimuth": 37.183717390518865,
+      "cameraElevation": 24.883657094594582,
+      "target": [
+        -24.09414715428097,
+        18.543068795161602,
+        24.403491363666554
+      ]
+    },
+    "pageAfter": 500,
+    "stops": [
+      {
+        "id": "a9d4f3f6-8047-4e82-b4de-9bb17d1ac9cc",
+        "name": "Stop 1",
+        "camera": {
+          "cameraZoom": 2.5633287340360478,
+          "cameraAzimuth": 17.043538260245285,
+          "cameraElevation": 15.310282258064504,
+          "target": [
+            -33.32949486099466,
+            30.335294855217008,
+            -27.751757709215166
+          ]
+        }
+      },
+      {
+        "id": "c2f2780b-11a3-4d71-9cd7-7df1b16c9498",
+        "name": "Stop 3",
+        "camera": {
+          "cameraZoom": 2.3836443174804205,
+          "cameraAzimuth": 12.064756206486972,
+          "cameraElevation": 19.083562618596005,
+          "target": [
+            -55.0523503951337,
+            14.836327586138463,
+            -23.858324630901333
+          ]
+        }
+      },
+      {
+        "id": "1f79b749-ae29-4491-9304-7b660ea534e9",
+        "name": "Stop 2",
+        "camera": {
+          "cameraZoom": 5.858536750709717,
+          "cameraAzimuth": -35.09491277816171,
+          "cameraElevation": 13.525011859582477,
+          "target": [
+            -42.7596830737938,
+            0.03335238862425108,
+            58.93153268775898
+          ]
+        }
+      },
+      {
+        "id": "8ff5c92d-0b06-4653-9594-1a70e7de6ea4",
+        "name": "Stop 4",
+        "camera": {
+          "cameraZoom": 6.836679551192141,
+          "cameraAzimuth": 26.913962208116686,
+          "cameraElevation": 15,
+          "target": [
+            -8.777312478545278,
+            5.4772214219528035,
+            57.63117556737136
+          ]
+        }
+      },
+      {
+        "id": "f2dfa634-072a-4f10-a7eb-53477b9380fb",
+        "name": "Stop 5",
+        "camera": {
+          "cameraZoom": 1.9281991065456332,
+          "cameraAzimuth": 30.81778947674985,
+          "cameraElevation": 22.05330882352925,
+          "target": [
+            -59.93171950189429,
+            6.849968404214547,
+            64.79452000273628
+          ]
+        }
+      },
+      {
+        "id": "6ac31d5f-137d-40e7-8fa3-273f8186e7c0",
+        "name": "Stop 7",
+        "camera": {
+          "cameraZoom": 7.390332550662884,
+          "cameraAzimuth": -45.17885669107144,
+          "cameraElevation": 11.897058823529278,
+          "target": [
+            3.8427493323686344,
+            -4.138911318873622,
+            22.198288885409603
+          ]
+        }
+      },
+      {
+        "id": "f3156431-b8d9-4db5-9e78-39fb6a714117",
+        "name": "Stop 6",
+        "camera": {
+          "cameraZoom": 1.456673760048791,
+          "cameraAzimuth": -21.919565855713003,
+          "cameraElevation": 27.4466911764706,
+          "target": [
+            -83.36495879925705,
+            5.3684238843560275,
+            -71.3560010725668
+          ]
+        }
+      }
+    ]
+  },
+  "routePreset": "exploration",
+  "lightScene": {
+    "kind": "mine-site",
+    "name": "Dark technical",
+    "backgroundColor": "#F8FAFC",
+    "structureColor": "#5D6259",
+    "dotColor": "#718591",
+    "terrainColor": "#8A7D66",
+    "activityColor": "#F86400",
+    "pointSize": 1.25,
+    "dotSpacing": 0.75,
+    "lineOpacity": 1,
+    "terrainOpacity": 1,
+    "terrainRelief": 0.65,
+    "terrainSpacing": 2,
+    "showDots": false,
+    "showLines": true,
+    "showTerrain": true,
+    "showVegetation": true,
+    "showRoads": true,
+    "showRoutes": false,
+    "trafficCount": 6,
+    "trafficSpeed": 1,
+    "machineSpeed": 1,
+    "microMotion": 1,
+    "cameraAzimuth": 45,
+    "cameraElevation": 35.264,
+    "cameraZoom": 1,
+    "focus": "site",
+    "objects": {},
+    "routes": [
+      {
+        "id": "western",
+        "name": "Western drilling support",
+        "speed": 2.8,
+        "stops": [
+          {
+            "station": "warehouse",
+            "duration": 5
+          },
+          {
+            "station": "western-pad",
+            "duration": 8
+          },
+          {
+            "station": "core",
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "id": "central",
+        "name": "Central drilling support",
+        "speed": 2.6,
+        "stops": [
+          {
+            "station": "fuel",
+            "duration": 6
+          },
+          {
+            "station": "central-pad",
+            "duration": 9
+          },
+          {
+            "station": "warehouse",
+            "duration": 5
+          }
+        ]
+      },
+      {
+        "id": "eastern",
+        "name": "Eastern drilling support",
+        "speed": 2.7,
+        "stops": [
+          {
+            "station": "workshop",
+            "duration": 6
+          },
+          {
+            "station": "eastern-pad",
+            "duration": 8
+          },
+          {
+            "station": "core",
+            "duration": 5
+          }
+        ]
+      }
+    ],
+    "schemaVersion": 5,
+    "showFills": true,
+    "surfaceColor": "#E0E7EC",
+    "trafficScale": 1,
+    "artefacts": {},
+    "terrainFillMix": 1,
+    "equipmentLineColor": null,
+    "colorTreatment": "hi-fi",
+    "siteLayout": "hi-fi",
+    "hiFiColours": {
+      "terrain": "#B6A27E",
+      "roads": "#AE9A78",
+      "pads": "#C8B692",
+      "earth": "#A68E6C",
+      "water": "#83B8BE",
+      "vegetation": "#789362",
+      "rock": "#958775",
+      "buildings": "#C9C8B9",
+      "machinery": "#D9A632",
+      "metal": "#858D8D",
+      "glass": "#7DA5B1",
+      "rubber": "#43484A",
+      "timber": "#B99062",
+      "roofs": "#A9AFB0",
+      "tanks": "#B8BDB5",
+      "samples": "#A38970"
+    }
+  }
+}

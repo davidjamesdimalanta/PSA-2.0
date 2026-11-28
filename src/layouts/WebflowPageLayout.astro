@@ -1,0 +1,72 @@
+---
+/**
+ * WebflowPageLayout — Shared HTML5 layout for all PSA 2.0 Webflow-parity pages.
+ *
+ * Loads self-hosted Lato fonts, Webflow's exact CSS variable collections (`tokens.css`),
+ * base/header/footer styles, core section primitives, pruned active variants, and ONLY
+ * the archetype-specific CSS bundle needed by the current page.
+ */
+
+import '@fontsource/lato/300.css';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '../styles/webflow/tokens.css';
+import '../styles/webflow/base.css';
+import '../styles/webflow/header-footer.css';
+import '../styles/webflow/wf-core-sections.css';
+import '../styles/webflow/wf-variants.css';
+
+import WfHeader from '../components/webflow/WfHeader';
+import WfFooter from '../components/webflow/WfFooter.astro';
+
+export type WebflowPageArchetype = 'product' | 'editorial' | 'company' | 'solution-exploration' | 'solution-development' | 'solution-production';
+
+interface Props {
+  title: string;
+  description?: string;
+  archetype: WebflowPageArchetype;
+  bodyClass?: string;
+  /** Hides the header bottom outline when a sticky product/stage sub-nav sits directly below. */
+  hasSubNav?: boolean;
+}
+
+const {
+  title,
+  description = 'Mining ERP built for the way you operate. Connect your mine sites, people and operations with Pronto Xi and PSA mining software.',
+  archetype,
+  bodyClass = '',
+  hasSubNav = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="w-mod-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/lato/Lato-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lato/Lato-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body class:list={['wf-page-body', bodyClass, hasSubNav && 'wf-has-subnav']} data-wf-archetype={archetype}>
+    <a href="#main-content" class="wf-skip-link">Skip to main content</a>
+    <WfHeader client:load />
+    <slot name="subnav" />
+    <div id="main-content" class="wf-page-main">
+      <slot />
+    </div>
+    <WfFooter />
+    <style is:global>
+      /* Hide the primary header hairline whenever a sticky sub-navigation bar directly follows it. */
+      body.wf-has-subnav .site-header {
+        border-bottom-width: 0;
+      }
+      body.wf-has-subnav .site-header > .outline-center-bottom {
+        display: none;
+      }
+    </style>
+  </body>
+</html>

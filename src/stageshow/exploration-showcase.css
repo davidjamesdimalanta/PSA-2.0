@@ -1,0 +1,28 @@
+.exploration-showcase {
+  position: absolute;
+  inset: 0;
+}
+
+.exploration-showcase-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.exploration-showcase-scene[data-active="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exploration-showcase-scene[data-enter="true"] {
+    animation: exploration-showcase-enter 200ms ease-out backwards;
+  }
+}
+
+@keyframes exploration-showcase-enter {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}

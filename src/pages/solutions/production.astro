@@ -1,0 +1,25 @@
+---
+/**
+ * Solutions — Production Stage (`/solutions/production`).
+ * Loads product primitives + Production 3D mine-track styles only.
+ */
+import WebflowPageLayout from '../../layouts/WebflowPageLayout.astro';
+import '../../styles/webflow/wf-products.css';
+import '../../styles/webflow/wf-solution-production.css';
+import WfPageIslands from '../../components/webflow/WfPageIslands.astro';
+import { getPageByRoute } from '../../lib/webflow/loadPage';
+
+const page = getPageByRoute('/solutions/production');
+---
+
+<WebflowPageLayout
+  title={page.title}
+  description={page.description}
+  archetype={page.archetype}
+  bodyClass={page.bodyClass}
+  hasSubNav={page.features.hasSubNav}
+>
+  {page.subnavHtml && <Fragment slot="subnav" set:html={page.subnavHtml} />}
+  <Fragment set:html={page.mainHtml} />
+  <WfPageIslands features={page.features} />
+</WebflowPageLayout>

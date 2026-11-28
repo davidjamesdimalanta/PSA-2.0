@@ -1,0 +1,32 @@
+.db-stage .ss-stage{background:#f6f5f7;overflow:hidden;color:#292633;font:12px Lato,Arial,sans-serif}
+.db-window{position:absolute;inset:12px 0;background:#f7f6f8;overflow:hidden}
+.db-toolbar{display:flex}
+.db-view{height:35px;display:flex;align-items:center;gap:16px;padding:0 20px;font-size:11px;color:#514b58;overflow:hidden;transition:height 150ms cubic-bezier(.2,.8,.2,1),opacity 100ms ease-out}.db-view span{color:#716a78}.db-view[data-collapsed] {
+  height: 0;
+  opacity: 0;
+  transition-delay: 100ms, 0s;
+}
+.db-grid{margin:0 18px;border:1px solid #e0dce7;background:#fff}.db-row{display:grid;grid-template-columns:.7fr 1.35fr .42fr .8fr 1.3fr 1fr;align-items:center}.db-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.db-row>span:last-child{text-align:right}
+.db-grid:not(.db-enquiry-grid){transition:margin-top 150ms cubic-bezier(.2,.8,.2,1)}.db-grid-state[data-drilling] .db-grid{margin-top:10px}
+.db-menu{position:absolute;left:62px;top:calc(var(--pronto-title-height) + 44px);z-index:3;width:210px;background:#fff;border:1px solid #d6d2dc;box-shadow:0 8px 20px #241c2e2e;visibility:hidden;clip-path:inset(0 0 100% 0);transform:translateY(-5px);transition:clip-path 160ms cubic-bezier(.2,.8,.2,1),transform 160ms cubic-bezier(.2,.8,.2,1),visibility 0s 160ms;will-change:transform,clip-path}.db-menu[data-open]{visibility:visible;clip-path:inset(0);transform:none;transition-delay:0s}.db-menu>div{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:#f6f5f7;font-weight:700}.db-menu>span{display:block;padding:9px 11px;font-size:11px}.db-menu>span[data-hover]{background:#e5dff0}
+.db-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;visibility:hidden;pointer-events:none;background-color:transparent;transition:background-color 160ms ease-out,visibility 0s 160ms}.db-overlay[data-open]{visibility:visible;background-color:#28232e66;transition-delay:0s}
+.db-dialog{box-sizing:border-box;position:relative;flex:0 1 590px;min-width:0;max-width:calc(100% - 32px);background:#fff;box-shadow:0 8px 24px #211a2b40;transform:translateY(8px) scale(.985);transition:transform 220ms cubic-bezier(.2,.8,.2,1);will-change:transform}.db-overlay[data-open] .db-dialog{transform:none}.db-dialog-toolbar{display:flex}.db-dialog-view{height:29px;margin:0 16px;font-size:11px;display:flex;align-items:center;border-bottom:2px solid #786490;width:max-content}.db-enquiry-grid{margin-top:8px}.db-enquiry-grid .db-row{grid-template-columns:.7fr .8fr 1.1fr .45fr 1.45fr 1.05fr}.db-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 10px 16px 12px;
+  color: #665c70;
+}
+.db-dialog-footer b{padding:5px 8px;background:#51436e;color:#fff}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-view{padding-inline:12px}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-grid{margin-inline:12px}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-row{grid-template-columns:1.45fr .52fr 1fr 1.05fr}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-row>span:first-child,:where(.db-stage .ss-stage[data-layout=compact]) .db-grid:not(.db-enquiry-grid) .db-row>span:nth-child(5){display:none}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-menu{left:50px}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-dialog-toolbar span:nth-child(3){display:none}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-dialog-view{margin-inline:12px}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-enquiry-grid .db-row{grid-template-columns:.75fr .45fr 1.3fr 1.1fr}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-enquiry-grid .db-row>span:first-child{display:block}
+:where(.db-stage .ss-stage[data-layout=compact]) .db-enquiry-grid .db-row>span:nth-child(2),:where(.db-stage .ss-stage[data-layout=compact]) .db-enquiry-grid .db-row>span:nth-child(3){display:none}
+@media(prefers-reduced-motion:reduce){.db-menu,.db-overlay,.db-dialog,.db-view,.db-grid:not(.db-enquiry-grid){transition:none}}

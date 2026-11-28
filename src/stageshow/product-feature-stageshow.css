@@ -1,0 +1,68 @@
+.feature-stageshow {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: clip;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.feature-stageshow[data-ready],
+.feature-stageshow[data-standalone] {
+  visibility: visible;
+}
+
+.feature-stageshow[data-standalone] {
+  position: relative;
+  grid-template-rows: auto;
+  overflow: visible;
+}
+
+.feature-stageshow__scene {
+  width: 100%;
+  min-width: 0;
+}
+
+.feature-stageshow[data-stageshow^="ap-"] :is(.ap-inbox-host, .ap-resolve-host) {
+  margin-inline: auto;
+}
+
+.feature-stageshow *,
+.feature-stageshow *::before,
+.feature-stageshow *::after {
+  box-sizing: border-box;
+}
+
+.feature-stageshow .ss-fit,
+.feature-stageshow .ss-fit > .ss-stage {
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+.feature-stageshow .ss-fit > .ss-stage > .ss-ground {
+  display: none;
+}
+
+/* The camera positions the script and cursor. Only the product chrome paints
+   a surface and shadow. Keeping clipping on each window preserves its corners. */
+.feature-stageshow .ss-stage > :is(
+  .ap-window, .cd-app, .cs-window, .di-project-window, .gu-exception-window,
+  .gu-stock-window, .gu-window, .p2-window, .ra-window, .re-window, .rr-window,
+  .rs-window, .wd-window
+),
+.feature-stageshow .mu-folder > .ss-window {
+  border-radius: var(--ss-radius-window);
+  box-shadow: var(--ss-shadow-hero);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.feature-stageshow :is(
+  .ap-register, .cd-viewer, .gu-dialog, .gu-picker-wrap, .re-modal, .rr-order, .wd-modal
+) {
+  border-radius: var(--ss-radius-lg);
+  box-shadow: var(--ss-shadow-satellite);
+}

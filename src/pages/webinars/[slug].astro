@@ -1,0 +1,34 @@
+---
+/**
+ * Webinars (`/webinars/[slug]` — all 3 published Webflow 2.0 webinars).
+ * Includes live wall-clock state resolution for registration, recordings, and ended states.
+ */
+import WebflowPageLayout from '../../layouts/WebflowPageLayout.astro';
+import '../../styles/webflow/wf-editorial.css';
+import WfPageIslands from '../../components/webflow/WfPageIslands.astro';
+import { getPagesByPrefix, type WebflowPageRecord } from '../../lib/webflow/loadPage';
+
+export function getStaticPaths() {
+  return getPagesByPrefix('/webinars/').map((page) => ({
+    params: { slug: page.route.replace(/^\/webinars\//, '') },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: WebflowPageRecord;
+}
+
+const { page } = Astro.props;
+---
+
+<WebflowPageLayout
+  title={page.title}
+  description={page.description}
+  archetype={page.archetype}
+  bodyClass={page.bodyClass}
+  hasSubNav={page.features.hasSubNav}
+>
+  <Fragment set:html={page.mainHtml} />
+  <WfPageIslands features={page.features} />
+</WebflowPageLayout>

@@ -1,0 +1,184 @@
+.feature-stageshow .ap-inbox-host {
+  max-width: 832px;
+}
+
+.feature-stageshow .ap-inbox-mail {
+  box-shadow: 0 6px 20px #1e374b24;
+}
+
+.feature-stageshow .ap-inbox-capture {
+  box-shadow: 0 12px 28px #09284936;
+}
+
+.feature-stageshow .ap-inbox-body {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.feature-stageshow .ap-inbox-paper .ap-invoice-paper {
+  max-width: 168px;
+  padding: 8px 10px;
+}
+
+.feature-stageshow .ap-inbox-paper .ap-invoice-preview {
+  padding-block: 8px;
+}
+
+.feature-stageshow .ap-inbox-paper .ap-invoice-letterhead {
+  margin-bottom: 6px;
+}
+
+.feature-stageshow .ap-inbox-paper .ap-invoice-address {
+  gap: 3px;
+  margin-block: 8px;
+}
+
+.feature-stageshow .ap-inbox-paper .ap-invoice-lines {
+  row-gap: 5px;
+  padding-block: 6px;
+}
+
+.feature-stageshow .ap-inbox-paper .ap-invoice-total {
+  margin-top: 6px;
+}
+
+.feature-stageshow .ap-inbox-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.feature-stageshow .ap-resolve-scene {
+  box-shadow: 0 8px 24px #09284926;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-inbox-scene {
+  --pronto-title-height: 40px;
+  --ap-inbox-row-height: 34px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-inbox-mail {
+  top: 22px;
+  width: 352px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-inbox-message {
+  grid-template-columns: 14px minmax(0, 1.5fr) minmax(0, 1fr) 36px;
+  gap: 8px;
+  padding-inline: 12px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-inbox-capture {
+  top: 110px;
+  left: 318px;
+  right: 0;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-inbox-body {
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-inbox-fields {
+  gap: 7px;
+}
+
+.feature-stageshow .ap-inbox-fields .pronto-field {
+  gap: 2px;
+  line-height: 16px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-inbox-fields .pronto-field__value {
+  min-height: 26px;
+  padding-block: 2px;
+}
+
+.feature-stageshow .ap-resolve-scene {
+  top: 8px;
+  --pronto-title-height: 54px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-body {
+  padding: 18px 24px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-correction {
+  min-height: 0;
+  padding-block: 12px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-fields {
+  gap: 7px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-fields .pronto-field__value {
+  min-height: 26px;
+  padding-block: 3px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-correction .ap-invoice-preview {
+  padding: 12px 32px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-correction .ap-invoice-paper {
+  max-width: 220px;
+  aspect-ratio: auto;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-correction .ap-invoice-letterhead {
+  margin-bottom: 12px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-correction .ap-invoice-address {
+  margin-block: 12px;
+}
+
+.feature-stageshow .ss-stage:not([data-layout="compact"]) .ap-resolve-correction .ap-invoice-total {
+  padding-top: 8px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-scene {
+  --pronto-title-height: 34px;
+  --ap-inbox-row-height: 26px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-mail {
+  inset: 8px 25px auto 0;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-capture {
+  inset: 184px 0 auto 12px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-fields {
+  gap: 4px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-fields .pronto-field__value {
+  min-height: 25px;
+  padding-block: 2px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-body {
+  padding: 7px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-paper .ap-invoice-preview {
+  padding-block: 4px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-capture-title > .ap-inbox-icon {
+  top: 5px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-inbox-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.feature-stageshow .ss-stage[data-layout="compact"] .ap-resolve-scene :is(.ap-resolve-grid, .ap-process-departments) {
+  min-width: 0;
+}
