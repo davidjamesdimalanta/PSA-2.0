@@ -1,0 +1,239 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import WebGLStage from '../components/WebGLStage';
+import CustomerMarquee from '../components/CustomerMarquee.astro';
+import { resolveEditionHref, type SiteEdition } from '../data/site';
+import { explorationControls, explorationDrillExample } from '../data/stages';
+
+interface Props {
+  edition: SiteEdition;
+}
+
+const { edition } = Astro.props;
+const link = (path: string) => resolveEditionHref(path, edition);
+
+const needsQuestions = [
+  'How much have we spent on each property, lease, or drill program?',
+  'What have we ordered from drillers, labs, or camp vendors that has not yet been invoiced?',
+  'Which supplier invoices do we owe, and which program or account should hold the cost?',
+  'Can finance compare actual spend plus open commitments directly against approved program budgets?',
+];
+---
+
+<SiteLayout
+  title="ERP for Mining Exploration Companies | PSA"
+  description="Track drill programs, claims and exploration spend against budget in one ERP. Built for junior miners, and ready to scale into development."
+  edition={edition}
+  onDarkHero={true}
+>
+  <section class="page-hero page-hero--dark">
+    <div class="page-hero-bg">
+      <WebGLStage
+        client:load
+        scene="mine-exploration"
+        ariaLabel="3D isometric dot model of a mineral exploration camp and core drilling site"
+        inverseControl={true}
+        showPauseControl={true}
+      />
+    </div>
+    <div class="page-hero-scrim-dark" aria-hidden="true"></div>
+    <div class="container page-hero-content">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href={link('/')}>Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={link('/mining-erp')}>Mining ERP</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Exploration</li>
+        </ol>
+      </nav>
+      <h1>ERP for mining exploration companies</h1>
+      <p>
+        Track drill programs, property spending, purchase commitments, and supplier invoices in one system built for junior miners.
+      </p>
+      <a class="btn-primary btn-primary--inverse" href={link('/products/mep')}>
+        <span>View MEP scope and pricing</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <nav class="section-anchors" aria-label="On this page">
+    <div class="container">
+      <ul class="section-anchors-list">
+        <li><a href="#decisions">Decisions to evaluate</a></li>
+        <li><a href="#recommendation">MEP foundation</a></li>
+        <li><a href="#controls">Financial controls</a></li>
+        <li><a href="#example">Drilling program example</a></li>
+        <li><a href="#enhancements">Optional controls</a></li>
+        <li><a href="#next-stage">Next stage</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <CustomerMarquee />
+
+  <section id="decisions" class="band band--pure reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Start with the financial decisions your team needs to make</h2>
+        <p class="prose-muted">
+          Before moving off spreadsheets or small-business accounting tools, verify where your current records leave finance or exploration managers guessing.
+        </p>
+        <p class="prose-muted">
+          Exploration ERP governs financial accounting, purchasing commitments, and project costs. It works alongside, rather than replacing, geological logging, assay management, or mineral-tenure compliance software.
+        </p>
+      </div>
+
+      <ul class="plain-list stack-sm">
+        {needsQuestions.map((q) => (
+          <li>{q}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="recommendation" class="band band--surface reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>A starting configuration built for exploration finance</h2>
+        <p class="prose-muted">
+          PSA recommends the <a class="text-link" href={link('/products/mep')}>Mining Exploration Platform (MEP)</a> for exploration companies that need accounting, basic purchasing, and lease-level project costing on <a class="text-link" href={link('/pronto-xi')}>Pronto Xi ERP</a>.
+        </p>
+        <p class="prose-muted">
+          MEP runs on PSA Cloud starting at US$995 per month for two concurrent users, with implementation, data migration, and training included and a typical 4-month go-live.
+        </p>
+        <div>
+          <a class="btn-primary" href={link('/products/mep')}>
+            <span>Explore MEP inclusions</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="boundary-note stack-sm">
+        <h3>What base MEP covers vs. separate scope</h3>
+        <p class="prose-muted">
+          Base MEP includes General Ledger, Accounts Payable, Fixed Assets, basic Purchasing, Project Costing, and standard financial and project reporting.
+        </p>
+        <p class="prose-muted">
+          Multi-level requisition routing (RAPS) and OCR invoice exception automation (PSA Air) remain separately scoped enhancements added only when transaction volume or governance policy warrants them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls" class="band band--pure reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>Financial controls to evaluate at exploration stage</h2>
+        <p class="prose-muted">
+          Six core operational and financial disciplines keep lease budgets, supplier payables, and owned equipment transparent from day one.
+        </p>
+      </div>
+
+      <div class="hairline-columns">
+        {explorationControls.map((ctrl) => (
+          <article class="hairline-cell">
+            <h3>{ctrl.title}</h3>
+            <p class="prose-muted">{ctrl.detail}</p>
+            <p class="prose-muted">
+              {'href' in ctrl && ctrl.href ? (
+                <a class="text-link" href={link(ctrl.href)}>{ctrl.module}</a>
+              ) : (
+                ctrl.module
+              )}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="example" class="band band--inverse reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Follow a drilling program through connected financial records</h2>
+        <p>
+          Drilling, assay services, and camp supply costs move across four clear transaction states so open purchase commitments and booked supplier liabilities stay reconciled.
+        </p>
+      </div>
+
+      <ol class="step-sequence">
+        {explorationDrillExample.map((step) => (
+          <li>
+            <div class="step-body">
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="enhancements" class="band band--pure reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>Add governance controls when workload calls for them</h2>
+        <p class="prose-muted">
+          When remote camp purchasing or monthly invoice volume grows beyond base MEP workflows, PSA can scope two native Pronto Xi extensions independently.
+        </p>
+      </div>
+
+      <div class="ledger-list">
+        <article class="ledger-row">
+          <h3>Requisition Approval (RAPS)</h3>
+          <p class="prose-muted">
+            Add up to 12 hierarchical approval levels, budgeted vs. unbudgeted checks, and FIFO roster delegation before purchase orders are created.
+          </p>
+          <a class="text-link" href={edition === 'full' ? '/products/raps' : link('/contact')}>
+            {edition === 'full' ? 'Review RAPS' : 'Ask about RAPS'}
+          </a>
+        </article>
+        <article class="ledger-row">
+          <h3>AP Automation (PSA Air)</h3>
+          <p class="prose-muted">
+            Automate OCR supplier invoice capture, same-day on-hold liability posting, and departmental discrepancy resolution natively inside Pronto Xi.
+          </p>
+          <a class="text-link" href={edition === 'full' ? '/products/ap-automation' : link('/contact')}>
+            {edition === 'full' ? 'Review PSA Air' : 'Ask about PSA Air'}
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="next-stage" class="band band--surface reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Next stage: Development and construction</h2>
+        <p class="prose-muted">
+          As feasibility advances toward major capital purchasing and plant build, scope expands into multi-level WBS controls, Cost to Complete forecasts, and commissioning readiness. Plan that configuration and implementation step with PSA ahead of major construction commitments.
+        </p>
+        <div>
+          <a class="text-link" href={link('/stages/development')}>
+            See project costing for development and construction
+          </a>
+        </div>
+      </div>
+
+      <div class="closing-cta">
+        <h3>Discuss your exploration requirements</h3>
+        <p class="prose-muted">
+          Bring a real property report and supplier purchasing example to test MEP scope against your exploration workflow.
+        </p>
+        <a class="btn-primary" href={link('/contact')}>
+          <span>Book an exploration ERP demo</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

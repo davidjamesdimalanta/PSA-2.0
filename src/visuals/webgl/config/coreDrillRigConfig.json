@@ -1,0 +1,16 @@
+{
+  "kind": "waterfall-ore",
+  "name": "Core Drill Rig",
+  "seed": 864,
+  "spacing": 0.12,
+  "pointSize": 3,
+  "oreColor": "#F47735",
+  "backgroundColor": "#FFFFFF",
+  "wireColor": "#0094F8",
+  "increaseColor": "#74BB75",
+  "decreaseColor": "#F1522D",
+  "initialColor": "#F86400",
+  "holdSeconds": 3.5,
+  "morphSeconds": 4.8,
+  "target": "core-rig"
+}

@@ -1,0 +1,1627 @@
+{
+  "fileKey": "TRZ1nMTB66lJjwlJkEe1If",
+  "sceneId": "5548:7436",
+  "pageId": "5401:48970",
+  "items": [
+    {
+      "id": "5661:21546",
+      "name": "012 / Land access / Tenement survey peg",
+      "master": "5447:1758",
+      "x": 6108.73095703125,
+      "y": 372.5469970703125,
+      "w": 104.44999694824219,
+      "h": 120.6083984375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          6108.73095703125
+        ],
+        [
+          0,
+          1,
+          372.5469970703125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 9,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:21607",
+      "name": "021 / Land access / Tenement survey peg",
+      "master": "5447:1758",
+      "x": 2818.555908203125,
+      "y": 372.5469970703125,
+      "w": 104.44999694824219,
+      "h": 120.6083984375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2818.555908203125
+        ],
+        [
+          0,
+          1,
+          372.5469970703125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 15,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22055",
+      "name": "079 / Camp / Sleeping module 2",
+      "master": "5447:778",
+      "x": 2701.050048828125,
+      "y": 915.2849731445312,
+      "w": 235.0124969482422,
+      "h": 241.216796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2701.050048828125
+        ],
+        [
+          0,
+          1,
+          915.2849731445312
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 41,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22119",
+      "name": "081 / Western drill bench / Drill rod rack",
+      "master": "5447:1729",
+      "x": 6304.5751953125,
+      "y": 704.219970703125,
+      "w": 287.23748779296875,
+      "h": 241.216796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          6304.5751953125
+        ],
+        [
+          0,
+          1,
+          704.219970703125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 42,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22209",
+      "name": "090 / Camp / Sleeping module 7",
+      "master": "5447:778",
+      "x": 2544.375,
+      "y": 1005.7410278320312,
+      "w": 235.0124969482422,
+      "h": 241.216796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2544.375
+        ],
+        [
+          0,
+          1,
+          1005.7410278320312
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 47,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22260",
+      "name": "091 / Camp / Kitchen and mess",
+      "master": "5447:826",
+      "x": 2022.125,
+      "y": 1005.7410278320312,
+      "w": 600.5875244140625,
+      "h": 467.3575439453125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2022.125
+        ],
+        [
+          0,
+          1,
+          1005.7410278320312
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 48,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22966",
+      "name": "113 / Western drill bench / Water-pump generator",
+      "master": "5447:2071",
+      "x": 6565.7001953125,
+      "y": 764.5244140625,
+      "w": 235.0124969482422,
+      "h": 271.368896484375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          6565.7001953125
+        ],
+        [
+          0,
+          1,
+          764.5244140625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 51,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22501",
+      "name": "102 / Western drill bench / Diamond core rig",
+      "master": "5447:2031",
+      "x": 6160.9560546875,
+      "y": 576.0737915039062,
+      "w": 417.79998779296875,
+      "h": 467.3575439453125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          6160.9560546875
+        ],
+        [
+          0,
+          1,
+          576.0737915039062
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 53,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22473",
+      "name": "101 / Camp / Potable water storage",
+      "master": "5447:1699",
+      "x": 1943.7874755859375,
+      "y": 1096.197509765625,
+      "w": 182.78750610351562,
+      "h": 211.064697265625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          1943.7874755859375
+        ],
+        [
+          0,
+          1,
+          1096.197509765625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 55,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22671",
+      "name": "103 / Land access / Controlled site entrance",
+      "master": "5552:7481",
+      "x": 455.375,
+      "y": 1081.1209716796875,
+      "w": 287.23748779296875,
+      "h": 271.368896484375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          455.375
+        ],
+        [
+          0,
+          1,
+          1081.1209716796875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 56,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22759",
+      "name": "106 / Western drill bench / Drilling water tank",
+      "master": "5447:1689",
+      "x": 6761.5439453125,
+      "y": 892.6710205078125,
+      "w": 130.5625,
+      "h": 165.8365478515625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          6761.5439453125
+        ],
+        [
+          0,
+          1,
+          892.6710205078125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 57,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22800",
+      "name": "107 / Camp / Sleeping module 4",
+      "master": "5447:778",
+      "x": 3171.074951171875,
+      "y": 1186.654052734375,
+      "w": 235.0124969482422,
+      "h": 241.216796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3171.074951171875
+        ],
+        [
+          0,
+          1,
+          1186.654052734375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 58,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:23074",
+      "name": "116 / Camp / Shaded pedestrian shelter",
+      "master": "5447:1278",
+      "x": 2779.386962890625,
+      "y": 1246.9580078125,
+      "w": 235.0124969482422,
+      "h": 256.2928466796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2779.386962890625
+        ],
+        [
+          0,
+          1,
+          1246.9580078125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 61,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:22879",
+      "name": "109 / Western drill bench / Support truck",
+      "master": "5447:2014",
+      "x": 6369.8564453125,
+      "y": 892.6708374023438,
+      "w": 391.6875,
+      "h": 271.368896484375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          6369.8564453125
+        ],
+        [
+          0,
+          1,
+          892.6708374023438
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 62,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:23123",
+      "name": "119 / Camp / Sleeping module 9",
+      "master": "5447:778",
+      "x": 3014.39990234375,
+      "y": 1277.1099853515625,
+      "w": 235.0124969482422,
+      "h": 241.216796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3014.39990234375
+        ],
+        [
+          0,
+          1,
+          1277.1099853515625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 63,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:23174",
+      "name": "120 / Camp / Potable water pump enclosure",
+      "master": "5447:885",
+      "x": 2322.41796875,
+      "y": 1269.572021484375,
+      "w": 208.89999389648438,
+      "h": 256.2928466796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2322.41796875
+        ],
+        [
+          0,
+          1,
+          1269.572021484375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 64,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:23342",
+      "name": "124 / Western drill bench / Barricaded fluid-return sump",
+      "master": "5550:7483",
+      "x": 6200.125,
+      "y": 1035.893310546875,
+      "w": 287.23748779296875,
+      "h": 271.368896484375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          6200.125
+        ],
+        [
+          0,
+          1,
+          1035.893310546875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 65,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:23430",
+      "name": "128 / Camp / Ablution and laundry",
+      "master": "5550:7490",
+      "x": 2648.824951171875,
+      "y": 1322.3380126953125,
+      "w": 365.57501220703125,
+      "h": 331.673095703125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2648.824951171875
+        ],
+        [
+          0,
+          1,
+          1322.3380126953125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 66,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:23605",
+      "name": "130 / Planning / Geology and drill-program planning",
+      "master": "5447:789",
+      "x": 3863.055908203125,
+      "y": 1314.800048828125,
+      "w": 313.3500061035156,
+      "h": 301.52099609375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3863.055908203125
+        ],
+        [
+          0,
+          1,
+          1314.800048828125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 67,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:23683",
+      "name": "133 / Camp services / Packaged wastewater treatment",
+      "master": "5550:7486",
+      "x": 1878.5059814453125,
+      "y": 1329.8759765625,
+      "w": 574.4749755859375,
+      "h": 512.585693359375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          1878.5059814453125
+        ],
+        [
+          0,
+          1,
+          1329.8759765625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 69,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:24171",
+      "name": "145 / Planning / Geology field vehicle",
+      "master": "5447:2000",
+      "x": 3680.26904296875,
+      "y": 1405.2559814453125,
+      "w": 287.23748779296875,
+      "h": 256.2928466796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3680.26904296875
+        ],
+        [
+          0,
+          1,
+          1405.2559814453125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 73,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:24294",
+      "name": "150 / Eastern drill bench / Drill rod rack",
+      "master": "5447:1729",
+      "x": 5782.3251953125,
+      "y": 1337.4139404296875,
+      "w": 287.23748779296875,
+      "h": 241.216796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          5782.3251953125
+        ],
+        [
+          0,
+          1,
+          1337.4139404296875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 74,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:24422",
+      "name": "154 / Camp / First aid and rest room",
+      "master": "5447:778",
+      "x": 3040.511962890625,
+      "y": 1593.70703125,
+      "w": 235.0124969482422,
+      "h": 241.216796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3040.511962890625
+        ],
+        [
+          0,
+          1,
+          1593.70703125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 75,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:24730",
+      "name": "167 / Environmental monitoring / Weather station",
+      "master": "5550:7487",
+      "x": 3850,
+      "y": 1352.4903564453125,
+      "w": 235.0124969482422,
+      "h": 422.12939453125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3850
+        ],
+        [
+          0,
+          1,
+          1352.4903564453125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 77,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:24689",
+      "name": "166 / Eastern drill bench / Drilling water tank",
+      "master": "5447:1689",
+      "x": 6056.505859375,
+      "y": 1450.4849853515625,
+      "w": 130.5625,
+      "h": 165.8365478515625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          6056.505859375
+        ],
+        [
+          0,
+          1,
+          1450.4849853515625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 79,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:24792",
+      "name": "168 / Core yard / Logging and sample preparation",
+      "master": "5447:1255",
+      "x": 3236.35595703125,
+      "y": 1706.7769775390625,
+      "w": 626.7000122070312,
+      "h": 527.6617431640625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3236.35595703125
+        ],
+        [
+          0,
+          1,
+          1706.7769775390625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 80,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:25619",
+      "name": "188 / Eastern drill bench / Barricaded fluid-return sump",
+      "master": "5550:7483",
+      "x": 5638.7060546875,
+      "y": 1601.2451171875,
+      "w": 287.23748779296875,
+      "h": 271.368896484375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          5638.7060546875
+        ],
+        [
+          0,
+          1,
+          1601.2451171875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 84,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:25097",
+      "name": "179 / Eastern drill bench / Diamond core rig",
+      "master": "5447:2031",
+      "x": 5939,
+      "y": 1427.87060546875,
+      "w": 417.79998779296875,
+      "h": 467.3575439453125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          5939
+        ],
+        [
+          0,
+          1,
+          1427.87060546875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 88,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:25267",
+      "name": "180 / Service yard / Warehouse and parts inventory",
+      "master": "5447:841",
+      "x": 1800.16796875,
+      "y": 1887.68994140625,
+      "w": 522.25,
+      "h": 467.3575439453125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          1800.16796875
+        ],
+        [
+          0,
+          1,
+          1887.68994140625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 89,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:25646",
+      "name": "189 / Core yard / Active logging tray",
+      "master": "5447:1716",
+      "x": 3340.805908203125,
+      "y": 2083.678955078125,
+      "w": 182.78750610351562,
+      "h": 150.760498046875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3340.805908203125
+        ],
+        [
+          0,
+          1,
+          2083.678955078125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 91,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:25684",
+      "name": "190 / Core yard / Covered core archive racks",
+      "master": "5550:7491",
+      "x": 3797.77490234375,
+      "y": 2030.9129638671875,
+      "w": 365.57501220703125,
+      "h": 361.8251953125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3797.77490234375
+        ],
+        [
+          0,
+          1,
+          2030.9129638671875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 92,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:25940",
+      "name": "194 / Service yard / Vehicle and drill support workshop",
+      "master": "5447:859",
+      "x": 1473.761962890625,
+      "y": 2061.06494140625,
+      "w": 600.5875244140625,
+      "h": 527.6617431640625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          1473.761962890625
+        ],
+        [
+          0,
+          1,
+          2061.06494140625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 94,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:26064",
+      "name": "196 / Core yard / Core-box handling forklift",
+      "master": "5550:7488",
+      "x": 3393.03125,
+      "y": 2098.7548828125,
+      "w": 235.0124969482422,
+      "h": 226.1407470703125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3393.03125
+        ],
+        [
+          0,
+          1,
+          2098.7548828125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 97,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:26163",
+      "name": "199 / Service yard / Consumables container",
+      "master": "5447:1271",
+      "x": 2322.41796875,
+      "y": 2189.2109375,
+      "w": 287.23748779296875,
+      "h": 286.4449462890625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2322.41796875
+        ],
+        [
+          0,
+          1,
+          2189.2109375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 98,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:26548",
+      "name": "205 / Core yard / Bagged laboratory dispatch samples",
+      "master": "5447:1709",
+      "x": 3641.10009765625,
+      "y": 2287.2060546875,
+      "w": 104.44999694824219,
+      "h": 105.5323486328125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3641.10009765625
+        ],
+        [
+          0,
+          1,
+          2287.2060546875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 100,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:26590",
+      "name": "207 / Core yard / Bagged laboratory dispatch samples",
+      "master": "5447:1709",
+      "x": 3680.26904296875,
+      "y": 2309.820068359375,
+      "w": 104.44999694824219,
+      "h": 105.5323486328125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3680.26904296875
+        ],
+        [
+          0,
+          1,
+          2309.820068359375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 101,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:26735",
+      "name": "213 / Core yard / Secure sample dispatch store",
+      "master": "5447:1271",
+      "x": 3706.381103515625,
+      "y": 2309.820068359375,
+      "w": 287.23748779296875,
+      "h": 286.4449462890625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3706.381103515625
+        ],
+        [
+          0,
+          1,
+          2309.820068359375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 102,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:26969",
+      "name": "221 / Service yard / Spare drill steel rack",
+      "master": "5447:1729",
+      "x": 2648.824951171875,
+      "y": 2468.1181640625,
+      "w": 287.23748779296875,
+      "h": 241.216796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2648.824951171875
+        ],
+        [
+          0,
+          1,
+          2468.1181640625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 104,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27013",
+      "name": "222 / Service yard / Palletized inventory",
+      "master": "5447:1704",
+      "x": 2139.631103515625,
+      "y": 2505.80810546875,
+      "w": 182.78750610351562,
+      "h": 165.8365478515625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2139.631103515625
+        ],
+        [
+          0,
+          1,
+          2505.80810546875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 105,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27311",
+      "name": "231 / Core yard / Laboratory sample pickup truck",
+      "master": "5447:2014",
+      "x": 3928.33740234375,
+      "y": 2377.661865234375,
+      "w": 391.6875,
+      "h": 271.368896484375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3928.33740234375
+        ],
+        [
+          0,
+          1,
+          2377.661865234375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 106,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27053",
+      "name": "223 / Service yard / Incoming stores delivery",
+      "master": "5447:2014",
+      "x": 1839.3375244140625,
+      "y": 2407.81396484375,
+      "w": 391.6875,
+      "h": 271.368896484375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          1839.3375244140625
+        ],
+        [
+          0,
+          1,
+          2407.81396484375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 107,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27184",
+      "name": "229 / Service yard / Palletized inventory",
+      "master": "5447:1704",
+      "x": 2296.305908203125,
+      "y": 2596.263916015625,
+      "w": 182.78750610351562,
+      "h": 165.8365478515625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2296.305908203125
+        ],
+        [
+          0,
+          1,
+          2596.263916015625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 109,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27224",
+      "name": "230 / Service yard / Inventory forklift",
+      "master": "5550:7488",
+      "x": 2139.631103515625,
+      "y": 2505.80810546875,
+      "w": 235.0124969482422,
+      "h": 226.1407470703125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2139.631103515625
+        ],
+        [
+          0,
+          1,
+          2505.80810546875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 110,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27544",
+      "name": "243 / Fuel services / Impermeable tank containment bund",
+      "master": "5550:7482",
+      "x": 2805.5,
+      "y": 2845.01904296875,
+      "w": 600.5875244140625,
+      "h": 391.977294921875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2805.5
+        ],
+        [
+          0,
+          1,
+          2845.01904296875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 115,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27564",
+      "name": "244 / Fuel services / Controlled tank compound",
+      "master": "5447:1755",
+      "x": 2792.444091796875,
+      "y": 2807.3291015625,
+      "w": 626.7000122070312,
+      "h": 437.2054443359375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2792.444091796875
+        ],
+        [
+          0,
+          1,
+          2807.3291015625
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 116,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27656",
+      "name": "246 / Rehabilitation / Retained topsoil windrow",
+      "master": "5550:7481",
+      "x": 4450.5869140625,
+      "y": 2845.01904296875,
+      "w": 287.23748779296875,
+      "h": 195.9886474609375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          4450.5869140625
+        ],
+        [
+          0,
+          1,
+          2845.01904296875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 117,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27673",
+      "name": "248 / Rehabilitation / Scarification and topsoil spreading",
+      "master": "5550:7489",
+      "x": 4790.0498046875,
+      "y": 2724.410888671875,
+      "w": 313.3500061035156,
+      "h": 301.52099609375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          4790.0498046875
+        ],
+        [
+          0,
+          1,
+          2724.410888671875
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 119,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27820",
+      "name": "252 / Fuel services / Diesel bulk storage",
+      "master": "5447:1694",
+      "x": 2988.2890625,
+      "y": 2814.866943359375,
+      "w": 156.6750030517578,
+      "h": 226.1407470703125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          2988.2890625
+        ],
+        [
+          0,
+          1,
+          2814.866943359375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 120,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27883",
+      "name": "257 / Fuel services / Refuelling canopy",
+      "master": "5447:1278",
+      "x": 3458.31298828125,
+      "y": 2920.39990234375,
+      "w": 235.0124969482422,
+      "h": 256.2928466796875,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3458.31298828125
+        ],
+        [
+          0,
+          1,
+          2920.39990234375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 123,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:27972",
+      "name": "262 / Fuel services / Metered fuel dispensing pedestal",
+      "master": "5550:7485",
+      "x": 3432.199951171875,
+      "y": 2950.552001953125,
+      "w": 156.6750030517578,
+      "h": 226.1407470703125,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3432.199951171875
+        ],
+        [
+          0,
+          1,
+          2950.552001953125
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 124,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:28006",
+      "name": "264 / Power services / Acoustic generator set",
+      "master": "5447:2071",
+      "x": 3144.96240234375,
+      "y": 3101.312255859375,
+      "w": 235.0124969482422,
+      "h": 271.368896484375,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          3144.96240234375
+        ],
+        [
+          0,
+          1,
+          3101.312255859375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 126,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "5661:28252",
+      "name": "276 / Environmental monitoring / Protected groundwater bore",
+      "master": "5550:7484",
+      "x": 4476.7001953125,
+      "y": 3071.159912109375,
+      "w": 235.0124969482422,
+      "h": 211.064697265625,
+      "sourceVisible": true,
+      "sourceEffectiveVisible": true,
+      "sceneRelativeTransform": [
+        [
+          1,
+          0,
+          4476.7001953125
+        ],
+        [
+          0,
+          1,
+          3071.159912109375
+        ]
+      ],
+      "parentId": "5548:7436",
+      "sceneDirectChildIndex": 128,
+      "requiresTransformMapping": false,
+      "requiresInstanceSizeMapping": false,
+      "nativeInstanceToMainSizeRatios": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "snapshot": {
+    "basis": "Current live native relative-transform chains, registered instances atomic. User-selected layout, 2026-10-27.",
+    "nativeInventorySha256": "2c6c1b3facab6a03aa4ac4f68357782056dd681cc398c7f7fbf22b61b6ab2c97",
+    "mapping": "anatomy/integration-live-source-mapping-r2/mapping.json",
+    "registeredOccurrences": 52,
+    "usedMasters": 34,
+    "catalogDefinitions": 37
+  }
+}

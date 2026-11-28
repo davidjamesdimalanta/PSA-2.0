@@ -1,0 +1,17 @@
+{
+  "kind": "price-galaxy",
+  "name": "Price",
+  "text": "$995",
+  "seed": 995,
+  "pointCount": 3200,
+  "pointSize": 2.7,
+  "spread": 32,
+  "depth": 22,
+  "textWidth": 22,
+  "textDepth": 0.7,
+  "galaxyColor": "#AEC8FF",
+  "priceColor": "#F4F7FF",
+  "backgroundColor": "#070B18",
+  "holdSeconds": 3,
+  "morphSeconds": 4.5
+}

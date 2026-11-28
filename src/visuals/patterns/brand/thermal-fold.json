@@ -1,0 +1,18 @@
+{
+  "kind": "brand-pattern",
+  "variant": "thermal-fold",
+  "surfaceColor": "#EDF1F4",
+  "primaryColor": "#0094F8",
+  "secondaryColor": "#0018F8",
+  "accentColor": "#00F8E0",
+  "warmColor": "#F86400",
+  "density": 58,
+  "zoom": 1,
+  "speed": 0.5,
+  "intensity": 1,
+  "spread": 0,
+  "rotation": -18,
+  "offsetX": 0,
+  "offsetY": 0,
+  "pointSize": 2.6
+}

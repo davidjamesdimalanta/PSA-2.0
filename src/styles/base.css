@@ -1,0 +1,342 @@
+/* Global base reset, typography discipline & accessibility primitives */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  line-height: 1.55;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-inline-size: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1 {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+/* h3 stays at body size, differentiated via weight & color (strict 3-size body discipline) */
+h3 {
+  font-size: var(--text-body);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+p,
+li {
+  font-size: var(--text-body);
+  line-height: 1.58;
+}
+
+p {
+  max-inline-size: 62ch;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--ink-primary);
+  color: var(--ink-on-inverse);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Container & band rhythm */
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.band {
+  padding-block: var(--section-space);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.band--surface {
+  background-color: var(--bg-surface);
+}
+
+.band--pure {
+  background-color: var(--bg-pure);
+}
+
+.band--inverse {
+  background-color: var(--bg-inverse);
+  color: var(--ink-on-inverse);
+  border-block-color: var(--border-inverse);
+}
+
+.band--inverse p,
+.band--inverse li {
+  color: var(--ink-on-inverse-muted);
+}
+
+.band--inverse h2,
+.band--inverse h3,
+.band--inverse strong {
+  color: var(--ink-on-inverse);
+}
+
+.band--flush {
+  padding-block: 0;
+}
+
+.prose-muted {
+  color: var(--ink-secondary);
+}
+
+.band--inverse .prose-muted {
+  color: var(--ink-on-inverse-muted);
+}
+
+/* Primary action button (at most one per content section) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-block-size: 3rem;
+  padding-block: 0.75rem;
+  padding-inline: 1.35rem 1.15rem;
+  border: 1px solid transparent;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-primary--inverse {
+  background-color: var(--accent-on-inverse);
+  color: var(--psa-blue-dark);
+}
+
+.btn-primary--inverse:hover {
+  background-color: #7ee3ff;
+}
+
+/* Inline directional text link (never paired as a competing button wall) */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.24em;
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+
+.text-link:hover {
+  color: var(--ink-primary);
+}
+
+.band--inverse .text-link {
+  color: var(--accent-on-inverse);
+}
+
+.band--inverse .text-link:hover {
+  color: #ffffff;
+}
+
+/* Semantic HTML tables (MEP 46 functions, Development 5 cost measures, etc.) */
+.table-scroll {
+  inline-size: 100%;
+  overflow-x: auto;
+  border-block: 1px solid var(--border-subtle);
+}
+
+.data-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  padding-block: 0.9rem;
+  padding-inline: 1rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  vertical-align: top;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.data-table th {
+  font-weight: 700;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  white-space: nowrap;
+}
+
+.data-table td:first-child {
+  font-weight: 700;
+  color: var(--ink-primary);
+  min-inline-size: 13rem;
+}
+
+.data-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.band--inverse .table-scroll {
+  border-block-color: var(--border-inverse);
+}
+
+.band--inverse .data-table th {
+  background-color: var(--bg-inverse-elevated);
+  color: var(--ink-on-inverse);
+  border-block-end-color: var(--border-inverse);
+}
+
+.band--inverse .data-table td {
+  color: var(--ink-on-inverse-muted);
+  border-block-end-color: var(--border-inverse);
+}
+
+.band--inverse .data-table td:first-child {
+  color: var(--ink-on-inverse);
+}
+
+/* Popover polyfill hiding guard */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Optional compositor-safe scroll-entry reveal (visible at rest if unsupported or reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-band {
+      animation: band-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+@keyframes band-settle {
+  from {
+    opacity: 0.65;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

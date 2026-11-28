@@ -1,0 +1,231 @@
+---
+interface Props {
+  defaultTopic?: string;
+}
+
+const { defaultTopic = '' } = Astro.props;
+---
+
+<form
+  id="demo-request-form"
+  class="form-grid"
+  method="POST"
+  action="#demo-request-form"
+  novalidate
+  aria-labelledby="demo-form-heading"
+  data-psa-contact-form
+>
+  <h2 id="demo-form-heading">Request a scoped conversation</h2>
+
+  <!-- Honeypot hidden from assistive tech and tab order -->
+  <div class="visually-hidden" aria-hidden="true">
+    <label for="company-website">Website</label>
+    <input id="company-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form-field">
+    <label for="contact-name">Full name <span aria-hidden="true">*</span></label>
+    <input
+      id="contact-name"
+      name="full_name"
+      type="text"
+      required
+      autocomplete="name"
+      enterkeyhint="next"
+      aria-describedby="contact-name-error"
+    />
+    <span id="contact-name-error" class="field-error" role="alert"></span>
+  </div>
+
+  <div class="form-field">
+    <label for="contact-email">Work email <span aria-hidden="true">*</span></label>
+    <input
+      id="contact-email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      autocorrect="off"
+      autocapitalize="none"
+      spellcheck="false"
+      enterkeyhint="next"
+      aria-describedby="contact-email-error"
+    />
+    <span id="contact-email-error" class="field-error" role="alert"></span>
+  </div>
+
+  <div class="form-field">
+    <label for="contact-org">Mining company or organization <span aria-hidden="true">*</span></label>
+    <input
+      id="contact-org"
+      name="organization"
+      type="text"
+      required
+      autocomplete="organization"
+      enterkeyhint="next"
+      aria-describedby="contact-org-error"
+    />
+    <span id="contact-org-error" class="field-error" role="alert"></span>
+  </div>
+
+  <div class="form-field">
+    <label for="contact-phone">Phone number</label>
+    <input
+      id="contact-phone"
+      name="tel"
+      type="tel"
+      autocomplete="tel"
+      enterkeyhint="next"
+    />
+  </div>
+
+  <fieldset class="form-fieldset">
+    <legend>Current operating stage <span aria-hidden="true">*</span></legend>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="stage" value="Exploration" required />
+        <span>Exploration</span>
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="stage" value="Development and construction" />
+        <span>Development and construction</span>
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="stage" value="Production" />
+        <span>Production</span>
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="stage" value="Existing Pronto Xi customer" />
+        <span>Existing Pronto Xi user</span>
+      </label>
+    </div>
+    <span id="contact-stage-error" class="field-error" role="alert"></span>
+  </fieldset>
+
+  <div class="form-field">
+    <label for="contact-notes">What process, report, or system question should we prepare for?</label>
+    <textarea
+      id="contact-notes"
+      name="notes"
+      enterkeyhint="done"
+    >{defaultTopic}</textarea>
+  </div>
+
+  <div>
+    <label class="checkbox-row">
+      <input
+        id="contact-consent"
+        name="consent"
+        type="checkbox"
+        required
+        aria-describedby="contact-consent-error"
+      />
+      <span>I agree that PSA may contact me regarding this inquiry in line with the privacy policy.</span>
+    </label>
+    <span id="contact-consent-error" class="field-error" role="alert"></span>
+  </div>
+
+  <div>
+    <button type="submit" class="btn-primary" data-submit-btn>
+      <span>Book a mining ERP demo</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="form-status" role="status" aria-live="polite" hidden data-form-status></div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-psa-contact-form]');
+  if (form) {
+    const statusBox = form.querySelector<HTMLElement>('[data-form-status]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+
+    const errorFor = (el: HTMLInputElement | HTMLTextAreaElement): string => {
+      if (el.validity.valueMissing) {
+        if (el.type === 'checkbox') return 'Please confirm permission for PSA to follow up.';
+        return 'This field is required.';
+      }
+      if (el.validity.typeMismatch && el.type === 'email') {
+        return 'Enter a valid work email address, such as name@company.com.';
+      }
+      return '';
+    };
+
+    const validateControl = (el: HTMLInputElement | HTMLTextAreaElement): boolean => {
+      const errId = el.getAttribute('aria-describedby');
+      const errNode = errId ? document.getElementById(errId) : null;
+      const msg = errorFor(el);
+      if (msg) {
+        el.setAttribute('aria-invalid', 'true');
+        if (errNode) errNode.textContent = msg;
+        return false;
+      }
+      el.removeAttribute('aria-invalid');
+      if (errNode) errNode.textContent = '';
+      return true;
+    };
+
+    const validateStage = (): boolean => {
+      const radios = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="stage"]'));
+      const checked = radios.some((r) => r.checked);
+      const errNode = document.getElementById('contact-stage-error');
+      if (!checked) {
+        if (errNode) errNode.textContent = 'Select the stage that best describes your operation.';
+        return false;
+      }
+      if (errNode) errNode.textContent = '';
+      return true;
+    };
+
+    // Validate on blur (if edited), clear errors on input (modern-web-guidance: forms)
+    const controls = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required]:not([type="radio"]), textarea'),
+    );
+    for (const control of controls) {
+      let dirty = false;
+      control.addEventListener('input', () => {
+        dirty = true;
+        if (control.getAttribute('aria-invalid') === 'true') {
+          validateControl(control);
+        }
+      });
+      control.addEventListener('blur', () => {
+        if (dirty) validateControl(control);
+      });
+    }
+
+    for (const radio of form.querySelectorAll<HTMLInputElement>('input[name="stage"]')) {
+      radio.addEventListener('change', () => validateStage());
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let firstInvalid: HTMLElement | null = null;
+
+      for (const control of controls) {
+        if (!validateControl(control) && !firstInvalid) {
+          firstInvalid = control;
+        }
+      }
+      if (!validateStage() && !firstInvalid) {
+        firstInvalid = form.querySelector<HTMLInputElement>('input[name="stage"]');
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusBox) {
+        const name = (form.elements.namedItem('full_name') as HTMLInputElement)?.value.trim();
+        const stage = (form.elements.namedItem('stage') as RadioNodeList)?.value;
+        statusBox.textContent = `Thank you, ${name}. Your ${stage.toLowerCase()} demo request has been validated in this frontend preview. Connect a backend form handler or email endpoint before production release.`;
+        statusBox.hidden = false;
+      }
+    });
+  }
+</script>

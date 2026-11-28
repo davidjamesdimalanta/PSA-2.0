@@ -1,0 +1,47 @@
+---
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/lato/900.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import type { SiteEdition } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  edition?: SiteEdition;
+  onDarkHero?: boolean;
+}
+
+const {
+  title,
+  description,
+  edition = 'full',
+  onDarkHero = false,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/assets/home/psa-wordmark-light.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <SiteHeader edition={edition} currentPath={currentPath} onDarkHero={onDarkHero} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter edition={edition} currentPath={currentPath} />
+  </body>
+</html>

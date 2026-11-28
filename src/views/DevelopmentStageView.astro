@@ -1,0 +1,237 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import WebGLStage from '../components/WebGLStage';
+import { resolveEditionHref, type SiteEdition } from '../data/site';
+import {
+  developmentCostMeasures,
+  developmentWorkPackageSteps,
+} from '../data/stages';
+
+interface Props {
+  edition: SiteEdition;
+}
+
+const { edition } = Astro.props;
+const link = (path: string) => resolveEditionHref(path, edition);
+
+const controlGroups = [
+  {
+    title: 'Structure the mine build with WBS and classifications',
+    detail: 'Organize capital spending by discipline, area, branch, and work package while keeping mine construction, capital equipment, ongoing exploration, and sustaining capital distinct in Pronto Xi Project Costing.',
+    href: link('/products/project-costing'),
+    linkLabel: 'Review Project Costing',
+  },
+  {
+    title: 'Connect project-coded purchasing and approvals',
+    detail: 'Code contractor, equipment, and material orders to exact work packages or allocate across multiple packages. Apply native order limits or add separately scoped RAPS requisition approvals where deeper authority governance is required.',
+    href: edition === 'full' ? '/products/raps' : link('/mining-erp'),
+    linkLabel: edition === 'full' ? 'Review RAPS approvals' : 'Review Mining ERP controls',
+  },
+  {
+    title: 'Maintain traceable financial and governance controls',
+    detail: 'Connect General Ledger accounts, supplier liabilities, accruals, and period-end controls directly to project transactions. PSA’s Development offering includes AFE Approval, Approval for New Stock Items (ANSI), and GL Journal Approval workflows via Tekton OS (with Contract Management scoped separately).',
+    href: link('/products/general-ledger'),
+    linkLabel: 'Review General Ledger',
+  },
+  {
+    title: 'Prepare equipment, spare-parts catalogs, and stores for handover',
+    detail: 'Separate bulk catalog loading (such as Global Upload) from new stock item approval (ANSI), establish EAM equipment hierarchies for plant already in service during construction, and plan the agreed handover between capital projects, Fixed Assets, and operational maintenance.',
+    href: link('/products/enterprise-asset-management'),
+    linkLabel: 'Review Enterprise Asset Management',
+  },
+];
+---
+
+<SiteLayout
+  title="ERP for Mine Development & Construction | PSA"
+  description="Control owner-side capital budgets, purchase commitments, Cost to Complete, EAC forecasts, and operational readiness for mine construction with PSA."
+  edition={edition}
+  onDarkHero={true}
+>
+  <section class="page-hero page-hero--dark">
+    <div class="page-hero-bg">
+      <WebGLStage
+        client:load
+        scene="mine-development"
+        ariaLabel="3D isometric dot model of a mine development and construction site"
+        inverseControl={true}
+        showPauseControl={false}
+      />
+    </div>
+    <div class="page-hero-scrim-dark" aria-hidden="true"></div>
+    <div class="container page-hero-content">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href={link('/')}>Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={link('/mining-erp')}>Mining ERP</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Development and construction</li>
+        </ol>
+      </nav>
+      <h1>ERP for mine development and construction</h1>
+      <p>
+        Control owner-side capital budgets, commitments, Cost to Complete, and EAC forecasts while preparing equipment and stores for commissioning.
+      </p>
+      <a class="btn-primary btn-primary--inverse" href={link('/contact')}>
+        <span>Review your WBS with PSA</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <nav class="section-anchors" aria-label="On this page">
+    <div class="container">
+      <ul class="section-anchors-list">
+        <li><a href="#foundation">Recommended foundation</a></li>
+        <li><a href="#measures">Five cost measures</a></li>
+        <li><a href="#controls">Connected controls</a></li>
+        <li><a href="#work-package">Work-package walkthrough</a></li>
+        <li><a href="#readiness">Operational readiness</a></li>
+        <li><a href="#next-stage">Next stage</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="foundation" class="band band--pure reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Project Costing at the center of your mine build</h2>
+        <p class="prose-muted">
+          PSA recommends <a class="text-link" href={link('/mining-erp')}>Pronto for Mining</a> as the core ERP foundation for Development and Construction, built on <a class="text-link" href={link('/pronto-xi')}>Pronto Xi ERP</a> with <a class="text-link" href={link('/products/project-costing')}>Project Costing</a> governing owner-side capital expenditure.
+        </p>
+        <p class="prose-muted">
+          Whether implementing directly for a new mine build or expanding an existing exploration environment, PSA aligns finance, procurement, project controls, and asset teams around shared reporting cut-offs.
+        </p>
+      </div>
+
+      <div class="boundary-note stack-sm">
+        <h3>Owner-side capital control, not contractor tendering</h3>
+        <p class="prose-muted">
+          This configuration focuses strictly on owner-side capital budgets, work packages, commitments, forecasts, and commissioning readiness. Confirmed standard workflow inclusions for Development cover AFE Approval, Approval for New Stock Items (ANSI), and GL Journal Approval; contract management and optional automation modules are scoped explicitly around project needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="measures" class="band band--surface reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>Keep the five capital cost measures distinct</h2>
+        <p class="prose-muted">
+          An open purchase order does not account for all remaining work required to finish construction. Finance and project controls must evaluate all five measures against one common reporting cut-off date so obligations are never double counted.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Cost measure</th>
+              <th scope="col">What it tells your capital controls and finance teams</th>
+            </tr>
+          </thead>
+          <tbody>
+            {developmentCostMeasures.map((row) => (
+              <tr>
+                <td>{row.measure}</td>
+                <td>{row.meaning}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls" class="band band--pure reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>What your mine build needs to control</h2>
+        <p class="prose-muted">
+          Connect work breakdown structures, purchasing, supplier liabilities, and maintenance preparation inside one auditable ERP environment.
+        </p>
+      </div>
+
+      <div class="hairline-columns">
+        {controlGroups.map((item) => (
+          <article class="hairline-cell">
+            <h3>{item.title}</h3>
+            <p class="prose-muted">{item.detail}</p>
+            <a class="text-link" href={item.href}>{item.linkLabel}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="work-package" class="band band--inverse reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Follow a construction work package from WBS to handover</h2>
+        <p>
+          Trace a representative capital package, such as a processing-plant crushing circuit, across approved budgets, commitments, recorded actuals, EAC forecasts, and commissioning preparation.
+        </p>
+      </div>
+
+      <ol class="step-sequence">
+        {developmentWorkPackageSteps.map((step) => (
+          <li>
+            <div class="step-body">
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="readiness" class="band band--pure reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Prepare financial assets and operating records before commissioning</h2>
+        <p class="prose-muted">
+          Construction and operations overlap well before commercial production begins. Heavy equipment enters service on site while capital budgets are still closing.
+        </p>
+      </div>
+
+      <ul class="plain-list prose-muted">
+        <li>Keep financial Fixed Assets (capitalized values and depreciation schedules) clearly coordinated with operational EAM plant hierarchies and maintenance plans.</li>
+        <li>Establish clean inventory item groups, spare-parts lists, preferred suppliers, and warehouse locations ahead of first ore.</li>
+        <li>Confirm invoice state controls separately across invoice recording on hold, payability authorization, and cash payment release.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="next-stage" class="band band--surface reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Next stage: Production operations</h2>
+        <p class="prose-muted">
+          As commissioning completes, operational priority shifts from capital project tracking to continuous fleet and plant reliability, rotable component lifecycles, remote stores replenishment, and departmental cost-per-tonne reporting.
+        </p>
+        <div>
+          <a class="text-link" href={link('/stages/production')}>
+            Explore ERP for production operations
+          </a>
+        </div>
+      </div>
+
+      <div class="closing-cta">
+        <h3>Bring a real WBS and cost report to a scope review</h3>
+        <p class="prose-muted">
+          Walk through your construction hierarchy, forecast methodology, and equipment purchase workflow with PSA consultants.
+        </p>
+        <a class="btn-primary" href={link('/contact')}>
+          <span>Book a development ERP review</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

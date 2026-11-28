@@ -1,0 +1,9 @@
+{
+  "kind": "exploration-campaign",
+  "name": "Exploration campaign",
+  "pointCount": 18000,
+  "pointSize": 1.5,
+  "terrainColor": "#65727A",
+  "accentColor": "#52B9F3",
+  "backgroundColor": "#2B3033"
+}

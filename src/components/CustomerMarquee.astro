@@ -1,0 +1,61 @@
+---
+import { customerNames } from '../data/site';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'Selected mining companies running Pronto Xi with PSA' } = Astro.props;
+---
+
+<section class="marquee-band" aria-label="Selected mining customers" data-marquee-band>
+  <div class="container">
+    <div class="marquee-header">
+      <p class="marquee-caption">{label}</p>
+      <button type="button" class="motion-toggle" data-marquee-toggle>
+        Pause logos
+      </button>
+    </div>
+    <p class="visually-hidden">
+      Selected mining customers include {customerNames.join(', ')}.
+    </p>
+  </div>
+
+  <div class="marquee-viewport">
+    <div class="marquee-track">
+      <img
+        class="marquee-strip"
+        src="/assets/home/customer-logos@2x.png"
+        alt="Selected PSA mining customer logos"
+        width="11623"
+        height="80"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        class="marquee-strip"
+        src="/assets/home/customer-logos@2x.png"
+        alt=""
+        aria-hidden="true"
+        width="11623"
+        height="80"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const band of document.querySelectorAll<HTMLElement>('[data-marquee-band]')) {
+    const button = band.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
+    if (!button) continue;
+    button.addEventListener('click', () => {
+      const paused = band.dataset.paused === 'true';
+      band.dataset.paused = paused ? 'false' : 'true';
+      button.textContent = paused ? 'Pause logos' : 'Play logos';
+    });
+  }
+</script>

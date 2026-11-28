@@ -1,0 +1,169 @@
+{
+  "kind": "horizon-dots",
+  "motion": "solid",
+  "horizonPosition": 0.5,
+  "baseWidth": 0.02,
+  "flareSpan": 0.6,
+  "flareCurve": 1.6,
+  "railCount": 16,
+  "coreHeat": 0.3,
+  "strokeWidth": 0.22,
+  "outerEdge": 0.9,
+  "centreSeam": 0,
+  "seamWidth": 0.055,
+  "runSpeed": 0.72,
+  "runStretch": 0.5,
+  "runSpread": 0.137,
+  "runJitter": 0.3,
+  "trailHold": 0.2,
+  "period": 3.6,
+  "lifetime": 0.715,
+  "topLag": 0.056,
+  "rise": 0.022,
+  "fallStart": 0.58,
+  "flip0": 0.088,
+  "flip1": 0.202,
+  "flip2": 0.275,
+  "flip3": 0.44,
+  "leadIn": 0.139,
+  "tail": 0.3,
+  "dipAt": 0.57,
+  "dipWidth": 0.026,
+  "dipDepth": 0.88,
+  "bezierX1": 0.65,
+  "bezierY1": 0,
+  "bezierX2": 0.35,
+  "bezierY2": 1,
+  "hollow": 0,
+  "angle": 0,
+  "grain": 0,
+  "gain": 1,
+  "blur": 0.06,
+  "glow": 0.12,
+  "blowOut": 0,
+  "sway": 0.003,
+  "rows": 160,
+  "columns": 3,
+  "pointSize": 4.2,
+  "sizeVariation": 0,
+  "pointTaper": 0,
+  "opacity": 0.96,
+  "paletteMix": 0.18,
+  "amplitude": 0,
+  "frequencyX": 1,
+  "frequencyZ": 2,
+  "secondaryNoise": 0,
+  "speed": 0.18,
+  "currentSpeed": 0.025,
+  "currentMeander": 0,
+  "twistX": 0,
+  "twistY": 0,
+  "twistZ": 0,
+  "rotationX": 0,
+  "rotationY": 0,
+  "rotationZ": 0,
+  "scale": 1,
+  "scaleX": 1,
+  "scaleY": 1,
+  "scaleZ": 1,
+  "cameraAzimuth": 0,
+  "cameraElevation": 0,
+  "cameraTargetX": 0,
+  "cameraTargetY": 0,
+  "cameraTargetZ": 0,
+  "cameraZoom": 1,
+  "cursorForceEnabled": true,
+  "cursorForceMode": "anchored",
+  "cursorForceStrength": 0.045,
+  "cursorForceRadius": 0.18,
+  "cursorForceReturn": 8,
+  "backgroundColor": "#080e21",
+  "gradientStops": [
+    "#2a6bff",
+    "#9fc4ff",
+    "#ffd7ec",
+    "#0b2ea8"
+  ],
+  "railStyles": [
+    {
+      "color": "#368cff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#98cfff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#efb8d8",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#7e9eff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#b8dbff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#478eff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#f2ceb3",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#71b7fd",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#c8b6ff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#258fff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#eab3cd",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#87bbff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#d8e9ff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#619cfb",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#c4baff",
+      "size": 1,
+      "texture": "disc"
+    },
+    {
+      "color": "#eebea9",
+      "size": 1,
+      "texture": "disc"
+    }
+  ]
+}

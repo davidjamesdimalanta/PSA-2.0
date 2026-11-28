@@ -1,0 +1,32 @@
+{
+  "5661:27564": {
+    "offset": [
+      -3.5131970109244404e-06,
+      0,
+      9.576207564009482e-06
+    ],
+    "basis": "Current live native fence/bund shared-frame reconciliation below 0.0005 source pixel. Prototype geometry unchanged; closed static physical receivers derive from this reconciled frame.",
+    "hostInstanceId": "5661:27544",
+    "sourcePixelOffset": [
+      -0.00034179687509094947,
+      9.140625024883775e-05
+    ],
+    "kind": "anchor-reconciliation"
+  },
+  "5661:22119": {
+    "kind": "layout-clearance",
+    "offset": [
+      5.085312638611652,
+      0.0,
+      3.0055364152295434
+    ],
+    "basis": "Explicit app-only current live scene clearance correction. Native occurrence remains unchanged. Bounded all-stock and full native-hardstand support-site candidate; actual regenerated scene must independently pass.",
+    "hostInstanceId": "5661:22501",
+    "sourcePixelOffset": [
+      54.30812455760995,
+      121.97804487816255
+    ],
+    "sourcePixelDistance": 133.52159310487542,
+    "proposal": "anatomy/integration-current-live-r2/rack-placement-proposal-r2/proposal-unapplied.json"
+  }
+}

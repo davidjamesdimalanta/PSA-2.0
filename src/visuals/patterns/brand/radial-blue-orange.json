@@ -1,0 +1,23 @@
+{
+  "kind": "brand-pattern",
+  "variant": "radial-blue-orange",
+  "surfaceColor": "#EDF1F4",
+  "primaryColor": "#0094F8",
+  "secondaryColor": "#F86400",
+  "accentColor": "#F86400",
+  "warmColor": "#F86400",
+  "density": 58,
+  "zoom": 1,
+  "speed": 0,
+  "intensity": 1,
+  "spread": 0,
+  "rotation": 0,
+  "offsetX": 25,
+  "offsetY": -36,
+  "pointSize": 2.6,
+  "grain": 0.13,
+  "grainScale": 1,
+  "radius": 1.35,
+  "softness": 0.94,
+  "driftSpeed": 1
+}

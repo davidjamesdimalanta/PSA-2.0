@@ -1,0 +1,23 @@
+{
+  "kind": "brand-pattern",
+  "variant": "radial-blue-turquoise",
+  "surfaceColor": "#EDF1F4",
+  "primaryColor": "#0094F8",
+  "secondaryColor": "#00F8E0",
+  "accentColor": "#00F8E0",
+  "warmColor": "#00F8E0",
+  "density": 58,
+  "zoom": 1,
+  "speed": 0,
+  "intensity": 1,
+  "spread": 0,
+  "rotation": 0,
+  "offsetX": -32,
+  "offsetY": 24,
+  "pointSize": 2.6,
+  "grain": 0.13,
+  "grainScale": 1,
+  "radius": 1.38,
+  "softness": 0.94,
+  "driftSpeed": 1
+}

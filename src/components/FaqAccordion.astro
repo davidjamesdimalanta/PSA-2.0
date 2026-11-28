@@ -1,0 +1,95 @@
+---
+import type { ProductFaq } from '../data/products';
+
+interface Props {
+  heading?: string;
+  idPrefix: string;
+  items: ProductFaq[];
+}
+
+const { heading = 'Frequently asked questions', idPrefix, items } = Astro.props;
+const headingId = `${idPrefix}-heading`;
+---
+
+<section class="stack-md" aria-labelledby={headingId} data-faq-accordion>
+  <h2 id={headingId}>{heading}</h2>
+  <div class="faq-list">
+    {items.map((item, idx) => {
+      const answerId = `${idPrefix}-answer-${idx + 1}`;
+      return (
+        <div class="faq-item">
+          <h3>
+            <button
+              type="button"
+              class="faq-trigger"
+              commandfor={answerId}
+              command="--toggle"
+              aria-expanded="false"
+              data-faq-trigger
+            >
+              <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+              <span>{item.question}</span>
+            </button>
+          </h3>
+          <div id={answerId} hidden="until-found" data-faq-panel>
+            <div class="faq-answer-inner">
+              <p>{item.answer}</p>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  // Custom accordion pattern (modern-web-guidance: accordion + search-hidden-content)
+  // Keeps h3 heading semantics intact while keeping every answer in initial HTML & find-in-page searchable
+  const togglePanel = (trigger: HTMLButtonElement, panel: HTMLElement) => {
+    const isHidden = panel.hidden;
+    if (isHidden) {
+      panel.removeAttribute('hidden');
+      trigger.setAttribute('aria-expanded', 'true');
+    } else {
+      panel.setAttribute('hidden', 'until-found');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+  };
+
+  if (Object.hasOwn(HTMLButtonElement.prototype, 'commandForElement')) {
+    document.addEventListener(
+      'command',
+      (event: Event) => {
+        const cmdEvent = event as Event & { command?: string; source?: HTMLButtonElement };
+        if (cmdEvent.command !== '--toggle') return;
+        const panel = event.target as HTMLElement | null;
+        const trigger = cmdEvent.source;
+        if (!panel || !trigger || !panel.hasAttribute('data-faq-panel')) return;
+        togglePanel(trigger, panel);
+      },
+      { capture: true },
+    );
+  } else {
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-faq-trigger]');
+      if (!trigger) return;
+      const targetId = trigger.getAttribute('commandfor');
+      if (!targetId) return;
+      const panel = document.getElementById(targetId);
+      if (!panel) return;
+      togglePanel(trigger, panel);
+    });
+  }
+
+  // Sync trigger aria-expanded when browser Find-in-page reveals a hidden="until-found" answer
+  document.addEventListener('beforematch', (event) => {
+    const panel = event.target as HTMLElement | null;
+    if (!panel?.id || !panel.hasAttribute('data-faq-panel')) return;
+    const trigger = document.querySelector<HTMLButtonElement>(
+      `[commandfor="${CSS.escape(panel.id)}"]`,
+    );
+    trigger?.setAttribute('aria-expanded', 'true');
+  });
+</script>

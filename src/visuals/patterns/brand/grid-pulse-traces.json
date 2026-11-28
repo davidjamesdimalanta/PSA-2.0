@@ -1,0 +1,21 @@
+{
+  "kind": "brand-pattern",
+  "variant": "grid-pulse-traces",
+  "surfaceColor": "#F8FAFC",
+  "primaryColor": "#40D4FF",
+  "secondaryColor": "#0054B8",
+  "accentColor": "#40D4FF",
+  "warmColor": "#0054B8",
+  "density": 58,
+  "zoom": 1,
+  "speed": 1,
+  "intensity": 1.2,
+  "spread": 0,
+  "rotation": 0,
+  "offsetX": 0,
+  "offsetY": 0,
+  "pointSize": 2.6,
+  "gridOpacity": 0.92,
+  "gridSpacing": 40,
+  "gridWidth": 1.35
+}

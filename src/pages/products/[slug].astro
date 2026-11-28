@@ -1,0 +1,18 @@
+---
+import ProductDetailView from '../../views/ProductDetailView.astro';
+import { products, type ProductSpec } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: ProductSpec;
+}
+
+const { product } = Astro.props;
+---
+<ProductDetailView product={product} edition="full" />

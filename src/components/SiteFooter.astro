@@ -1,0 +1,134 @@
+---
+import {
+  company,
+  counterpartEditionHref,
+  resolveEditionHref,
+  type SiteEdition,
+} from '../data/site';
+
+interface Props {
+  edition: SiteEdition;
+  currentPath: string;
+}
+
+const { edition, currentPath } = Astro.props;
+const homeHref = resolveEditionHref('/', edition);
+const switchHref = counterpartEditionHref(currentPath, edition);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href={homeHref} aria-label="PSA home">
+          <img
+            src="/assets/home/psa-wordmark-light.svg"
+            alt="PSA"
+            width="124"
+            height="34"
+          />
+        </a>
+        <p>{company.footerSummary}</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Mining stages">
+        <h2>Mining stages</h2>
+        <ul>
+          <li>
+            <a href={resolveEditionHref('/stages/exploration', edition)}>
+              ERP for mining exploration
+            </a>
+          </li>
+          <li>
+            <a href={resolveEditionHref('/stages/development', edition)}>
+              Development and construction
+            </a>
+          </li>
+          <li>
+            <a href={resolveEditionHref('/stages/production', edition)}>
+              Production operations
+            </a>
+          </li>
+          <li>
+            <a href={resolveEditionHref('/products/mep', edition)}>
+              Mining Exploration Platform (MEP)
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Platform and modules">
+        <h2>Platform and modules</h2>
+        <ul>
+          <li>
+            <a href={resolveEditionHref('/mining-erp', edition)}>Mining ERP</a>
+          </li>
+          <li>
+            <a href={resolveEditionHref('/pronto-xi', edition)}>Pronto Xi ERP</a>
+          </li>
+          <li>
+            <a href={resolveEditionHref('/products/project-costing', edition)}>
+              Project Costing
+            </a>
+          </li>
+          <li>
+            <a href={resolveEditionHref('/products/general-ledger', edition)}>
+              General Ledger
+            </a>
+          </li>
+          <li>
+            <a href={resolveEditionHref('/products/enterprise-asset-management', edition)}>
+              Enterprise Asset Management
+            </a>
+          </li>
+          {edition === 'full' && (
+            <>
+              <li><a href="/products/supply-chain">Supply Chain</a></li>
+              <li><a href="/products/tekton-os">Tekton OS</a></li>
+              <li><a href="/services">Consulting services</a></li>
+            </>
+          )}
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={resolveEditionHref('/contact', edition)}>Book a demo</a></li>
+          <li><a href={company.phoneHref}>{company.phone}</a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li>
+            <a href={company.linkedIn} rel="noopener noreferrer" target="_blank">
+              PSA on LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>{company.copyright}</span>
+
+      <nav class="edition-switch" aria-label="Site architecture edition">
+        <span>Edition:</span>
+        <a
+          href={edition === 'full' ? currentPath : switchHref}
+          aria-current={edition === 'full' ? 'page' : undefined}
+        >
+          Full-site IA (22 pages)
+        </a>
+        <span aria-hidden="true">/</span>
+        <a
+          href={edition === 'journey' ? currentPath : switchHref}
+          aria-current={edition === 'journey' ? 'page' : undefined}
+        >
+          Core buyer journey (11 pages)
+        </a>
+      </nav>
+
+      <a href={company.privacyUrl} rel="noopener noreferrer" target="_blank">
+        Privacy policy
+      </a>
+    </div>
+  </div>
+</footer>

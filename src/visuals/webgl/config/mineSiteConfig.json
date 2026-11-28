@@ -1,0 +1,98 @@
+{
+  "kind": "mine-site",
+  "name": "Exploration site",
+  "backgroundColor": "#F8FAFC",
+  "structureColor": "#718591",
+  "dotColor": "#718591",
+  "terrainColor": "#B4C4CF",
+  "activityColor": "#F86400",
+  "pointSize": 1.25,
+  "dotSpacing": 0.75,
+  "lineOpacity": 1,
+  "terrainOpacity": 0.7,
+  "terrainRelief": 1,
+  "terrainSpacing": 2,
+  "showDots": false,
+  "showLines": true,
+  "showTerrain": true,
+  "showVegetation": true,
+  "showRoads": true,
+  "showRoutes": false,
+  "trafficCount": 6,
+  "trafficSpeed": 1,
+  "machineSpeed": 1,
+  "microMotion": 1,
+  "cameraAzimuth": 45,
+  "cameraElevation": 35.264,
+  "cameraZoom": 1,
+  "focus": "site",
+  "objects": {},
+  "routes": [
+    {
+      "id": "western",
+      "name": "Western drilling support",
+      "speed": 2.8,
+      "stops": [
+        {
+          "station": "warehouse",
+          "duration": 5
+        },
+        {
+          "station": "western-pad",
+          "duration": 8
+        },
+        {
+          "station": "core",
+          "duration": 5
+        }
+      ]
+    },
+    {
+      "id": "central",
+      "name": "Central drilling support",
+      "speed": 2.6,
+      "stops": [
+        {
+          "station": "fuel",
+          "duration": 6
+        },
+        {
+          "station": "central-pad",
+          "duration": 9
+        },
+        {
+          "station": "warehouse",
+          "duration": 5
+        }
+      ]
+    },
+    {
+      "id": "eastern",
+      "name": "Eastern drilling support",
+      "speed": 2.7,
+      "stops": [
+        {
+          "station": "workshop",
+          "duration": 6
+        },
+        {
+          "station": "eastern-pad",
+          "duration": 8
+        },
+        {
+          "station": "core",
+          "duration": 5
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 5,
+  "showFills": true,
+  "surfaceColor": "#E0E7EC",
+  "trafficScale": 1,
+  "artefacts": {},
+  "terrainFillMix": 1,
+  "equipmentLineColor": null,
+  "colorTreatment": "source",
+  "siteLayout": "original"
+}

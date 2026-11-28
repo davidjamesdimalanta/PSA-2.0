@@ -1,0 +1,125 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import WebGLStage from '../components/WebGLStage';
+import ServicesCapabilityStudio from '../components/ServicesCapabilityStudio';
+import { offices } from '../data/site';
+---
+
+<SiteLayout
+  title="Mining ERP Implementation & Consulting Services | PSA"
+  description="Chart of accounts design, process mapping, ERP implementation, business intelligence, mine-build management, hosting, and ongoing support from PSA."
+  edition="full"
+  onDarkHero={true}
+>
+  <section class="page-hero page-hero--dark">
+    <div class="page-hero-bg">
+      <WebGLStage
+        client:load
+        scene="ridges"
+        ariaLabel="Topographic ridge shader representing structured mining consulting delivery"
+        inverseControl={true}
+        showPauseControl={true}
+      />
+    </div>
+    <div class="page-hero-scrim-dark" aria-hidden="true"></div>
+    <div class="container page-hero-content">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Services</li>
+        </ol>
+      </nav>
+      <h1>Consulting and ERP delivery grounded in site experience</h1>
+      <p>
+        From chart-of-accounts architecture and mine-build cost control to hosting and upgrades, PSA’s consultants work alongside finance, IT, and operations.
+      </p>
+      <a class="btn-primary btn-primary--inverse" href="/contact">
+        <span>Speak with a PSA consultant</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="band band--pure reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>Explore PSA’s eleven consulting disciplines</h2>
+        <p class="prose-muted">
+          Select any capability below to inspect how PSA designs, implements, and extends <a class="text-link" href="/pronto-xi">Pronto Xi ERP</a> across <a class="text-link" href="/mining-erp">PSA Mining ERP</a> engagements.
+        </p>
+      </div>
+      <ServicesCapabilityStudio client:visible />
+    </div>
+  </section>
+
+  <section class="band band--surface reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Remote and on-site delivery across time zones</h2>
+        <p class="prose-muted">
+          PSA supports mining organizations across North America, South America, Australia, Africa, and Asia from seven offices in Canada and the United States, combining responsive remote consulting with on-site training and cutover support.
+        </p>
+        <div class="services-offices">
+          {offices.map((office) => (
+            <p class="services-office-line">
+              <strong>{office.city}</strong>: {office.street}, {office.locality}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <div class="services-globe-box">
+        <WebGLStage
+          client:visible
+          scene="globe"
+          ariaLabel="Interactive 3D globe showing PSA global delivery presence"
+          showPauseControl={true}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--pure">
+    <div class="container closing-cta">
+      <h2>Plan your implementation, upgrade, or system audit</h2>
+      <p class="prose-muted">
+        Share your current environment, entity count, and operational priorities to scope practical milestones with PSA’s delivery team.
+      </p>
+      <a class="btn-primary" href="/contact">
+        <span>Book a delivery consultation</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <style>
+    .services-offices {
+      display: grid;
+      gap: 0.45rem;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--border-subtle);
+    }
+    .services-office-line {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+    .services-office-line strong {
+      color: var(--ink-primary);
+    }
+    .services-globe-box {
+      inline-size: 100%;
+      aspect-ratio: 16 / 11;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-pure);
+      overflow: clip;
+    }
+    .services-globe-box .webgl-stage {
+      block-size: 100%;
+    }
+  </style>
+</SiteLayout>

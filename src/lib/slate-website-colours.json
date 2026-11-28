@@ -1,0 +1,212 @@
+{
+  "fileKey": "4eVVI8WUVX2MN70Y8qgYmh",
+  "nodeId": "207:9",
+  "collection": "Website / Primitive Colours",
+  "tokens": [
+    {
+      "id": "VariableID:2115:69",
+      "name": "Primary/PSA Blue/-2",
+      "value": "#BFFFFF"
+    },
+    {
+      "id": "VariableID:2115:70",
+      "name": "Primary/PSA Blue/-1",
+      "value": "#40D4FF"
+    },
+    {
+      "id": "VariableID:2115:71",
+      "name": "Primary/PSA Blue/0",
+      "value": "#0094F8"
+    },
+    {
+      "id": "VariableID:2115:72",
+      "name": "Primary/PSA Blue/+1",
+      "value": "#0054B8"
+    },
+    {
+      "id": "VariableID:2115:73",
+      "name": "Primary/PSA Blue/+2",
+      "value": "#001579"
+    },
+    {
+      "id": "VariableID:2115:74",
+      "name": "Primary/PSA Orange/-2",
+      "value": "#FFF2DB"
+    },
+    {
+      "id": "VariableID:2115:75",
+      "name": "Primary/PSA Orange/-1",
+      "value": "#FFA440"
+    },
+    {
+      "id": "VariableID:2115:76",
+      "name": "Primary/PSA Orange/0",
+      "value": "#F86400"
+    },
+    {
+      "id": "VariableID:2115:77",
+      "name": "Primary/PSA Orange/+1",
+      "value": "#B82400"
+    },
+    {
+      "id": "VariableID:2115:78",
+      "name": "Primary/PSA Orange/+2",
+      "value": "#790000"
+    },
+    {
+      "id": "VariableID:2115:79",
+      "name": "Primary/PSA Indigo/-2",
+      "value": "#D1D9FF"
+    },
+    {
+      "id": "VariableID:2115:80",
+      "name": "Primary/PSA Indigo/-1",
+      "value": "#4058FF"
+    },
+    {
+      "id": "VariableID:2115:81",
+      "name": "Primary/PSA Indigo/0",
+      "value": "#0018F8"
+    },
+    {
+      "id": "VariableID:2115:82",
+      "name": "Primary/PSA Indigo/+1",
+      "value": "#0000B8"
+    },
+    {
+      "id": "VariableID:2115:83",
+      "name": "Primary/PSA Indigo/+2",
+      "value": "#000079"
+    },
+    {
+      "id": "VariableID:2115:84",
+      "name": "Primary/PSA Turquoise/-2",
+      "value": "#00FFE6"
+    },
+    {
+      "id": "VariableID:2115:85",
+      "name": "Primary/PSA Turquoise/-1",
+      "value": "#00FFE6"
+    },
+    {
+      "id": "VariableID:2115:86",
+      "name": "Primary/PSA Turquoise/0",
+      "value": "#00F8E0"
+    },
+    {
+      "id": "VariableID:2115:87",
+      "name": "Primary/PSA Turquoise/+1",
+      "value": "#00B8A0"
+    },
+    {
+      "id": "VariableID:2115:88",
+      "name": "Primary/PSA Turquoise/+2",
+      "value": "#007961"
+    },
+    {
+      "id": "VariableID:2115:89",
+      "name": "Neutral/10",
+      "value": "#F8FAFC"
+    },
+    {
+      "id": "VariableID:2115:90",
+      "name": "Neutral/20",
+      "value": "#EDF1F4"
+    },
+    {
+      "id": "VariableID:2115:91",
+      "name": "Neutral/30",
+      "value": "#DEE4E8"
+    },
+    {
+      "id": "VariableID:2115:92",
+      "name": "Neutral/40",
+      "value": "#C7D0D6"
+    },
+    {
+      "id": "VariableID:2115:93",
+      "name": "Neutral/50",
+      "value": "#A7B2BA"
+    },
+    {
+      "id": "VariableID:2115:94",
+      "name": "Neutral/60",
+      "value": "#84929D"
+    },
+    {
+      "id": "VariableID:2115:95",
+      "name": "Neutral/70",
+      "value": "#63727E"
+    },
+    {
+      "id": "VariableID:2115:96",
+      "name": "Neutral/80",
+      "value": "#485763"
+    },
+    {
+      "id": "VariableID:2115:97",
+      "name": "Neutral/90",
+      "value": "#303D47"
+    },
+    {
+      "id": "VariableID:2115:98",
+      "name": "Neutral/100",
+      "value": "#1B2730"
+    },
+    {
+      "id": "VariableID:2653:26979",
+      "name": "Primary/PSA Turquoise/+3",
+      "value": "#003921"
+    },
+    {
+      "id": "VariableID:2835:17546",
+      "name": "Success/PSA Green/-1",
+      "value": "#51BC94"
+    },
+    {
+      "id": "VariableID:2835:17547",
+      "name": "Success/PSA Green/0",
+      "value": "#117C54"
+    },
+    {
+      "id": "VariableID:2835:17548",
+      "name": "Success/PSA Green/+1",
+      "value": "#003C14"
+    },
+    {
+      "id": "VariableID:2835:17549",
+      "name": "Error/PSA Pink/-1",
+      "value": "#DD7484"
+    },
+    {
+      "id": "VariableID:2835:17550",
+      "name": "Error/PSA Pink/0",
+      "value": "#9D3444"
+    },
+    {
+      "id": "VariableID:2835:17551",
+      "name": "Error/PSA Pink/+1",
+      "value": "#5D0004"
+    },
+    {
+      "id": "VariableID:2838:1953",
+      "name": "Success/PSA Green/-3",
+      "value": "#D0FFFF"
+    },
+    {
+      "id": "VariableID:2838:1954",
+      "name": "Success/PSA Green/-2",
+      "value": "#91FCD4"
+    },
+    {
+      "id": "VariableID:2838:1955",
+      "name": "Error/PSA Pink/-3",
+      "value": "#FFF3FF"
+    },
+    {
+      "id": "VariableID:2838:1956",
+      "name": "Error/PSA Pink/-2",
+      "value": "#FFB4C4"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+/* Slate Design System tokens + Gemini Frontend Design strict 3-size body discipline */
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+:root {
+  /* Slate primitive Neutrals (Figma 4eVVI8WUVX2MN70Y8qgYmh) */
+  --slate-10: #f8fafc;
+  --slate-20: #edf1f4;
+  --slate-30: #dee4e8;
+  --slate-40: #c7d0d6;
+  --slate-50: #a7b2ba;
+  --slate-60: #84929d;
+  --slate-70: #63727e;
+  --slate-80: #485763;
+  --slate-90: #303d47;
+  --slate-100: #1b2730;
+
+  /* Slate Brand accents */
+  --psa-blue-ice: #40d4ff;
+  --psa-blue: #0094f8;
+  --psa-blue-deep: #0054b8;
+  --psa-blue-dark: #001579;
+  --psa-indigo: #0018f8;
+  --psa-orange: #f86400;
+  --psa-green: #117c54;
+  --psa-error: #9d3444;
+
+  /* Semantic surfaces & ink */
+  --bg-canvas: var(--slate-10);
+  --bg-surface: var(--slate-20);
+  --bg-surface-raised: var(--slate-30);
+  --bg-pure: #ffffff;
+  --bg-inverse: #141f27;
+  --bg-inverse-elevated: #1e2d38;
+
+  --ink-primary: var(--slate-100);
+  --ink-secondary: #43525e; /* 7.7:1 contrast on #f8fafc */
+  --ink-on-inverse: #f8fafc;
+  --ink-on-inverse-muted: #c8d5df; /* 10.4:1 contrast on #141f27 */
+
+  --border-subtle: var(--slate-40);
+  --border-strong: var(--slate-70);
+  --border-inverse: rgba(237, 241, 244, 0.18);
+
+  --accent: var(--psa-blue);
+  --accent-hover: #0077cc;
+  --accent-text: var(--psa-blue-deep); /* 7.1:1 on #f8fafc */
+  --accent-on-inverse: var(--psa-blue-ice); /* 10.1:1 on #141f27 */
+
+  /* Typography: 1 versatile sans family across weights */
+  --font-sans: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Above-the-fold display scale (exempt from 3-size body limit) */
+  --text-display: clamp(3.15rem, 6.2vw, 5.75rem);
+  --text-display-sub: clamp(2.5rem, 4.6vw, 4.15rem);
+
+  /* Strict 3-size body scale below the hero */
+  --text-heading: clamp(1.875rem, 2.7vw, 2.5rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
+
+  /* Layout & spacing */
+  --container-max: 82rem;
+  --container-gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --section-space: clamp(4.5rem, 8vw, 7.5rem);
+  --header-height: 4.75rem;
+  --header-height-scrolled: 4rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+}

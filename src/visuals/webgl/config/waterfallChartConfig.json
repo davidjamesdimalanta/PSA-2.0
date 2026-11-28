@@ -1,0 +1,15 @@
+{
+  "kind": "waterfall-ore",
+  "name": "Waterfall Chart",
+  "seed": 864,
+  "spacing": 0.078,
+  "pointSize": 2.4,
+  "oreColor": "#F86400",
+  "backgroundColor": "#FFFFFF",
+  "wireColor": "#69747D",
+  "increaseColor": "#74BB75",
+  "decreaseColor": "#F1522D",
+  "initialColor": "#F86400",
+  "holdSeconds": 3.5,
+  "morphSeconds": 4.5
+}

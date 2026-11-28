@@ -1,0 +1,202 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import WebGLStage from '../components/WebGLStage';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import RotablesRouteExplorer from '../components/RotablesRouteExplorer';
+import { productMap, type ProductSpec } from '../data/products';
+import { resolveEditionHref, type SiteEdition } from '../data/site';
+
+interface Props {
+  product: ProductSpec;
+  edition: SiteEdition;
+}
+
+const { product, edition } = Astro.props;
+const link = (path: string) => resolveEditionHref(path, edition);
+const isDark = product.heroTheme === 'dark';
+
+const relatedProducts = product.relatedSlugs
+  .map((slug) => productMap.get(slug))
+  .filter((item): item is ProductSpec => Boolean(item));
+---
+
+<SiteLayout
+  title={product.titleTag}
+  description={product.metaDescription}
+  edition={edition}
+  onDarkHero={isDark}
+>
+  <section class:list={['page-hero', isDark ? 'page-hero--dark' : 'page-hero--light']}>
+    <div class="page-hero-bg">
+      <WebGLStage
+        client:load
+        scene={product.scene}
+        ariaLabel={`Interactive visual for ${product.name}`}
+        inverseControl={isDark}
+        showPauseControl={product.scene === 'ridges' || product.scene === 'convergence'}
+      />
+    </div>
+    <div class={isDark ? 'page-hero-scrim-dark' : 'page-hero-scrim-light'} aria-hidden="true"></div>
+    <div class="container page-hero-content">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href={link('/')}>Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={link('/mining-erp')}>Mining ERP</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{product.name}</li>
+        </ol>
+      </nav>
+      <h1>{product.h1}</h1>
+      <p>{product.heroSummary}</p>
+      <a class:list={['btn-primary', isDark && 'btn-primary--inverse']} href={link('/contact')}>
+        <span>{product.ctaLabel}</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <nav class="section-anchors" aria-label="On this page">
+    <div class="container">
+      <ul class="section-anchors-list">
+        <li><a href="#overview">Overview and scope</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#workflow">Process workflow</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="overview" class="band band--pure reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>{product.businessProblemHeading}</h2>
+        {product.businessProblemBody.map((paragraph) => (
+          <p class="prose-muted">{paragraph}</p>
+        ))}
+        <p class="prose-muted">
+          Part of <a class="text-link" href={link('/mining-erp')}>PSA Mining ERP</a> delivered on <a class="text-link" href={link('/pronto-xi')}>Pronto Xi ERP</a>.
+        </p>
+      </div>
+
+      <div class="boundary-note stack-sm">
+        <h3>{product.boundaryHeading}</h3>
+        <p class="prose-muted">{product.boundaryText}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="band band--surface reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>{product.capabilitiesHeading}</h2>
+      </div>
+
+      <div class="hairline-columns">
+        {product.capabilities.map((cap) => (
+          <article class="hairline-cell">
+            <h3>{cap.title}</h3>
+            <p class="prose-muted">{cap.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="band band--inverse reveal-band">
+    <div class="container stack-lg">
+      {product.hasRotablesExplorer ? (
+        <>
+          <div class="section-intro">
+            <h2>{product.workflowHeading}</h2>
+            <p>{product.workflowIntro}</p>
+          </div>
+          <RotablesRouteExplorer client:visible />
+        </>
+      ) : (
+        <div class="asymmetric-split">
+          <div class="stack-md">
+            <h2>{product.workflowHeading}</h2>
+            <p>{product.workflowIntro}</p>
+          </div>
+
+          <ol class="step-sequence">
+            {product.workflowSteps.map((step) => (
+              <li>
+                <div class="step-body">
+                  <h3>{step.title}</h3>
+                  <p>{step.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section id="prerequisites" class="band band--pure reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>{product.prerequisitesHeading}</h2>
+        <p class="prose-muted">
+          Confirming these business structures and system boundaries upfront keeps configuration aligned with real site accountability.
+        </p>
+      </div>
+
+      <ul class="plain-list prose-muted">
+        {product.prerequisites.map((req) => (
+          <li>{req}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="band band--surface reveal-band">
+    <div class="container">
+      <FaqAccordion idPrefix={`${product.slug}-faq`} items={product.faqs} />
+    </div>
+  </section>
+
+  {relatedProducts.length > 0 && (
+    <section class="band band--pure reveal-band">
+      <div class="container stack-lg">
+        <h2>Connected capabilities in Pronto Xi</h2>
+        <div class="ledger-list">
+          {relatedProducts.map((rel) => {
+            const targetHref =
+              edition === 'journey' &&
+              !['project-costing', 'general-ledger', 'enterprise-asset-management'].includes(rel.slug)
+                ? `/products/${rel.slug}`
+                : link(`/products/${rel.slug}`);
+            return (
+              <article class="ledger-row">
+                <h3>{rel.name}</h3>
+                <p class="prose-muted">{rel.heroSummary}</p>
+                <a class="text-link" href={targetHref}>Explore {rel.name}</a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band band--surface">
+    <div class="container closing-cta">
+      <h2>See {product.name} against your own mining scenario</h2>
+      <p class="prose-muted">
+        Bring a real report, transaction, or approval rule to a working walkthrough with PSA’s Pronto Xi specialists.
+      </p>
+      <a class="btn-primary" href={link('/contact')}>
+        <span>{product.ctaLabel}</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</SiteLayout>

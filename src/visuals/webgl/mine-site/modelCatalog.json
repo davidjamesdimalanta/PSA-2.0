@@ -1,0 +1,162 @@
+[
+  {
+    "master": "receiving-weighbridge",
+    "name": "Receiving weighbridge"
+  },
+  {
+    "master": "reclaim-pump-skid",
+    "name": "Reclaim pump skid"
+  },
+  {
+    "master": "production-grinding-mill",
+    "name": "Grinding mill"
+  },
+  {
+    "master": "5447:778",
+    "name": "Camp / Sleeping module 2"
+  },
+  {
+    "master": "5447:789",
+    "name": "Planning / Geology and drill-program planning"
+  },
+  {
+    "master": "5447:826",
+    "name": "Camp / Kitchen and mess"
+  },
+  {
+    "master": "5447:841",
+    "name": "Service yard / Warehouse and parts inventory"
+  },
+  {
+    "master": "5447:859",
+    "name": "Service yard / Vehicle and drill support workshop"
+  },
+  {
+    "master": "5447:1255",
+    "name": "Core yard / Logging and sample preparation"
+  },
+  {
+    "master": "5550:7490",
+    "name": "Camp / Ablution and laundry"
+  },
+  {
+    "master": "5447:885",
+    "name": "Camp / Potable water pump enclosure"
+  },
+  {
+    "master": "5447:1278",
+    "name": "Camp / Shaded pedestrian shelter"
+  },
+  {
+    "master": "5550:7491",
+    "name": "Core yard / Covered core archive racks"
+  },
+  {
+    "master": "5447:1262",
+    "name": "Container"
+  },
+  {
+    "master": "5447:1271",
+    "name": "Service yard / Consumables container"
+  },
+  {
+    "master": "5447:1699",
+    "name": "Camp / Potable water storage"
+  },
+  {
+    "master": "5447:1689",
+    "name": "Western drill bench / Drilling water tank"
+  },
+  {
+    "master": "5447:1694",
+    "name": "Fuel services / Diesel bulk storage"
+  },
+  {
+    "master": "5447:1684",
+    "name": "Drum"
+  },
+  {
+    "master": "5447:2014",
+    "name": "Western drill bench / Support truck"
+  },
+  {
+    "master": "5447:2000",
+    "name": "Planning / Geology field vehicle"
+  },
+  {
+    "master": "5447:2031",
+    "name": "Western drill bench / Diamond core rig"
+  },
+  {
+    "master": "5447:2071",
+    "name": "Western drill bench / Water-pump generator"
+  },
+  {
+    "master": "5550:7488",
+    "name": "Core yard / Core-box handling forklift"
+  },
+  {
+    "master": "5550:7489",
+    "name": "Rehabilitation / Scarification and topsoil spreading"
+  },
+  {
+    "master": "5447:1729",
+    "name": "Western drill bench / Drill rod rack"
+  },
+  {
+    "master": "5447:1704",
+    "name": "Service yard / Palletized inventory"
+  },
+  {
+    "master": "5447:1709",
+    "name": "Core yard / Bagged laboratory dispatch samples"
+  },
+  {
+    "master": "5447:1716",
+    "name": "Core yard / Active logging tray"
+  },
+  {
+    "master": "5550:7483",
+    "name": "Western drill bench / Barricaded fluid-return sump"
+  },
+  {
+    "master": "5550:7482",
+    "name": "Fuel services / Impermeable tank containment bund"
+  },
+  {
+    "master": "5447:1755",
+    "name": "Fuel services / Controlled tank compound"
+  },
+  {
+    "master": "5552:7481",
+    "name": "Land access / Controlled site entrance"
+  },
+  {
+    "master": "5552:7480",
+    "name": "Light"
+  },
+  {
+    "master": "5550:7487",
+    "name": "Environmental monitoring / Weather station"
+  },
+  {
+    "master": "5550:7486",
+    "name": "Camp services / Packaged wastewater treatment"
+  },
+  {
+    "master": "5550:7485",
+    "name": "Fuel services / Metered fuel dispensing pedestal"
+  },
+  {
+    "master": "5550:7484",
+    "name": "Environmental monitoring / Protected groundwater bore"
+  },
+  {
+    "master": "5447:1758",
+    "name": "Land access / Tenement survey peg"
+  },
+  {
+    "master": "5550:7481",
+    "name": "Rehabilitation / Retained topsoil windrow"
+  }
+]

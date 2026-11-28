@@ -1,0 +1,18 @@
+{
+  "kind": "brand-pattern",
+  "variant": "measured-assembly",
+  "surfaceColor": "#EDF1F4",
+  "primaryColor": "#0094F8",
+  "secondaryColor": "#0018F8",
+  "accentColor": "#00F8E0",
+  "warmColor": "#F86400",
+  "density": 66,
+  "zoom": 1.15,
+  "speed": 0.6,
+  "intensity": 1,
+  "spread": 0,
+  "rotation": 0,
+  "offsetX": 0,
+  "offsetY": 0,
+  "pointSize": 2.6
+}

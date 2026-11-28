@@ -1,0 +1,340 @@
+---
+import {
+  fullEditionNav,
+  journeyEditionNav,
+  resolveEditionHref,
+  type SiteEdition,
+} from '../data/site';
+
+interface Props {
+  edition: SiteEdition;
+  currentPath: string;
+  onDarkHero?: boolean;
+}
+
+const { edition, currentPath, onDarkHero = false } = Astro.props;
+const navEntries = edition === 'full' ? fullEditionNav : journeyEditionNav;
+const homeHref = resolveEditionHref('/', edition);
+const contactHref = resolveEditionHref('/contact', edition);
+
+const normalize = (p: string) => (p === '/' ? '/' : p.replace(/\/+$/, ''));
+const activePath = normalize(currentPath);
+---
+
+<header
+  class:list={['site-header', onDarkHero && 'site-header--on-dark']}
+  data-site-header
+>
+  <div class="header-inner" data-header-inner>
+    <a
+      class="site-logo"
+      href={homeHref}
+      aria-label="PSA home"
+      aria-current={activePath === normalize(homeHref) ? 'page' : undefined}
+    >
+      <img
+        src={onDarkHero ? '/assets/home/psa-wordmark-dark.svg' : '/assets/home/psa-wordmark-light.svg'}
+        alt="PSA"
+        width="104"
+        height="29"
+      />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+        data-menu-button
+      >
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+          <path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="1.75" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto" data-site-menu>
+        {navEntries.map((entry) => {
+          if (entry.groups && entry.groups.length > 0) {
+            const panelId = `submenu-${entry.id}`;
+            return (
+              <li class="nav-dropdown" data-nav-dropdown>
+                <button
+                  class="dropdown-trigger"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                  popovertarget={panelId}
+                  data-dropdown-trigger
+                >
+                  <span>{entry.label}</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                </button>
+                <div
+                  id={panelId}
+                  class="dropdown-panel"
+                  style={`--menu-cols: ${entry.columns ?? 1};`}
+                  data-dropdown-panel
+                >
+                  {entry.groups.map((group) => (
+                    <div class="dropdown-group">
+                      <p class="dropdown-group-title">{group.title}</p>
+                      <ul class="dropdown-links">
+                        {group.items.map((item) => (
+                          <li>
+                            <a
+                              href={item.href}
+                              aria-current={activePath === normalize(item.href) ? 'page' : undefined}
+                            >
+                              <span class="dropdown-link-name">{item.label}</span>
+                              {item.description && (
+                                <span class="dropdown-link-meta">{item.description}</span>
+                              )}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </li>
+            );
+          }
+
+          return (
+            <li>
+              <a
+                class="nav-link"
+                href={entry.href}
+                aria-current={entry.href && activePath === normalize(entry.href) ? 'page' : undefined}
+              >
+                {entry.label}
+              </a>
+            </li>
+          );
+        })}
+        <li class="mobile-menu-cta">
+          <a class="btn-primary" href={contactHref}>
+            <span>Book a demo</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <a class="header-cta" href={contactHref}>
+      <span>Book a demo</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+      </svg>
+    </a>
+  </div>
+</header>
+
+<script>
+  // Conditional Popover API polyfill (only loaded when native support is missing)
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const inner = header?.querySelector<HTMLElement>('[data-header-inner]');
+  const menu = header?.querySelector<HTMLElement>('[data-site-menu]');
+  const dropdowns = Array.from(header?.querySelectorAll<HTMLElement>('[data-nav-dropdown]') ?? []);
+
+  if (header && inner && menu) {
+    let lastWidth = header.clientWidth;
+    let isWide = false;
+
+    const applyMode = (wide: boolean, wasMenuOpen: boolean) => {
+      isWide = wide;
+      header.classList.toggle('is-wide', wide);
+
+      if (wide) {
+        menu.removeAttribute('popover');
+      } else {
+        menu.setAttribute('popover', 'auto');
+      }
+
+      for (const item of dropdowns) {
+        const trigger = item.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+        const panel = item.querySelector<HTMLElement>('[data-dropdown-panel]');
+        if (!trigger || !panel) continue;
+
+        if (wide) {
+          panel.setAttribute('popover', 'auto');
+          panel.hidden = false;
+        } else {
+          panel.removeAttribute('popover');
+          panel.hidden = true;
+        }
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      if (!wide && wasMenuOpen && typeof menu.showPopover === 'function') {
+        try {
+          menu.showPopover();
+        } catch {
+          // Ignore if already open or polyfill still initializing
+        }
+      }
+    };
+
+    const measure = () => {
+      const wasMenuOpen =
+        !isWide && (menu.matches(':popover-open') || menu.classList.contains(':popover-open'));
+
+      header.classList.add('is-measuring');
+      header.classList.add('is-wide');
+      menu.removeAttribute('popover');
+      for (const item of dropdowns) {
+        const panel = item.querySelector<HTMLElement>('[data-dropdown-panel]');
+        if (panel) {
+          panel.removeAttribute('popover');
+          panel.hidden = true;
+        }
+      }
+
+      const fits = inner.scrollWidth <= inner.clientWidth + 1;
+      applyMode(fits, wasMenuOpen);
+
+      requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    const ro = new ResizeObserver(() => {
+      const currentWidth = header.clientWidth;
+      if (isWide || currentWidth > lastWidth) {
+        measure();
+      }
+      lastWidth = currentWidth;
+    });
+    ro.observe(header);
+    ro.observe(menu);
+
+    // Measure immediately and again once web fonts finish loading
+    measure();
+    document.fonts?.ready.then(() => measure());
+
+    // Submenu interaction: narrow inline disclosure + wide floating popover with hover preview & anchor fallback
+    const supportsHover = () => window.matchMedia('(hover: hover)').matches;
+    const supportsAnchorArea = () => CSS.supports('position-area', 'block-end');
+
+    const positionFallback = (trigger: HTMLElement, panel: HTMLElement) => {
+      if (supportsAnchorArea()) return;
+      const rect = trigger.getBoundingClientRect();
+      const panelRect = panel.getBoundingClientRect();
+      let top = rect.bottom + 10;
+      if (top + panelRect.height > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - panelRect.height - 10);
+      }
+      const left = Math.max(12, Math.min(rect.left, window.innerWidth - panelRect.width - 12));
+      panel.style.top = `${top}px`;
+      panel.style.left = `${left}px`;
+    };
+
+    for (const item of dropdowns) {
+      const trigger = item.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+      const panel = item.querySelector<HTMLElement>('[data-dropdown-panel]');
+      if (!trigger || !panel) continue;
+
+      let hoverPreview = false;
+
+      panel.addEventListener('toggle', (event) => {
+        const toggleEvent = event as ToggleEvent;
+        const open = toggleEvent.newState === 'open';
+        trigger.setAttribute('aria-expanded', String(open));
+        if (!open) {
+          hoverPreview = false;
+        } else if (isWide) {
+          requestAnimationFrame(() => positionFallback(trigger, panel));
+        }
+      });
+
+      trigger.addEventListener('click', (event) => {
+        if (!isWide) {
+          event.preventDefault();
+          const willOpen = panel.hidden;
+          panel.hidden = !willOpen;
+          trigger.setAttribute('aria-expanded', String(willOpen));
+          return;
+        }
+        // If user clicks while hover-previewed, pin it open instead of closing
+        if (hoverPreview) {
+          hoverPreview = false;
+          event.preventDefault();
+        }
+      });
+
+      item.addEventListener('pointerenter', (event) => {
+        if (!isWide || !supportsHover() || event.pointerType === 'touch') return;
+        const alreadyOpen =
+          panel.matches(':popover-open') || panel.classList.contains(':popover-open');
+        if (!alreadyOpen && typeof panel.showPopover === 'function') {
+          try {
+            hoverPreview = true;
+            panel.showPopover({ source: trigger } as ShowPopoverOptions);
+          } catch {
+            try {
+              panel.showPopover();
+            } catch {
+              hoverPreview = false;
+            }
+          }
+        }
+      });
+
+      item.addEventListener('pointerleave', (event) => {
+        if (!isWide || event.pointerType === 'touch' || !hoverPreview) return;
+        hoverPreview = false;
+        if (typeof panel.hidePopover === 'function') {
+          try {
+            panel.hidePopover();
+          } catch {
+            // ignore
+          }
+        }
+      });
+
+      item.addEventListener('focusout', (event) => {
+        if (!isWide) return;
+        const nextFocus = event.relatedTarget as Node | null;
+        if (nextFocus && !item.contains(nextFocus) && typeof panel.hidePopover === 'function') {
+          const isOpen =
+            panel.matches(':popover-open') || panel.classList.contains(':popover-open');
+          if (isOpen) {
+            hoverPreview = false;
+            try {
+              panel.hidePopover();
+            } catch {
+              // ignore
+            }
+          }
+        }
+      });
+    }
+
+    // Scrolled surface separation fallback for browsers without CSS scroll-driven animations
+    const supportsScrollTimeline = CSS.supports(
+      '(animation-timeline: scroll()) and (animation-range: 0% 100%)',
+    );
+    const syncScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 36);
+    };
+    if (!supportsScrollTimeline) {
+      syncScroll();
+      window.addEventListener('scroll', syncScroll, { passive: true });
+    } else {
+      // Also set .is-scrolled for backdrop-filter readability once scrolled
+      syncScroll();
+      window.addEventListener('scroll', syncScroll, { passive: true });
+    }
+  }
+</script>

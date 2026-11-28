@@ -1,0 +1,16 @@
+{
+  "kind": "isometric-pattern",
+  "surfaceColor": "#EDF1F4",
+  "lineColor": "#0094F8",
+  "accentColor": "#0094F8",
+  "density": 30,
+  "lineOpacity": 0.16,
+  "elevation": 0.15,
+  "radius": 4.7,
+  "speed": 1,
+  "zoom": 1.2,
+  "offsetX": 0,
+  "offsetY": 0,
+  "reveal": 0,
+  "variant": "quiet-grid"
+}

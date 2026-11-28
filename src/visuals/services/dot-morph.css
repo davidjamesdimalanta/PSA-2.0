@@ -1,0 +1,51 @@
+.service-dot-field {
+  width: 100%;
+  height: 100%;
+}
+.service-dot-field[data-surface="dark"] {
+  background: radial-gradient(ellipse at 50% 43%, #22446552, transparent 75%), #0b1b30;
+}
+.service-dot-field > canvas { display: block; width: 100%; height: 100%; }
+
+.service-line-editor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.service-line-editor__overlay {
+  position: absolute;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+.service-line-editor__overlay:focus-visible {
+  outline: 2px solid #92f5ff;
+  outline-offset: -2px;
+}
+.service-line-editor__overlay[data-hovered] { cursor: grab; }
+.service-line-editor__overlay[data-dragging] { cursor: grabbing; }
+.service-line-editor__overlay[data-selecting] { cursor: crosshair; }
+.service-line-editor__highlight {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.service-line-editor__end {
+  fill: #fff;
+  stroke: #0b1b30;
+  stroke-width: 2px;
+}
+.service-line-editor__end:focus-visible {
+  fill: #92f5ff;
+  stroke: #fff;
+  outline: none;
+}
+.service-line-editor__marquee {
+  fill: #63a8ed24;
+  stroke: #92f5ff;
+  stroke-width: 1px;
+  pointer-events: none;
+}

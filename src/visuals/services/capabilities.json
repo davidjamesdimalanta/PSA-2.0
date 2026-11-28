@@ -1,0 +1,92 @@
+{
+  "kind": "service-dot-morph",
+  "groups": [
+    {
+      "title": "Business process and finance design",
+      "items": [
+        {
+          "id": "accounts",
+          "title": "Chart of accounts design",
+          "description": "Structure accounts and cost centres for site, project and group reporting.",
+          "visual": "Loose account rows align into a shared ledger hierarchy."
+        },
+        {
+          "id": "process-mapping",
+          "title": "Business process mapping and design",
+          "description": "Map current workflows, identify gaps and define who owns approvals and handoffs.",
+          "visual": "Disconnected handoffs connect into a branching approval workflow."
+        },
+        {
+          "id": "erp-implementation",
+          "title": "ERP implementation",
+          "description": "Configure Pronto Xi, migrate data and train teams before go-live.",
+          "visual": "Separate modules align on a common ERP platform."
+        }
+      ]
+    },
+    {
+      "title": "Reporting and planning",
+      "items": [
+        {
+          "id": "business-intelligence",
+          "title": "Business intelligence",
+          "description": "Build reporting that brings finance, purchasing and site activity into view.",
+          "visual": "Data points resolve into a dashboard with bars, a trend line and a breakdown."
+        },
+        {
+          "id": "forecasting",
+          "title": "Forecasting and planning",
+          "description": "Connect budgets and forecasts to operating and capital plans.",
+          "visual": "A historical trend branches into three planning scenarios."
+        },
+        {
+          "id": "consolidation",
+          "title": "Consolidated entity reporting",
+          "description": "Define how subsidiary results roll up into a group view.",
+          "visual": "Three entity ledgers merge into one group report."
+        }
+      ]
+    },
+    {
+      "title": "Exploration and mine builds",
+      "items": [
+        {
+          "id": "mine-exploration",
+          "title": "Mine exploration management",
+          "description": "Organize exploration spend and reporting by project and activity.",
+          "visual": "Survey contours resolve into a site plan with three drilled traces."
+        },
+        {
+          "id": "mine-build",
+          "title": "Mine build management",
+          "description": "Track commitments and contractor costs against capital budgets during construction.",
+          "visual": "A tower crane lowers its hook over a processing plant foundation slab, beside a construction cost record.",
+          "lineworkVersion": 3
+        }
+      ]
+    },
+    {
+      "title": "Technology and systems",
+      "items": [
+        {
+          "id": "system-audit",
+          "title": "System design and audit",
+          "description": "Review systems, interfaces and controls to identify gaps and plan changes.",
+          "visual": "Connected systems organize around a shield and verified control."
+        },
+        {
+          "id": "mobile-development",
+          "title": "Mobile application development",
+          "description": "Build field apps that connect site workflows to the ERP.",
+          "visual": "A field checklist assembles inside a phone and exchanges records with a server."
+        },
+        {
+          "id": "integration-hosting",
+          "title": "Integration and hosting",
+          "description": "Connect business systems and assess hosting, managed services and recovery options.",
+          "visual": "Isolated systems link to a hosted cloud and a recovery server."
+        }
+      ]
+    }
+  ]
+}

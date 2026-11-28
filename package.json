@@ -1,0 +1,30 @@
+{
+  "name": "psa-2-0-gemini",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.1",
+    "@fontsource/lato": "^5.2.6",
+    "@oddbird/popover-polyfill": "^0.5.0",
+    "@react-three/fiber": "^9.8.2",
+    "astro": "^5.7.10",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@types/three": "^0.178.1",
+    "typescript": "^5.8.3"
+  }
+}

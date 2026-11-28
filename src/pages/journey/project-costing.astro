@@ -1,0 +1,7 @@
+---
+import ProductDetailView from '../../views/ProductDetailView.astro';
+import { productMap } from '../../data/products';
+
+const product = productMap.get('project-costing')!;
+---
+<ProductDetailView product={product} edition="journey" />

@@ -1,0 +1,6 @@
+.pronto-convergence { position: relative; width: 100%; height: 100%; overflow: hidden; background-image: radial-gradient(ellipse at 50% 50%, #0094f805 0%, transparent 65%); }
+.pronto-convergence-field { position: absolute; inset: 0; }
+.pronto-convergence-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 23%; height: auto; pointer-events: none; }
+.pronto-convergence-labels { position: absolute; inset: 0; pointer-events: none; }
+.pronto-convergence-label { position: absolute; max-width: 155px; font: 14px/19px Lato, sans-serif; letter-spacing: .05px; text-align: center; pointer-events: none; }
+@media (max-width: 650px) { .pronto-convergence-label { font-size: 11px; line-height: 14px; max-width: 110px; } }

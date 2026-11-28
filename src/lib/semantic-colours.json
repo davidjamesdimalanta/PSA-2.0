@@ -1,0 +1,616 @@
+{
+  "fileKey": "TRZ1nMTB66lJjwlJkEe1If",
+  "collection": "Semantic Colours",
+  "modes": [
+    "PSA Blue / Light",
+    "PSA Blue / Dark",
+    "PSA Indigo / Light",
+    "PSA Indigo / Dark",
+    "PSA Orange / Light",
+    "PSA Orange / Dark",
+    "PSA Turquoise / Light",
+    "PSA Turquoise / Dark"
+  ],
+  "tokens": [
+    {
+      "id": "VariableID:2831:1958",
+      "name": "Primary",
+      "values": [
+        "#0094F8",
+        "#40D4FF",
+        "#0018F8",
+        "#4058FF",
+        "#F86400",
+        "#FFA440",
+        "#00B8A0",
+        "#00F8E0"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1959",
+      "name": "On Primary",
+      "values": [
+        "#BFFFFF",
+        "#001579",
+        "#BFD7FF",
+        "#000079",
+        "#FFFFBF",
+        "#790000",
+        "#00FFE6",
+        "#007961"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1960",
+      "name": "Background",
+      "values": [
+        "#F8FAFC",
+        "#1B2730",
+        "#F8FAFC",
+        "#1B2730",
+        "#F8FAFC",
+        "#1B2730",
+        "#F8FAFC",
+        "#1B2730"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1961",
+      "name": "Surface",
+      "values": [
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1962",
+      "name": "Inverse Surface",
+      "values": [
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1963",
+      "name": "On Inverse Surface",
+      "values": [
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1964",
+      "name": "On Surface",
+      "values": [
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1965",
+      "name": "On Surface Variant",
+      "values": [
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1966",
+      "name": "Outline",
+      "values": [
+        "#63727E",
+        "#84929D",
+        "#63727E",
+        "#84929D",
+        "#63727E",
+        "#84929D",
+        "#63727E",
+        "#84929D"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1967",
+      "name": "Outline Variant",
+      "values": [
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763"
+      ]
+    },
+    {
+      "id": "VariableID:2831:1968",
+      "name": "State Layers/Primary/Hover",
+      "values": [
+        "#BFFFFF",
+        "#001579",
+        "#BFD7FF",
+        "#000079",
+        "#FFFFBF",
+        "#790000",
+        "#00FFE6",
+        "#007961"
+      ],
+      "opacity": 0.08
+    },
+    {
+      "id": "VariableID:2831:1969",
+      "name": "State Layers/Primary/Focus",
+      "values": [
+        "#BFFFFF",
+        "#001579",
+        "#BFD7FF",
+        "#000079",
+        "#FFFFBF",
+        "#790000",
+        "#00FFE6",
+        "#007961"
+      ],
+      "opacity": 0.1
+    },
+    {
+      "id": "VariableID:2831:1970",
+      "name": "State Layers/Primary/Pressed",
+      "values": [
+        "#BFFFFF",
+        "#001579",
+        "#BFD7FF",
+        "#000079",
+        "#FFFFBF",
+        "#790000",
+        "#00FFE6",
+        "#007961"
+      ],
+      "opacity": 0.1
+    },
+    {
+      "id": "VariableID:2831:1971",
+      "name": "State Layers/Primary/Dragged",
+      "values": [
+        "#BFFFFF",
+        "#001579",
+        "#BFD7FF",
+        "#000079",
+        "#FFFFBF",
+        "#790000",
+        "#00FFE6",
+        "#007961"
+      ],
+      "opacity": 0.16
+    },
+    {
+      "id": "VariableID:2831:1972",
+      "name": "State Layers/Surface/Hover",
+      "values": [
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8"
+      ],
+      "opacity": 0.08
+    },
+    {
+      "id": "VariableID:2831:1973",
+      "name": "State Layers/Surface/Focus",
+      "values": [
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8"
+      ],
+      "opacity": 0.1
+    },
+    {
+      "id": "VariableID:2831:1974",
+      "name": "State Layers/Surface/Pressed",
+      "values": [
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8"
+      ],
+      "opacity": 0.1
+    },
+    {
+      "id": "VariableID:2831:1975",
+      "name": "State Layers/Surface/Dragged",
+      "values": [
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8",
+        "#1B2730",
+        "#DEE4E8"
+      ],
+      "opacity": 0.16
+    },
+    {
+      "id": "VariableID:2831:1976",
+      "name": "State Layers/Inverse Surface/Hover",
+      "values": [
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47"
+      ],
+      "opacity": 0.08
+    },
+    {
+      "id": "VariableID:2831:1977",
+      "name": "State Layers/Inverse Surface/Focus",
+      "values": [
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47"
+      ],
+      "opacity": 0.1
+    },
+    {
+      "id": "VariableID:2831:1978",
+      "name": "State Layers/Inverse Surface/Pressed",
+      "values": [
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47"
+      ],
+      "opacity": 0.1
+    },
+    {
+      "id": "VariableID:2831:1979",
+      "name": "State Layers/Inverse Surface/Dragged",
+      "values": [
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47"
+      ],
+      "opacity": 0.16
+    },
+    {
+      "id": "VariableID:2833:1953",
+      "name": "Primary Container",
+      "values": [
+        "#BFFFFF",
+        "#0054B8",
+        "#BFD7FF",
+        "#0000B8",
+        "#FFFFBF",
+        "#B82400",
+        "#00F8E0",
+        "#00B8A0"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1954",
+      "name": "On Primary Container",
+      "values": [
+        "#001579",
+        "#BFFFFF",
+        "#000079",
+        "#BFD7FF",
+        "#790000",
+        "#FFFFBF",
+        "#003921",
+        "#00FFE6"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1955",
+      "name": "Surface Container Low",
+      "values": [
+        "#EDF1F4",
+        "#1B2730",
+        "#EDF1F4",
+        "#1B2730",
+        "#EDF1F4",
+        "#1B2730",
+        "#EDF1F4",
+        "#1B2730"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1956",
+      "name": "Surface Container",
+      "values": [
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47",
+        "#EDF1F4",
+        "#303D47"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1957",
+      "name": "Surface Container High",
+      "values": [
+        "#DEE4E8",
+        "#485763",
+        "#DEE4E8",
+        "#485763",
+        "#DEE4E8",
+        "#485763",
+        "#DEE4E8",
+        "#485763"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1958",
+      "name": "Surface Container Highest",
+      "values": [
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1959",
+      "name": "Surface Tint",
+      "values": [
+        "#0094F8",
+        "#40D4FF",
+        "#0018F8",
+        "#4058FF",
+        "#F86400",
+        "#FFA440",
+        "#00F8E0",
+        "#00FFE6"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1960",
+      "name": "Error",
+      "values": [
+        "#9D3444",
+        "#DD7484",
+        "#9D3444",
+        "#DD7484",
+        "#9D3444",
+        "#DD7484",
+        "#9D3444",
+        "#DD7484"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1961",
+      "name": "On Error",
+      "values": [
+        "#FFF3FF",
+        "#5D0004",
+        "#FFF3FF",
+        "#5D0004",
+        "#FFF3FF",
+        "#5D0004",
+        "#FFF3FF",
+        "#5D0004"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1962",
+      "name": "Error Container",
+      "values": [
+        "#FFB4C4",
+        "#5D0004",
+        "#FFB4C4",
+        "#5D0004",
+        "#FFB4C4",
+        "#5D0004",
+        "#FFB4C4",
+        "#5D0004"
+      ]
+    },
+    {
+      "id": "VariableID:2833:1963",
+      "name": "On Error Container",
+      "values": [
+        "#5D0004",
+        "#FFF3FF",
+        "#5D0004",
+        "#FFF3FF",
+        "#5D0004",
+        "#FFF3FF",
+        "#5D0004",
+        "#FFF3FF"
+      ]
+    },
+    {
+      "id": "VariableID:2835:17552",
+      "name": "Success",
+      "values": [
+        "#117C54",
+        "#51BC94",
+        "#117C54",
+        "#51BC94",
+        "#117C54",
+        "#51BC94",
+        "#117C54",
+        "#51BC94"
+      ]
+    },
+    {
+      "id": "VariableID:2835:17553",
+      "name": "On Success",
+      "values": [
+        "#D0FFFF",
+        "#003C14",
+        "#D0FFFF",
+        "#003C14",
+        "#D0FFFF",
+        "#003C14",
+        "#D0FFFF",
+        "#003C14"
+      ]
+    },
+    {
+      "id": "VariableID:2835:17554",
+      "name": "Success Container",
+      "values": [
+        "#91FCD4",
+        "#003C14",
+        "#91FCD4",
+        "#003C14",
+        "#91FCD4",
+        "#003C14",
+        "#91FCD4",
+        "#003C14"
+      ]
+    },
+    {
+      "id": "VariableID:2835:17555",
+      "name": "On Success Container",
+      "values": [
+        "#003C14",
+        "#D0FFFF",
+        "#003C14",
+        "#D0FFFF",
+        "#003C14",
+        "#D0FFFF",
+        "#003C14",
+        "#D0FFFF"
+      ]
+    },
+    {
+      "id": "VariableID:2837:1953",
+      "name": "On Inverse Surface Variant",
+      "values": [
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763"
+      ]
+    },
+    {
+      "id": "VariableID:2957:4378",
+      "name": "Primary Gradient -1",
+      "values": [
+        "#40D4FF",
+        "#40D4FF",
+        "#4058FF",
+        "#4058FF",
+        "#FFA440",
+        "#FFA440",
+        "#00FFE6",
+        "#00FFE6"
+      ]
+    },
+    {
+      "id": "VariableID:2957:4379",
+      "name": "Primary Gradient +1",
+      "values": [
+        "#0054B8",
+        "#0054B8",
+        "#0000B8",
+        "#0000B8",
+        "#B82400",
+        "#B82400",
+        "#00B8A0",
+        "#00B8A0"
+      ]
+    },
+    {
+      "id": "VariableID:2966:4395",
+      "name": "Outline Inverse",
+      "values": [
+        "#84929D",
+        "#63727E",
+        "#84929D",
+        "#63727E",
+        "#84929D",
+        "#63727E",
+        "#84929D",
+        "#63727E"
+      ]
+    },
+    {
+      "id": "VariableID:2966:4396",
+      "name": "Outline Inverse Variant",
+      "values": [
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6",
+        "#485763",
+        "#C7D0D6"
+      ]
+    }
+  ]
+}

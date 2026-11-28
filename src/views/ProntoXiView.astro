@@ -1,0 +1,216 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import WebGLStage from '../components/WebGLStage';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { resolveEditionHref, type SiteEdition } from '../data/site';
+
+interface Props {
+  edition: SiteEdition;
+}
+
+const { edition } = Astro.props;
+const link = (path: string) => resolveEditionHref(path, edition);
+
+const platformPillars = [
+  {
+    title: 'Over 45 years of continuous ERP engineering',
+    detail: 'Developed by Pronto Software since 1976 and trusted by more than 1,500 global organizations and 130,000 users across complex asset-intensive industries.',
+  },
+  {
+    title: 'Modular scale from exploration to multinational production',
+    detail: 'Start with core finance and project costing for small teams, then expand user licenses, sites, entities, and operational modules on the same architecture.',
+  },
+  {
+    title: 'Cloud, on-premises, or hybrid deployment',
+    detail: 'Deploy in PSA Cloud, on-premises infrastructure, or a hybrid topology matching remote site connectivity and corporate IT security policies.',
+  },
+  {
+    title: 'Pronto Connect API and external system integration',
+    detail: 'Exchange structured data cleanly with CRM, Power BI, FP&A tools, mine planning software, and field mobile apps over standard APIs and middleware.',
+  },
+  {
+    title: 'Integrated IBM Cognos Business Intelligence',
+    detail: 'Run live financial and operational reports and interactive dashboards natively inside the ERP platform without stitching separate BI tools together.',
+  },
+  {
+    title: 'PSA extensions built natively for mining governance',
+    detail: 'Extend standard modules with separately scoped PSA solutions including Tekton OS, RAPS, PSA Air AP Automation, Rotables, and Document Register.',
+  },
+];
+
+const controlSteps = [
+  {
+    title: 'Finance and legal-entity scope',
+    detail: 'Confirm legal entities, reporting currencies, accounting periods, chart of accounts hierarchies, and audit controls before configuration begins.',
+  },
+  {
+    title: 'Mine-site operational modules',
+    detail: 'Align supply chain, purchasing, inventory, project costing, and enterprise asset management around exploration, development, or producing mine requirements.',
+  },
+  {
+    title: 'Deployment, migration, and integrations',
+    detail: 'Select cloud, on-premises, or hybrid hosting alongside data migration scope, API interfaces, and role-based user training.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What is the difference between Pronto Software and PSA?',
+    answer: 'Pronto Software develops the Pronto Xi ERP platform. PSA is Pronto Software’s specialist North American mining partner responsible for implementing, configuring, extending, hosting, and supporting Pronto Xi for mining companies.',
+  },
+  {
+    question: 'How does this platform page differ from PSA’s Mining ERP solution?',
+    answer: 'This page explains Pronto Xi’s underlying ERP architecture, deployment options, and platform capabilities. PSA’s Mining ERP page explains how PSA packages and implements Pronto Xi across exploration, development, and producing mines.',
+  },
+  {
+    question: 'Can existing Pronto Xi customers work with PSA on extensions or upgrades?',
+    answer: 'Yes. Existing Pronto Xi organizations engage PSA for upgrades, chart-of-accounts redesign, reporting packs, workflow governance (Tekton OS, RAPS, PSA Air), and ongoing technical support.',
+  },
+  {
+    question: 'What deployment options does Pronto Xi support?',
+    answer: 'Pronto Xi runs in cloud-hosted environments (including PSA Cloud), on-premises data centers, or hybrid deployments aligned to corporate IT and remote mine connectivity needs.',
+  },
+];
+---
+
+<SiteLayout
+  title="Pronto Xi ERP for Mining | North American Partner | PSA"
+  description="PSA implements Pronto Xi ERP for mining companies across Canada and the US. Connect purchasing, maintenance and projects to corporate reporting."
+  edition={edition}
+  onDarkHero={false}
+>
+  <section class="page-hero page-hero--light">
+    <div class="page-hero-bg">
+      <WebGLStage
+        client:load
+        scene="convergence"
+        ariaLabel="3D Pronto Software convergence diagram connecting core ERP capabilities"
+        showPauseControl={true}
+      />
+    </div>
+    <div class="page-hero-scrim-light" aria-hidden="true"></div>
+    <div class="container page-hero-content">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href={link('/')}>Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Pronto Xi ERP</li>
+        </ol>
+      </nav>
+      <h1>Pronto Xi ERP: connect mine-site costs and corporate finance</h1>
+      <p>
+        A modular ERP and Business Intelligence platform engineered over 45 years, implemented and extended across North America by PSA.
+      </p>
+      <a class="btn-primary" href={link('/contact')}>
+        <span>Discuss Pronto Xi with PSA</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="band band--pure reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>One transactional backbone from site execution to group consolidation</h2>
+        <p class="prose-muted">
+          Pronto Xi brings General Ledger, Project Costing, Purchasing, Inventory, Accounts Payable, Fixed Assets, Enterprise Asset Management, and IBM Cognos BI onto one shared database.
+        </p>
+        <p class="prose-muted">
+          PSA applies mining-specific configurations and implementation methodology on top of that standard foundation. Review <a class="text-link" href={link('/mining-erp')}>PSA Mining ERP</a> to see how the platform maps to each mining stage.
+        </p>
+      </div>
+
+      <div class="pronto-stage-frame">
+        <WebGLStage
+          client:visible
+          scene="convergence"
+          ariaLabel="Interactive 3D convergence diagram showing Pronto Xi capabilities connected to Pronto Software"
+          showPauseControl={true}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--surface reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>Platform foundations built to endure</h2>
+        <p class="prose-muted">
+          Mining assets operate for decades. Your ERP foundation needs stability, clean upgrade paths, and open integration without forcing brittle custom code.
+        </p>
+      </div>
+
+      <div class="hairline-columns">
+        {platformPillars.map((pillar) => (
+          <article class="hairline-cell">
+            <h3>{pillar.title}</h3>
+            <p class="prose-muted">{pillar.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--inverse reveal-band">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Define what your ERP needs to control</h2>
+        <p>
+          PSA starts from standard Pronto Xi capability before scoping workflow automation, reporting packs, or external integrations.
+        </p>
+        <div class="boundary-note">
+          <p>
+            Specialized governance and automation tools such as Tekton OS, RAPS, PSA Air, Rotables, and Pronto iQ Livelink are separately scoped extensions rather than automatic inclusions in every base deployment.
+          </p>
+        </div>
+      </div>
+
+      <ol class="step-sequence">
+        {controlSteps.map((step) => (
+          <li>
+            <div class="step-body">
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--pure reveal-band">
+    <div class="container">
+      <FaqAccordion idPrefix="pronto-xi-faq" items={faqs} />
+    </div>
+  </section>
+
+  <section class="band band--surface">
+    <div class="container closing-cta">
+      <h2>Assess Pronto Xi against your operating environment</h2>
+      <p class="prose-muted">
+        Whether you are deploying your first mining ERP or extending an existing Pronto Xi environment, walk through your entities, modules, and architecture with PSA.
+      </p>
+      <a class="btn-primary" href={link('/contact')}>
+        <span>Book a platform walkthrough</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <style>
+    .pronto-stage-frame {
+      inline-size: 100%;
+      aspect-ratio: 16 / 11;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-canvas);
+      overflow: clip;
+    }
+    .pronto-stage-frame .webgl-stage {
+      block-size: 100%;
+    }
+  </style>
+</SiteLayout>

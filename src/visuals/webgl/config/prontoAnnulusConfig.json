@@ -1,0 +1,14 @@
+{
+  "kind": "pronto-ecosystem",
+  "name": "Pronto \u00b7 dot annulus",
+  "layout": "annulus",
+  "spacing": 5.2,
+  "pointSize": 2.4,
+  "lineOpacity": 0.5,
+  "backgroundColor": "#FFFFFF",
+  "platformColor": "#28204D",
+  "applicationColor": "#F86400",
+  "analyticsColor": "#258D82",
+  "cloudColor": "#0094F8",
+  "servicesColor": "#69747D"
+}

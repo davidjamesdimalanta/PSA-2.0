@@ -1,0 +1,135 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import WebGLStage from '../components/WebGLStage';
+import { company, offices, resolveEditionHref, type SiteEdition } from '../data/site';
+
+interface Props {
+  edition: SiteEdition;
+}
+
+const { edition } = Astro.props;
+const link = (path: string) => resolveEditionHref(path, edition);
+---
+
+<SiteLayout
+  title="Contact PSA | Book a Mining ERP Demo"
+  description="Speak with PSA's North American mining ERP consultants across seven offices in Canada and the United States."
+  edition={edition}
+  onDarkHero={false}
+>
+  <section class="contact-top">
+    <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href={link('/')}>Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Contact</li>
+        </ol>
+      </nav>
+
+      <div class="asymmetric-split contact-layout">
+        <div class="stack-lg">
+          <div class="stack-md">
+            <h1 class="contact-h1">Talk through your mine, your systems, and your next stage</h1>
+            <p class="prose-muted">
+              Bring a real purchasing flow, project cost report, work order, or chart-of-accounts question. PSA’s mining ERP team will prepare a scoped walkthrough around your operation rather than a generic slide deck.
+            </p>
+          </div>
+
+          <div class="contact-direct stack-sm">
+            <h2>Direct contact</h2>
+            <p><a class="text-link tabular" href={company.phoneHref}>{company.phone}</a></p>
+            <p><a class="text-link" href={`mailto:${company.email}`}>{company.email}</a></p>
+          </div>
+
+          <div class="contact-globe-frame">
+            <WebGLStage
+              client:visible
+              scene="globe"
+              ariaLabel="Interactive 3D globe showing PSA support reach across North America and international mining regions"
+              showPauseControl={true}
+            />
+          </div>
+        </div>
+
+        <div class="contact-form-panel">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--surface">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>North American offices</h2>
+        <p class="prose-muted">
+          PSA supports mining operations across Canada, the United States, and international time zones from seven regional offices.
+        </p>
+      </div>
+
+      <div class="offices-grid">
+        {offices.map((office) => (
+          <address class="office-item">
+            <h3>{office.city}</h3>
+            <p class="prose-muted">{office.street}</p>
+            <p class="prose-muted">{office.locality}</p>
+          </address>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .contact-top {
+      padding-block: calc(var(--header-height) + 3rem) var(--section-space);
+      background-color: var(--bg-canvas);
+    }
+    .contact-h1 {
+      font-size: var(--text-display-sub);
+    }
+    .contact-layout {
+      align-items: start;
+    }
+    .contact-direct {
+      padding-block: 1.5rem;
+      border-block: 1px solid var(--border-subtle);
+    }
+    .contact-direct h2 {
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+    .contact-globe-frame {
+      aspect-ratio: 16 / 10;
+      inline-size: 100%;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      overflow: clip;
+    }
+    .contact-globe-frame .webgl-stage {
+      block-size: 100%;
+    }
+    .contact-form-panel {
+      padding: clamp(1.5rem, 3vw, 2.75rem);
+      background-color: var(--bg-pure);
+      border: 1px solid var(--border-subtle);
+    }
+    .offices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 2rem 2.5rem;
+      border-block-start: 1px solid var(--border-subtle);
+      padding-block-start: 2rem;
+    }
+    .office-item {
+      font-style: normal;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .office-item p {
+      font-size: var(--text-sm);
+    }
+  </style>
+</SiteLayout>

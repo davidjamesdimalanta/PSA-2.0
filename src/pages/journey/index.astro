@@ -1,0 +1,225 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import WebGLStage from '../../components/WebGLStage';
+import CustomerMarquee from '../../components/CustomerMarquee.astro';
+import StageMineShowcase from '../../components/StageMineShowcase';
+
+const coreProofModules = [
+  {
+    title: 'Project Costing',
+    detail: 'Control exploration budgets, mine-build WBS packages, open purchase commitments, Cost to Complete forecasts, and Type A Fixed Asset creation.',
+    href: '/journey/project-costing',
+  },
+  {
+    title: 'General Ledger',
+    detail: 'Consolidate multi-entity ledgers, allocate shared site overheads, capture statistical physicals for cost per tonne, and drill straight to source batches.',
+    href: '/journey/general-ledger',
+  },
+  {
+    title: 'Enterprise Asset Management',
+    detail: 'Manage mobile fleets and processing plants inside core ERP with calendar and meter PM schedules, work orders, spare parts, and downtime tracking.',
+    href: '/journey/enterprise-asset-management',
+  },
+];
+---
+
+<SiteLayout
+  title="PSA Mining ERP | Stage-First Buyer Journey"
+  description="Identify your mining stage, match the right Pronto Xi ERP foundation, inspect core financial and asset modules, and book a scoped PSA demo."
+  edition="journey"
+  onDarkHero={true}
+>
+  <section class="journey-hero">
+    <div class="journey-hero-bg">
+      <WebGLStage
+        client:load
+        scene="ridges"
+        ariaLabel="Interactive dark topographic ridge field representing terrain across mining stages"
+        inverseControl={true}
+        showPauseControl={true}
+      />
+    </div>
+    <div class="journey-hero-scrim" aria-hidden="true"></div>
+    <div class="container journey-hero-inner">
+      <h1>Choose the right mining ERP for your stage today</h1>
+      <p>
+        From exploration drill programs to capital construction and fleet maintenance, match your current mine stage to a proven Pronto Xi foundation.
+      </p>
+      <a class="btn-primary btn-primary--inverse" href="#choose-stage">
+        <span>Start with your mine stage</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <CustomerMarquee label="Selected mining operators running Pronto Xi with PSA" />
+
+  <section id="choose-stage" class="band band--inverse reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>Identify where your mine operates today</h2>
+        <p>
+          Select your active stage to review its financial decisions, inspect the 3D mine scope, and open your stage guide.
+        </p>
+      </div>
+      <StageMineShowcase client:visible edition="journey" />
+    </div>
+  </section>
+
+  <section class="band band--pure reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>Match your starting PSA foundation</h2>
+        <p class="prose-muted">
+          Instead of navigating fifteen isolated modules upfront, mining buyers start with one of two pre-aligned foundations built on <a class="text-link" href="/journey/pronto-xi">Pronto Xi ERP</a>.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Criteria</th>
+              <th scope="col">Mining Exploration Platform (MEP)</th>
+              <th scope="col">Pronto for Mining</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Best stage fit</td>
+              <td>Junior and exploration-stage mining companies</td>
+              <td>Mine development, construction, and active production</td>
+            </tr>
+            <tr>
+              <td>Core functional scope</td>
+              <td>General Ledger, Accounts Payable, Fixed Assets, basic Purchasing, Project Costing, standard reports</td>
+              <td>Full financial management, WBS Project Costing, multi-site Supply Chain, EAM, BI, and scoped PSA extensions</td>
+            </tr>
+            <tr>
+              <td>Commercial model and timeline</td>
+              <td>US$995/month for two concurrent users on PSA Cloud; implementation, migration, and training included; 4-month go-live</td>
+              <td>Scoped implementation around entities, sites, modules, and workflows</td>
+            </tr>
+            <tr>
+              <td>Next step</td>
+              <td><a class="text-link" href="/journey/mep">Review MEP inclusions and 46 functions</a></td>
+              <td><a class="text-link" href="/journey/mining-erp">Review PSA Mining ERP scope</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--surface reveal-band">
+    <div class="container stack-lg">
+      <div class="section-intro">
+        <h2>Inspect the three core control modules</h2>
+        <p class="prose-muted">
+          Evaluate the transactional depth behind capital spending, corporate close, and equipment maintenance before booking a walkthrough.
+        </p>
+      </div>
+
+      <div class="ledger-list">
+        {coreProofModules.map((mod) => (
+          <article class="ledger-row">
+            <h3>{mod.title}</h3>
+            <p class="prose-muted">{mod.detail}</p>
+            <a class="text-link" href={mod.href}>Explore {mod.title}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--pure">
+    <div class="container asymmetric-split">
+      <div class="stack-md">
+        <h2>Verify the Pronto Xi platform underneath</h2>
+        <p class="prose-muted">
+          Pronto Software has built Pronto Xi ERP over 45 years for asset-intensive businesses worldwide. PSA implements, hosts, and extends it for North American mines.
+        </p>
+        <div>
+          <a class="text-link" href="/journey/pronto-xi">Inspect Pronto Xi architecture</a>
+        </div>
+      </div>
+
+      <div class="closing-cta">
+        <h3>Ready to walk through your actual site scenario?</h3>
+        <p class="prose-muted">
+          Bring a drill-program budget, WBS forecast, or work-order process to a focused session with PSA’s mining ERP consultants.
+        </p>
+        <a class="btn-primary" href="/journey/contact">
+          <span>Book a scoped demo</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .journey-hero {
+      position: relative;
+      min-block-size: min(86dvh, 52rem);
+      padding-block: calc(var(--header-height) + 4.5rem) 5rem;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-inverse);
+      color: var(--ink-on-inverse);
+      overflow: clip;
+      isolation: isolate;
+    }
+    .journey-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .journey-hero-bg .webgl-stage {
+      block-size: 100%;
+    }
+    .journey-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 48%,
+        rgba(20, 31, 39, 0.56) 0%,
+        rgba(20, 31, 39, 0.28) 58%,
+        rgba(20, 31, 39, 0.6) 100%
+      );
+    }
+    .journey-hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.75rem;
+    }
+    .journey-hero-inner h1 {
+      font-size: var(--text-display);
+      max-inline-size: 16ch;
+      color: var(--ink-on-inverse);
+    }
+    .journey-hero-inner p {
+      max-inline-size: 50ch;
+      color: var(--ink-on-inverse-muted);
+    }
+    @media (max-width: 720px) {
+      .journey-hero {
+        min-block-size: 34rem;
+        padding-block: calc(var(--header-height) + 2.5rem) 4rem;
+      }
+      .journey-hero-inner {
+        align-items: flex-start;
+        text-align: start;
+      }
+    }
+  </style>
+</SiteLayout>

@@ -1,0 +1,28 @@
+{
+  "sourceMaster": "5447:2031",
+  "fileKey": "TRZ1nMTB66lJjwlJkEe1If",
+  "sourceDirectory": "/Users/daviddimalanta/Documents/Codex/2026-10-26/core-rig-figma-fidelity/work/PSA Wave Studio Integration/src/visuals/webgl/mine-site",
+  "files": [
+    {
+      "file": "rig.ts",
+      "originalSha256": "406c155483e6d5858e27d7836853568608e4502669fbf5188736128b203e76bd"
+    },
+    {
+      "file": "rigSourceMast.ts",
+      "originalSha256": "22198aa6f33ab33582a2b995ef3e9a64d7546697fecf8b64163da001521db218"
+    },
+    {
+      "file": "rigSourceParts.json",
+      "originalSha256": "e008106603b787fb513892f8540b65967a4283793f3dc69af60946e157218806"
+    },
+    {
+      "file": "linework.ts",
+      "originalSha256": "da16cc8c7f38425107b1383004dda44861b02c464ccfaa545b2b4db51b20c01a"
+    },
+    {
+      "file": "batchRig.ts",
+      "originalSha256": "d46ef2f1bfb5c8594bb506b25fbe6fe9b7b51347ff71f53aa805908e4eb49a8e"
+    }
+  ],
+  "adaptation": "Only the rig.ts model type import points to local types.ts. Physical geometry and construction are retained. The preset uniformly scales and centers the factory output in its existing isometric view."
+}
