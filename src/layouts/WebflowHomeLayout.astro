@@ -1,0 +1,45 @@
+---
+/**
+ * WebflowHomeLayout — Minimal HTML5 shell for the PSA 2.0 Webflow-parity `/` route.
+ *
+ * Loads self-hosted Lato (300/400/700 via @fontsource + 500/600 via local woff2),
+ * Webflow's exact CSS variable collections (`tokens.css`), shared layout/chrome
+ * styles (`layout.css`), and homepage section styles (`home-sections.css`).
+ */
+
+import '@fontsource/lato/300.css';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '../styles/webflow/tokens.css';
+import '../styles/webflow/base.css';
+import '../styles/webflow/header-footer.css';
+import '../styles/webflow/sections-top.css';
+import '../styles/webflow/sections-bottom.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'PSA Website (2.0)',
+  description = 'Mining ERP built for the way you operate. Connect your mine sites, people and operations with Pronto Xi and PSA mining software.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/lato/Lato-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lato/Lato-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="wf-home-body">
+    <a href="#psa-home" class="wf-skip-link">Skip to main content</a>
+    <slot />
+  </body>
+</html>

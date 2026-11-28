@@ -1,0 +1,56 @@
+---
+/**
+ * WfSolutionsSection — `#psa-modules` 4-column connected solutions grid.
+ */
+
+import { SOLUTIONS_CONTENT } from '../../data/webflow/homeContent';
+import WfButton from './WfButton.astro';
+import WfIcons, { type WfIconName } from './WfIcons.astro';
+
+const ICON_MAP: Record<(typeof SOLUTIONS_CONTENT.modules)[number]['icon'], WfIconName> = {
+  erp: 'module-erp',
+  maintenance: 'module-maintenance',
+  tekton: 'module-tekton',
+  bi: 'module-bi',
+};
+---
+
+<section id="psa-modules" class="solutions-section">
+  <div class="visual-rail">
+    <div class="visual-content">
+      <div id="psa-solutions-heading" class="split-introduction">
+        <h2 class="split-title">{SOLUTIONS_CONTENT.title}</h2>
+        <div id="psa-solutions-introduction" class="split-column">
+          <p class="visual-body">{SOLUTIONS_CONTENT.body}</p>
+        </div>
+      </div>
+
+      <div class="module-grid">
+        {SOLUTIONS_CONTENT.modules.map((mod) => (
+          <div id={mod.id} class="module-cell">
+            <article class="card-feature">
+              <div class="card-feature-content">
+                <div class="card-feature-icon" aria-hidden="true">
+                  <div class={mod.icon === 'tekton' ? 'module-icon-tekton' : 'slate-icon-48'}>
+                    <WfIcons name={ICON_MAP[mod.icon]} />
+                  </div>
+                </div>
+                <div class="card-feature-text">
+                  <h3 class="card-title">{mod.title}</h3>
+                  <p class="card-description">{mod.description}</p>
+                </div>
+                <div class="card-feature-action">
+                  <WfButton
+                    href={mod.href}
+                    label={mod.actionLabel}
+                    variant="filled-primary-medium"
+                  />
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

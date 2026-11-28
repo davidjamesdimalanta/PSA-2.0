@@ -1,0 +1,36 @@
+---
+/**
+ * WfExpertiseSection — `#psa-expertise` 2-column post-go-live services section.
+ */
+
+import { EXPERTISE_CONTENT } from '../../data/webflow/homeContent';
+import WfButton from './WfButton.astro';
+---
+
+<section id="psa-expertise" class="visual-section">
+  <div class="visual-rail">
+    <div class="visual-content">
+      <div class="split-introduction">
+        <div class="split-column">
+          <h2 class="visual-title">
+            {EXPERTISE_CONTENT.titleLines[0]}
+            <br />
+            {EXPERTISE_CONTENT.titleLines[1]}
+          </h2>
+        </div>
+
+        <div class="split-column">
+          {EXPERTISE_CONTENT.paragraphs.map((paragraph) => (
+            <p class="visual-body">{paragraph}</p>
+          ))}
+          <WfButton
+            id="psa-expertise-action"
+            href={EXPERTISE_CONTENT.cta.href}
+            label={EXPERTISE_CONTENT.cta.label}
+            variant="filled-primary-medium"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

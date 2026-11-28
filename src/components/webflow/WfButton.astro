@@ -1,0 +1,44 @@
+---
+/**
+ * WfButton — Reusable Astro link button matching Webflow's Button component.
+ *
+ * Uses a direct native `<a>` instead of Webflow's nested div + overlay anchor
+ * wrapper, preserving 1:1 visual geometry while cutting ~8 redundant DOM nodes
+ * per button and ensuring clean keyboard/screen-reader semantics.
+ */
+
+import WfIcons from './WfIcons.astro';
+
+export type WfButtonVariant = 'filled-primary-medium' | 'filled-primary-large' | 'outlined-primary-large' | 'text-primary-medium' | 'outlined-on-primary-large';
+
+interface Props {
+  href: string;
+  label: string;
+  variant: WfButtonVariant;
+  showArrow?: boolean;
+  id?: string;
+}
+
+const { href, label, variant, showArrow = false, id } = Astro.props;
+const isExternal = href.startsWith('http');
+---
+
+<div id={id}>
+  <a
+    href={href}
+    class="button"
+    data-wf-button={variant}
+    rel={isExternal ? 'noopener noreferrer' : undefined}
+  >
+    <span class="text-buttondefault">{label}</span>
+    {showArrow && (
+      <span class="button-native-icon-region" aria-hidden="true">
+        <span class="button-icon">
+          <span class="slate-icon-24">
+            <WfIcons name="arrow-right-24" />
+          </span>
+        </span>
+      </span>
+    )}
+  </a>
+</div>

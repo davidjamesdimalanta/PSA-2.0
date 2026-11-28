@@ -1,293 +1,40 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import WebGLStage from '../components/WebGLStage';
-import CustomerMarquee from '../components/CustomerMarquee.astro';
-import StageMineShowcase from '../components/StageMineShowcase';
-import { products } from '../data/products';
+/**
+ * PSA 2.0 Home Route (`/`) — 1:1 Webflow Parity Rebuild in Astro
+ *
+ * Composes small, single-responsibility Astro sections with lazy-hydrated React
+ * islands for interactive chrome (Header) and WebGL visual hosts (Mining
+ * Lifecycle 3D panorama, Pronto Xi corner pattern, Global Support Globe).
+ */
 
-const coreModules = [
-  {
-    title: 'General Ledger and financial close',
-    body: 'Multi-entity accounting, shared site allocations, statistical physicals for cost per tonne, and drill-through audit trails from corporate statements down to source batches.',
-    href: '/products/general-ledger',
-    action: 'Explore General Ledger',
-  },
-  {
-    title: 'Project Costing and capital control',
-    body: 'Track exploration programs, mine builds, and sustaining capital across WBS hierarchies, purchase commitments, Cost to Complete forecasts, and Fixed Asset creation.',
-    href: '/products/project-costing',
-    action: 'Explore Project Costing',
-  },
-  {
-    title: 'Supply Chain, purchasing, and remote stores',
-    body: 'Connect purchase order commitments, multi-warehouse stock movements, maintenance picking slips, and supplier payables directly to your ledger.',
-    href: '/products/supply-chain',
-    action: 'Explore Supply Chain',
-  },
-  {
-    title: 'Enterprise Asset Management for fleet and plant',
-    body: 'Schedule calendar and meter-based preventive maintenance, govern work orders, capture labor and parts spend, and monitor equipment reliability inside core ERP.',
-    href: '/products/enterprise-asset-management',
-    action: 'Explore Asset Management',
-  },
-];
-
-const approvalsAndData = products.filter(
-  (p) => !['general-ledger', 'project-costing', 'supply-chain', 'enterprise-asset-management'].includes(p.slug),
-);
+import WebflowHomeLayout from '../layouts/WebflowHomeLayout.astro';
+import WfHeader from '../components/webflow/WfHeader';
+import WfHeroSection from '../components/webflow/WfHeroSection.astro';
+import WfFiguresSection from '../components/webflow/WfFiguresSection.astro';
+import WfImplementationSection from '../components/webflow/WfImplementationSection.astro';
+import WfMiningLifecycle from '../components/webflow/WfMiningLifecycle';
+import WfProntoSection from '../components/webflow/WfProntoSection.astro';
+import WfSolutionsSection from '../components/webflow/WfSolutionsSection.astro';
+import WfExpertiseSection from '../components/webflow/WfExpertiseSection.astro';
+import WfSupportSection from '../components/webflow/WfSupportSection.astro';
+import WfContactSection from '../components/webflow/WfContactSection.astro';
+import WfFooter from '../components/webflow/WfFooter.astro';
 ---
 
-<SiteLayout
-  title="PSA | Mining ERP Software & Pronto Xi Partner for North America"
-  description="PSA implements and extends Pronto Xi ERP for exploration, development, and producing mines across Canada, the United States, and international sites."
-  edition="full"
-  onDarkHero={false}
->
-  <section class="home-hero">
-    <div class="home-hero-canvas">
-      <WebGLStage
-        client:load
-        scene="hero"
-        ariaLabel="Interactive flowing blue dot wave field representing connected mining ERP data"
-        showPauseControl={true}
-      />
-    </div>
-    <div class="home-hero-wash" aria-hidden="true"></div>
-    <div class="container home-hero-inner">
-      <h1>Mining ERP built around how mines run</h1>
-      <p class="home-hero-sub">
-        PSA implements and extends Pronto Xi across finance, purchasing, projects, and maintenance for North American mining companies.
-      </p>
-      <div>
-        <a class="btn-primary" href="/contact">
-          <span>Book a mining ERP demo</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
+<WebflowHomeLayout title="PSA Website (2.0)">
+  <WfHeader client:load />
 
-  <CustomerMarquee />
+  <main id="psa-home">
+    <WfHeroSection />
+    <WfFiguresSection />
+    <WfImplementationSection />
+    <WfMiningLifecycle client:visible={{ rootMargin: '600px' }} />
+    <WfProntoSection />
+    <WfSolutionsSection />
+    <WfExpertiseSection />
+    <WfSupportSection />
+    <WfContactSection />
+  </main>
 
-  <section class="band band--inverse reveal-band">
-    <div class="container stack-lg">
-      <div class="section-intro">
-        <h2>Start with your stage of mining</h2>
-        <p>
-          Mining companies recognize their operating stage before they map software modules. Select your stage below to inspect the controls, live 3D site scope, and core PSA recommendation.
-        </p>
-      </div>
-      <StageMineShowcase client:visible edition="full" />
-    </div>
-  </section>
-
-  <section class="band band--pure reveal-band">
-    <div class="container asymmetric-split asymmetric-split--sticky">
-      <div class="stack-md">
-        <h2>One connected ledger across the whole mine</h2>
-        <p class="prose-muted">
-          Disconnected spreadsheets, standalone maintenance tools, and emailed approvals break financial control the moment drill campaigns scale or fleets enter production.
-        </p>
-        <p class="prose-muted">
-          PSA configures <a class="text-link" href="/mining-erp">PSA Mining ERP</a> around standard <a class="text-link" href="/pronto-xi">Pronto Xi ERP</a> modules so site purchasing, warehouse issues, work orders, and capital projects reconcile straight to corporate finance.
-        </p>
-      </div>
-
-      <div class="ledger-list">
-        {coreModules.map((mod) => (
-          <article class="ledger-row ledger-row--two">
-            <div class="stack-sm">
-              <h3>{mod.title}</h3>
-              <a class="text-link" href={mod.href}>{mod.action}</a>
-            </div>
-            <p class="prose-muted">{mod.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--surface reveal-band">
-    <div class="container stack-lg">
-      <div class="asymmetric-split">
-        <div class="stack-md">
-          <h2>Pronto Xi technology backed by mining practitioners</h2>
-          <p class="prose-muted">
-            Pronto Software has engineered Pronto Xi ERP and integrated IBM Cognos BI for more than 45 years across 1,500 global organizations and 130,000 users.
-          </p>
-          <p class="prose-muted">
-            PSA is Pronto Software’s specialist North American mining partner. Our consultants have worked inside site operations, project controls, and mining finance teams, implementing standard ERP first and extending it where mining demands deeper governance.
-          </p>
-          <div class="platform-links">
-            <a class="text-link" href="/pronto-xi">Explore Pronto Xi ERP platform</a>
-            <a class="text-link" href="/mining-erp">Explore PSA Mining ERP</a>
-          </div>
-        </div>
-
-        <div class="home-convergence-stage">
-          <WebGLStage
-            client:visible
-            scene="convergence"
-            ariaLabel="3D convergence model connecting Pronto Xi capabilities to Pronto Software"
-            showPauseControl={true}
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--pure reveal-band">
-    <div class="container stack-lg">
-      <div class="section-intro">
-        <h2>Approvals, automation, and mining reporting extensions</h2>
-        <p class="prose-muted">
-          Beyond core ERP modules, PSA delivers separately scoped governance, serialized rotable tracking, bulk data tools, and analytics built specifically for Pronto Xi environments.
-        </p>
-      </div>
-
-      <div class="ledger-list">
-        {approvalsAndData.map((item) => (
-          <article class="ledger-row">
-            <div class="stack-sm">
-              <h3>{item.name}</h3>
-              <p class="extension-category">{item.category}</p>
-            </div>
-            <p class="prose-muted">{item.heroSummary}</p>
-            <a class="text-link" href={`/products/${item.slug}`}>Review {item.name}</a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--surface reveal-band">
-    <div class="container asymmetric-split">
-      <div class="stack-md">
-        <h2>Global mining delivery from seven North American offices</h2>
-        <p class="prose-muted">
-          Headquartered across Canada and the United States with offices in Toronto, Vancouver, Charlotte, Reno, Phoenix, Minneapolis, and Whitby, PSA delivers chart-of-accounts design, implementation, data migration, and ongoing remote or on-site support across global mining regions.
-        </p>
-        <div>
-          <a class="btn-primary" href="/services">
-            <span>Explore consulting services</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="home-globe-stage">
-        <WebGLStage
-          client:visible
-          scene="globe"
-          ariaLabel="Interactive 3D globe showing PSA support reach across North America, South America, Europe, Africa, Asia, and Australia"
-          showPauseControl={true}
-        />
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--inverse">
-    <div class="container closing-cta">
-      <h2>Bring your real site workflow to a working demo</h2>
-      <p>
-        Share your current operating stage, chart of accounts, capital report, or maintenance challenge. PSA will show how Pronto Xi handles the actual transactions rather than generic slides.
-      </p>
-      <a class="btn-primary btn-primary--inverse" href="/contact">
-        <span>Book a mining ERP demo</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-        </svg>
-      </a>
-    </div>
-  </section>
-
-  <style>
-    .home-hero {
-      position: relative;
-      min-block-size: min(92dvh, 56rem);
-      padding-block: calc(var(--header-height) + 4rem) 5rem;
-      display: flex;
-      align-items: center;
-      background-color: #eef0f3;
-      overflow: clip;
-      isolation: isolate;
-    }
-    .home-hero-canvas {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-    .home-hero-canvas .webgl-stage {
-      block-size: 100%;
-    }
-    .home-hero-wash {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        102deg,
-        rgba(238, 240, 243, 0.9) 0%,
-        rgba(238, 240, 243, 0.65) 38%,
-        rgba(238, 240, 243, 0) 68%
-      );
-    }
-    .home-hero-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.75rem;
-    }
-    .home-hero-inner h1 {
-      font-size: var(--text-display);
-      max-inline-size: 14ch;
-      color: var(--ink-primary);
-    }
-    .home-hero-sub {
-      max-inline-size: 46ch;
-      color: var(--ink-secondary);
-    }
-    .platform-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      padding-block-start: 0.5rem;
-    }
-    .home-convergence-stage,
-    .home-globe-stage {
-      inline-size: 100%;
-      aspect-ratio: 16 / 11;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-pure);
-      overflow: clip;
-    }
-    .home-convergence-stage .webgl-stage,
-    .home-globe-stage .webgl-stage {
-      block-size: 100%;
-    }
-    .extension-category {
-      font-size: var(--text-sm);
-      color: var(--ink-secondary);
-    }
-    @media (max-width: 720px) {
-      .home-hero {
-        min-block-size: 36rem;
-        padding-block: calc(var(--header-height) + 2.5rem) 4rem;
-      }
-      .home-hero-wash {
-        background: linear-gradient(
-          180deg,
-          rgba(238, 240, 243, 0.88) 0%,
-          rgba(238, 240, 243, 0.9) 62%,
-          rgba(238, 240, 243, 0.45) 100%
-        );
-      }
-    }
-  </style>
-</SiteLayout>
+  <WfFooter />
+</WebflowHomeLayout>

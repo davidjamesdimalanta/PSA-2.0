@@ -1,0 +1,44 @@
+---
+/**
+ * WfProntoSection — `#psa-pronto` split feature band with Pronto Xi Reporting
+ * Portal visual and lazy-mounted WebGL isometric corner pattern.
+ */
+
+import { PRONTO_CONTENT } from '../../data/webflow/homeContent';
+import WfButton from './WfButton.astro';
+import WfCornerPattern from './WfCornerPattern';
+---
+
+<section id="psa-pronto" class="visual-section pattern-section pronto-surface">
+  <div class="visual-rail">
+    <WfCornerPattern client:visible={{ rootMargin: '600px' }} />
+
+    <div class="visual-content">
+      <div class="intro-layout">
+        <div class="intro-copy">
+          <h2 class="visual-title">{PRONTO_CONTENT.title}</h2>
+          {PRONTO_CONTENT.paragraphs.map((paragraph) => (
+            <p class="visual-body">{paragraph}</p>
+          ))}
+          <WfButton
+            id="psa-pronto-action"
+            href={PRONTO_CONTENT.cta.href}
+            label={PRONTO_CONTENT.cta.label}
+            variant="outlined-primary-large"
+            showArrow
+          />
+        </div>
+
+        <img
+          src={PRONTO_CONTENT.image.src}
+          alt={PRONTO_CONTENT.image.alt}
+          width="1434"
+          height="951"
+          loading="lazy"
+          decoding="async"
+          class="product-portal"
+        />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+/**
+ * WfClientMarquee — Pure-CSS continuous client logo marquee (`168s` loop).
+ *
+ * Renders both marquee groups statically at build time so zero client JS is
+ * needed to clone DOM nodes (eliminating Webflow's DOM-cloning inline script
+ * and preventing first-frame marquee jump). Under `prefers-reduced-motion`,
+ * CSS collapses to a static wrapped grid of the primary group only.
+ */
+
+import { CLIENT_LOGOS } from '../../data/webflow/homeContent';
+---
+
+<div id="psa-customer-logos" class="logo-window">
+  <div role="region" aria-label="Client logos" class="client-logo-strip">
+    <div class="logo-marquee-window">
+      <div class="logo-marquee-track">
+        <div class="logo-marquee-group">
+          {CLIENT_LOGOS.map((logo, idx) => (
+            <img
+              src={logo.src}
+              alt={logo.name}
+              width="100"
+              height="80"
+              loading={idx < 8 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="client-logo-image"
+            />
+          ))}
+        </div>
+        <div class="logo-marquee-group" aria-hidden="true">
+          {CLIENT_LOGOS.map((logo) => (
+            <img
+              src={logo.src}
+              alt=""
+              width="100"
+              height="80"
+              loading="lazy"
+              decoding="async"
+              class="client-logo-image"
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

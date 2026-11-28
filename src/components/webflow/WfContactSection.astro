@@ -1,0 +1,29 @@
+---
+/**
+ * WfContactSection — `#psa-contact` full-bleed PSA Blue CTA band.
+ */
+
+import { CONTACT_CONTENT } from '../../data/webflow/homeContent';
+import WfButton from './WfButton.astro';
+---
+
+<section id="psa-contact" class="visual-section contact-surface">
+  <div class="visual-rail primary-cta-rail">
+    <div class="visual-content">
+      <div class="contact-layout">
+        <div id="psa-contact-heading" class="contact-heading-group">
+          <h2 class="contact-title">{CONTACT_CONTENT.title}</h2>
+          <p class="contact-description">{CONTACT_CONTENT.body}</p>
+        </div>
+
+        <WfButton
+          id="psa-contact-action"
+          href={CONTACT_CONTENT.cta.href}
+          label={CONTACT_CONTENT.cta.label}
+          variant="outlined-on-primary-large"
+          showArrow
+        />
+      </div>
+    </div>
+  </div>
+</section>

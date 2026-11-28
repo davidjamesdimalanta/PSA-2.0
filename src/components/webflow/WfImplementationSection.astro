@@ -1,0 +1,59 @@
+---
+/**
+ * WfImplementationSection — `#psa-implementation` dark slate grid section
+ * featuring the `0 — 1` node diagram.
+ *
+ * Replaces Webflow's GSAP + ScrollTrigger CDN bundle with a lightweight native
+ * IntersectionObserver (~15 lines) that adds `.implementation-draw-active` once
+ * scrolled into view, driving the exact CSS stroke + connector keyframes.
+ */
+
+import { IMPLEMENTATION_CONTENT } from '../../data/webflow/homeContent';
+import WfButton from './WfButton.astro';
+---
+
+<section id="psa-implementation" class="visual-section implementation-surface">
+  <div aria-hidden="true" class="visual-layer">
+    <div class="grid-frame"></div>
+  </div>
+
+  <div class="visual-rail">
+    <div class="visual-content">
+      <div class="implementation-layout">
+        <div class="split-column">
+          <h2 class="inverse-title">{IMPLEMENTATION_CONTENT.title}</h2>
+          <p class="inverse-body">{IMPLEMENTATION_CONTENT.body}</p>
+          <WfButton
+            id="psa-implementation-action"
+            href={IMPLEMENTATION_CONTENT.cta.href}
+            label={IMPLEMENTATION_CONTENT.cta.label}
+            variant="filled-primary-large"
+            showArrow
+          />
+        </div>
+
+        <div aria-hidden="true" class="implementation-diagram" data-implementation-diagram>
+          <div class="implementation-node">0</div>
+          <div class="implementation-connector"></div>
+          <div class="implementation-node">1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const diagram = document.querySelector<HTMLElement>('[data-implementation-diagram]');
+  if (diagram && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          diagram.classList.add('implementation-draw-active');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(diagram);
+  }
+</script>

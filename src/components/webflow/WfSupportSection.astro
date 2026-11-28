@@ -1,0 +1,35 @@
+---
+/**
+ * WfSupportSection — `#psa-support` global support split band with interactive
+ * draggable 3D dot-matrix globe.
+ */
+
+import { SUPPORT_CONTENT } from '../../data/webflow/homeContent';
+import WfButton from './WfButton.astro';
+import WfSupportGlobe from './WfSupportGlobe';
+---
+
+<section id="psa-support" class="visual-section support-surface">
+  <div class="visual-rail">
+    <div class="support-content">
+      <div class="support-layout">
+        <div class="support-copy">
+          <h2 class="visual-title">{SUPPORT_CONTENT.title}</h2>
+          <p class="visual-body">{SUPPORT_CONTENT.body}</p>
+          <WfButton
+            id="psa-support-action"
+            href={SUPPORT_CONTENT.cta.href}
+            label={SUPPORT_CONTENT.cta.label}
+            variant="filled-primary-large"
+            showArrow
+          />
+        </div>
+      </div>
+    </div>
+
+    <WfSupportGlobe
+      client:visible={{ rootMargin: '600px' }}
+      fallbackImage={SUPPORT_CONTENT.fallbackImage}
+    />
+  </div>
+</section>

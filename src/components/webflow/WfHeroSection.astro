@@ -1,0 +1,54 @@
+---
+/**
+ * WfHeroSection — `#psa-hero` opening hero with CSS isometric grid,
+ * SOC 2 badge, dual primary/outlined CTAs, and client logo marquee.
+ */
+
+import { HERO_CONTENT } from '../../data/webflow/homeContent';
+import WfButton from './WfButton.astro';
+import WfClientMarquee from './WfClientMarquee.astro';
+---
+
+<section id="psa-hero" class="visual-section pattern-section hero-backdrop">
+  <div id="psa-hero-field" aria-hidden="true" class="hero-grid-layer">
+    <div class="grid-frame"></div>
+  </div>
+
+  <div class="visual-rail">
+    <div class="hero-flow">
+      <div class="hero-headline-layout">
+        <h1 class="hero-statement">{HERO_CONTENT.title}</h1>
+        <p class="hero-supporting-copy">{HERO_CONTENT.body}</p>
+        <div class="hero-certifications">
+          <img
+            src={HERO_CONTENT.socBadge.src}
+            alt={HERO_CONTENT.socBadge.alt}
+            width="77"
+            height="77"
+            fetchpriority="high"
+            class="certification-soc"
+          />
+        </div>
+      </div>
+
+      <div class="hero-toolbar">
+        <div id="psa-hero-actions" class="hero-actions">
+          <WfButton
+            href={HERO_CONTENT.primaryCta.href}
+            label={HERO_CONTENT.primaryCta.label}
+            variant="filled-primary-large"
+            showArrow
+          />
+          <WfButton
+            href={HERO_CONTENT.secondaryCta.href}
+            label={HERO_CONTENT.secondaryCta.label}
+            variant="outlined-primary-large"
+            showArrow
+          />
+        </div>
+      </div>
+    </div>
+
+    <WfClientMarquee />
+  </div>
+</section>

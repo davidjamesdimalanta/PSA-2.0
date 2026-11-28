@@ -1,0 +1,642 @@
+/**
+ * PSA 2.0 Webflow Parity — Home Page Section Styles (#psa-home)
+ *
+ * Exact visual and behavioral styling for all 9 sections of the Webflow PSA 2.0
+ * Home page: Hero + Isometric Grid + Marquee, Figures, Implementation (0 -> 1),
+ * Mining Lifecycle Panorama Accordion, Pronto Xi, Connected Solutions,
+ * Expertise Beyond Go-Live, Global Support Globe, and Final Contact Band.
+ */
+
+/* ==========================================================================
+   1. Hero Section (#psa-hero) + Isometric Grid + Client Logo Marquee
+   ========================================================================== */
+
+#psa-hero {
+  border-bottom-width: 0;
+}
+
+.hero-backdrop {
+  background-color: var(--_website--semantic-colours---surface-container-lowest);
+}
+
+#psa-hero > .visual-rail {
+  --landing-outline: var(--_website--semantic-colours---outline-variant, #c7d0d6);
+  border-inline: 1px solid var(--landing-outline);
+  outline: 1px solid var(--landing-outline);
+  outline-offset: -1px;
+  overflow: clip;
+}
+
+.hero-grid-layer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Container-query CSS grids match the exact 1440px section rail geometry. */
+:is(#psa-hero > #psa-hero-field, #psa-implementation > .visual-layer) > .grid-frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 1440px;
+  transform: translateX(-50%);
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+:is(#psa-hero > #psa-hero-field, #psa-implementation > .visual-layer) > .grid-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100vw;
+  right: -100vw;
+  background-repeat: repeat;
+  background-position: 100vw 0;
+}
+
+#psa-hero > #psa-hero-field > .grid-frame::before {
+  background-image:
+    linear-gradient(to right, rgba(199, 208, 214, 0.35) 1px, transparent 1px),
+    linear-gradient(
+      30.46deg,
+      transparent calc(50% - 0.5px),
+      rgba(199, 208, 214, 0.35) 50%,
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      149.54deg,
+      transparent calc(50% - 0.5px),
+      rgba(199, 208, 214, 0.35) 50%,
+      transparent calc(50% + 0.5px)
+    );
+  background-size:
+    2.7777778cqw 100%,
+    5.5555556cqw 3.26757cqw,
+    5.5555556cqw 3.26757cqw;
+}
+
+.hero-flow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  row-gap: 40px;
+  width: 83.333%;
+  min-width: 0;
+  max-width: 1200px;
+  min-height: 695px;
+  margin-inline: auto;
+  padding-top: 96px;
+}
+
+.hero-headline-layout {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--_website--spacing---padding--inline--md);
+  width: 100%;
+}
+
+/* Soft radial white halo preserves headline contrast over the isometric lines. */
+.hero-headline-layout::before {
+  content: '';
+  position: absolute;
+  inset: -24px -32px;
+  z-index: -1;
+  border-radius: 48px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.96) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-statement {
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---headings--h1--font-size);
+  line-height: 55px;
+  font-weight: 600;
+  mix-blend-mode: hard-light;
+}
+
+.hero-supporting-copy {
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---body--large--font-size);
+  line-height: var(--_website--typography---body--large--line-height);
+  font-weight: 400;
+}
+
+.hero-certifications {
+  display: flex;
+  align-items: center;
+  column-gap: 13px;
+  flex-shrink: 0;
+}
+
+.certification-soc {
+  display: block;
+  width: 76.8px;
+  height: 76.8px;
+  object-fit: contain;
+}
+
+.hero-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--_website--spacing---gap--inline--lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--_website--spacing---gap--inline--md);
+  row-gap: var(--_website--spacing---gap--block--md);
+  width: 100%;
+}
+
+/* Client logo marquee strip */
+#psa-customer-logos.logo-window {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-block: 1px solid var(--_website--semantic-colours---outline-variant);
+  background-color: var(--_website--semantic-colours---surface-container-lowest);
+  overflow: clip;
+}
+
+.client-logo-strip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 110px;
+  padding: 12px 0 18px;
+  overflow: clip;
+}
+
+.logo-marquee-window {
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+}
+
+.logo-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 80px;
+  animation: client-logo-marquee 168s linear infinite;
+}
+
+.logo-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 80px;
+  gap: 109.501px;
+  padding-inline-end: 109.501px;
+}
+
+.client-logo-image {
+  display: block;
+  flex: none;
+  width: 100px;
+  height: 80px;
+  max-width: none;
+  object-fit: contain;
+}
+
+@keyframes client-logo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-logo-strip {
+    height: auto;
+  }
+  .logo-marquee-window {
+    height: auto;
+    overflow: visible;
+  }
+  .logo-marquee-track {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: none;
+  }
+  .logo-marquee-group:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+    gap: 16px 32px;
+    padding: 0;
+  }
+  .logo-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   2. Figures Section (#psa-figures)
+   ========================================================================== */
+
+.metrics-layout {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: var(--_website--spacing---gap--inline--2xl);
+}
+
+.metric-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-width: 0;
+  row-gap: var(--_website--spacing---gap--inline--md);
+}
+
+.metric-value {
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface);
+  font-size: var(--_website--typography---headings--h1--font-size);
+  line-height: var(--_website--typography---headings--h1--line-height);
+  font-weight: 600;
+}
+
+.metric-title {
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface);
+  font-size: var(--_website--typography---headings--h4--font-size);
+  line-height: var(--_website--typography---headings--h4--line-height);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   3. Implementation Section (#psa-implementation) + 0 -> 1 Stroke Draw
+   ========================================================================== */
+
+.implementation-surface {
+  position: relative;
+  background-color: var(--_website--semantic-colours---inverse-surface);
+  overflow: hidden;
+}
+
+#psa-implementation > .visual-layer > .grid-frame::before {
+  background-image:
+    linear-gradient(to right, rgba(237, 241, 244, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 241, 244, 0.08) 1px, transparent 1px);
+  background-size: 1.6666667cqw 1.6666667cqw;
+}
+
+.implementation-layout {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 306px;
+  gap: var(--_website--spacing---gap--inline--2xl);
+}
+
+.inverse-title {
+  margin: 0;
+  color: var(--_website--semantic-colours---on-inverse-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---headings--h2--font-size);
+  line-height: var(--_website--typography---headings--h2--line-height);
+  font-weight: 700;
+}
+
+.inverse-body {
+  margin: 0;
+  color: var(--_website--semantic-colours---on-inverse-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---body--default--font-size);
+  line-height: var(--_website--typography---body--default--line-height);
+  font-weight: 400;
+}
+
+.implementation-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.implementation-node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 192px;
+  height: 192px;
+  border: 1px solid var(--_website--semantic-colours---primary-gradient-1);
+  background-color: var(--_website--semantic-colours---inverse-surface);
+  color: var(--_website--semantic-colours---on-inverse-surface);
+  font-size: 64px;
+  line-height: 72px;
+  font-weight: 700;
+}
+
+.implementation-connector {
+  width: 96px;
+  height: 1px;
+  background-color: var(--_website--semantic-colours---primary-gradient-1);
+}
+
+/* Native 1px border acts as reduced-motion fallback until scroll intersection activates. */
+@media (prefers-reduced-motion: no-preference) {
+  .implementation-diagram.implementation-draw-active .implementation-node {
+    position: relative;
+    border-color: transparent;
+  }
+
+  .implementation-diagram.implementation-draw-active .implementation-node::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-image:
+      linear-gradient(
+        var(--_website--semantic-colours---primary-gradient-1, #40d4ff),
+        var(--_website--semantic-colours---primary-gradient-1, #40d4ff)
+      ),
+      linear-gradient(
+        var(--_website--semantic-colours---primary-gradient-1, #40d4ff),
+        var(--_website--semantic-colours---primary-gradient-1, #40d4ff)
+      ),
+      linear-gradient(
+        var(--_website--semantic-colours---primary-gradient-1, #40d4ff),
+        var(--_website--semantic-colours---primary-gradient-1, #40d4ff)
+      ),
+      linear-gradient(
+        var(--_website--semantic-colours---primary-gradient-1, #40d4ff),
+        var(--_website--semantic-colours---primary-gradient-1, #40d4ff)
+      );
+    background-position:
+      left top,
+      right top,
+      right bottom,
+      left bottom;
+    animation: psa-implementation-stroke 800ms linear both;
+  }
+
+  .implementation-diagram.implementation-draw-active .implementation-node:last-child::after {
+    animation-delay: 1.1s;
+  }
+
+  .implementation-diagram.implementation-draw-active .implementation-connector {
+    transform-origin: left center;
+    animation: psa-implementation-connector 300ms cubic-bezier(0.4, 0.14, 0.3, 1) 800ms both;
+  }
+
+  @keyframes psa-implementation-stroke {
+    0% {
+      background-size: 0 1px, 1px 0, 0 1px, 1px 0;
+    }
+    25% {
+      background-size: 100% 1px, 1px 0, 0 1px, 1px 0;
+    }
+    50% {
+      background-size: 100% 1px, 1px 100%, 0 1px, 1px 0;
+    }
+    75% {
+      background-size: 100% 1px, 1px 100%, 100% 1px, 1px 0;
+    }
+    100% {
+      background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+    }
+  }
+
+  @keyframes psa-implementation-connector {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* ==========================================================================
+   4. Mining Lifecycle Section (#psa-mining) — 3D Panorama Accordion Row
+   ========================================================================== */
+
+.stage-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: var(--_website--spacing---gap--inline--2xl);
+  width: 83.333%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-top: var(--_website--spacing---padding--section--lg);
+  padding-bottom: 48px;
+}
+
+.stage-grid {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px 12px;
+}
+
+.stage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 740px;
+  border: 1px solid #40d4ff;
+  background-color: var(--_website--semantic-colours---background);
+  overflow: hidden;
+}
+
+.stage-fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.stage-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.mine-panorama {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mine-panorama canvas,
+.stage-pattern canvas {
+  display: block;
+}
+
+/* Desktop panorama aligns all 3 cards onto one shared horizontal coordinate space. */
+[data-psa-mining-row][data-compact='false'] .mine-panorama,
+[data-psa-mining-row][data-compact='false'] .stage-pattern {
+  width: var(--mine-panorama-width, 100%);
+  left: var(--mine-panorama-left, 0px);
+}
+
+.stage-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: linear-gradient(#f8fafc0a, #0000 56%, #f8fafc70 78%, #f8fafc 98%);
+  pointer-events: none;
+}
+
+[data-mine-study='terrain'] > .stage-wash {
+  z-index: 0;
+}
+
+.stage-title {
+  position: relative;
+  z-index: 3;
+  width: max-content;
+  max-width: 100%;
+  margin: 24px 24px 0;
+  font-size: var(--_website--typography---headings--h4--font-size);
+  line-height: var(--_website--typography---headings--h4--line-height);
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.stage-description {
+  position: relative;
+  z-index: 3;
+  display: none;
+  max-width: 421px;
+  margin: 16px 24px 0;
+  font-size: var(--_website--typography---body--default--font-size);
+  line-height: var(--_website--typography---body--default--line-height);
+}
+
+.stage-action {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding-inline: 11px;
+  border: 1px solid var(--_website--semantic-colours---primary-gradient-1);
+  background-color: #edf1f4;
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    background-color 0.2s cubic-bezier(0.2, 0, 0.38, 0.9),
+    color 0.2s cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.stage-action:focus-visible {
+  outline: 2px solid #0054b8;
+  outline-offset: 4px;
+}
+
+.stage-action-text {
+  display: none;
+}
+
+.stage-expand-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  line-height: 0;
+}
+
+.stage-arrow-icon {
+  display: none;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  line-height: 0;
+}
+
+[data-psa-stage][data-expanded='true'] .stage-action {
+  width: auto;
+  max-width: calc(100% - 48px);
+  gap: 16px;
+  padding-inline: 16px;
+  background-color: #0094f8;
+  color: #bfffff;
+}
+
+[data-psa-stage][data-expanded='true'] .stage-action-text {
+  display: inline;
+}
+
+[data-psa-stage][data-expanded='true'] .stage-description {
+  display: block;
+}
+
+[data-psa-stage][data-expanded='true'] .stage-expand-icon {
+  display: none;
+}
+
+[data-psa-stage][data-expanded='true'] .stage-arrow-icon {
+  display: block;
+}
+
+@media (hover: none) {
+  #psa-home .stage-action-text {
+    display: inline;
+  }
+  #psa-home .stage-action {
+    width: auto;
+    max-width: calc(100% - 48px);
+    gap: 16px;
+    padding-inline: 16px;
+  }
+}

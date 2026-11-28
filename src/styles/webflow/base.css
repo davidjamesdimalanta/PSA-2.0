@@ -1,0 +1,365 @@
+/**
+ * PSA 2.0 Webflow Parity — Base Layout, Buttons, Header, and Footer Styles
+ *
+ * Scoped to the Webflow-parity `/` route so existing subpages (`/journey/*`, etc.)
+ * keep their own stylesheets untouched. Every color, font size, line height, and
+ * spacing value binds directly to the Webflow design tokens in `tokens.css`.
+ */
+
+/* Self-hosted Lato Medium (500) and SemiBold (600) complement @fontsource/lato (300/400/700). */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/lato/Lato-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/lato/Lato-SemiBold.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@supports (scrollbar-color: #778994 transparent) {
+  html {
+    scrollbar-color: #778994 transparent;
+  }
+  body {
+    scrollbar-color: auto;
+  }
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.wf-home-body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--_website--semantic-colours---surface-container-lowest);
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---body--default--font-size);
+  line-height: var(--_website--typography---body--default--line-height);
+  overflow-x: clip;
+}
+
+.wf-skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  background-color: var(--_website--semantic-colours---primary);
+  color: var(--_website--semantic-colours---on-primary);
+  font-family: Lato, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wf-skip-link:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   Shared Structural Primitives (Sections, 1440px Rail, Hairlines, Icons)
+   ========================================================================== */
+
+.visual-section {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-bottom: 1px solid var(--_website--semantic-colours---outline-variant);
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+}
+
+.visual-section.contact-surface {
+  border-bottom-color: var(--_website--semantic-colours---on-primary);
+  color: var(--_website--semantic-colours---on-primary);
+}
+
+.solutions-section {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-bottom: 0 solid var(--_website--semantic-colours---outline-variant);
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+}
+
+.pattern-section {
+  position: relative;
+}
+
+.visual-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 1440px;
+  margin-inline: auto;
+  border-inline: 1px solid var(--_website--semantic-colours---outline-variant);
+}
+
+.visual-rail.primary-cta-rail {
+  border-inline-color: var(--_website--semantic-colours---on-primary);
+}
+
+.visual-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.visual-content {
+  position: relative;
+  z-index: 1;
+  width: 83.333%;
+  min-width: 0;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-block: var(--_website--spacing---padding--section--lg);
+}
+
+.visual-title {
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---headings--h2--font-size);
+  line-height: var(--_website--typography---headings--h2--line-height);
+  font-weight: 700;
+}
+
+.visual-body {
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface-variant);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---body--default--font-size);
+  line-height: var(--_website--typography---body--default--line-height);
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+.split-introduction {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  column-gap: var(--_website--spacing---gap--inline--md);
+  row-gap: var(--_website--spacing---gap--inline--lg);
+}
+
+.split-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-width: 0;
+  row-gap: var(--_website--spacing---gap--inline--lg);
+}
+
+.split-title {
+  flex: 1 1 0%;
+  min-width: 0;
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---headings--h2--font-size);
+  line-height: var(--_website--typography---headings--h2--line-height);
+  font-weight: 700;
+}
+
+.outline-center-top {
+  position: absolute;
+  top: -0.5px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 1px;
+  background-color: var(--_website--semantic-colours---outline-variant);
+  pointer-events: none;
+}
+
+.outline-center-bottom {
+  position: absolute;
+  bottom: -0.5px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 1px;
+  background-color: var(--_website--semantic-colours---outline-variant);
+  pointer-events: none;
+}
+
+.slate-icon-24 {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  line-height: 0;
+}
+
+.slate-icon-48 {
+  display: block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  line-height: 0;
+}
+
+/* ==========================================================================
+   Webflow Button System (Exact 5 Home Variants)
+   ========================================================================== */
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  flex-shrink: 0;
+  max-width: 100%;
+  height: var(--_components--button---height);
+  min-height: var(--_components--button---height);
+  padding: 0 var(--_components--button---paddinginline);
+  border: 0 none var(--_website--semantic-colours---primary);
+  border-radius: var(--_components--button---radius);
+  background-color: var(--_website--semantic-colours---primary);
+  color: var(--_website--semantic-colours---on-primary);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---button--default--font-size);
+  line-height: var(--_website--typography---button--default--line-height);
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  box-shadow: inset 0 0 0 1000px color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.button:active {
+  box-shadow: inset 0 0 0 1000px color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--_website--semantic-colours---primary);
+  outline-offset: 2px;
+}
+
+.button[data-wf-button='filled-primary-medium'] {
+  --_components--button---height: 40px;
+}
+
+.button[data-wf-button='filled-primary-large'] {
+  --_components--button---height: 48px;
+}
+
+.button[data-wf-button='outlined-primary-large'] {
+  --_components--button---height: 48px;
+  border: var(--_components--button---border) solid var(--_website--semantic-colours---primary);
+  background-color: transparent;
+  color: var(--_website--semantic-colours---primary);
+}
+
+.button[data-wf-button='text-primary-medium'] {
+  --_components--button---height: 40px;
+  background-color: transparent;
+  color: var(--_website--semantic-colours---primary);
+}
+
+.button[data-wf-button='outlined-on-primary-large'] {
+  --_components--button---height: 48px;
+  border: var(--_components--button---border) solid currentColor;
+  background-color: transparent;
+  color: inherit;
+}
+
+.button[data-wf-button='outlined-on-primary-large']:focus-visible {
+  outline-color: currentColor;
+}
+
+.text-buttondefault {
+  margin: 0;
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---button--default--font-size);
+  line-height: var(--_website--typography---button--default--line-height);
+  font-weight: 400;
+  color: inherit;
+}
+
+/* Trailing arrow region matches Webflow's exact 48px right icon reserve. */
+.button-native-icon-region {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  width: 48px;
+  pointer-events: none;
+}
+
+.button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  line-height: 0;
+}
+
+/* Header Get Pricing CTA matches live Radix header button (no trailing arrow, 40px height). */
+.site-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--_website--semantic-colours---primary);
+  color: var(--_website--semantic-colours---on-primary);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---button--default--font-size);
+  line-height: var(--_website--typography---button--default--line-height);
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-nav-cta:hover {
+  filter: brightness(0.93);
+}
+
+.site-nav-cta:active {
+  filter: brightness(0.86);
+}
+
+.site-nav-cta:focus-visible {
+  outline: 2px solid var(--_website--semantic-colours---primary);
+  outline-offset: 4px;
+}

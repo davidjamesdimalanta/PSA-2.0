@@ -1,0 +1,412 @@
+/**
+ * PSA 2.0 Webflow Parity — Lower Home Sections (#psa-pronto through #psa-contact)
+ */
+
+/* ==========================================================================
+   5. Pronto Xi Section (#psa-pronto)
+   ========================================================================== */
+
+.pronto-surface {
+  background-color: var(--_website--semantic-colours---background);
+  overflow: hidden;
+}
+
+.intro-layout {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: var(--_website--spacing---gap--inline--2xl);
+}
+
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 40%;
+  min-width: 0;
+  row-gap: var(--_website--spacing---gap--inline--md);
+}
+
+.product-portal {
+  display: block;
+  width: 56%;
+  min-width: 0;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   6. Connected Solutions Section (#psa-modules)
+   ========================================================================== */
+
+.module-grid {
+  display: flex;
+  gap: var(--_website--spacing---gap--inline--lg);
+  width: 100%;
+  min-width: 0;
+  margin-top: 48px;
+}
+
+.module-cell {
+  width: 25%;
+  min-width: 0;
+}
+
+.card-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.06));
+}
+
+.card-feature-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: var(--_website--spacing---gap--block--md);
+  width: 100%;
+  min-width: 0;
+  padding: var(--_website--spacing---padding--inline--md);
+}
+
+.card-feature-icon {
+  display: flex;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: var(--_website--semantic-colours---primary);
+}
+
+.module-icon-tekton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: var(--_website--semantic-colours---primary);
+}
+
+.card-feature-text {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--_website--spacing---gap--block--xs);
+  width: 100%;
+  min-width: 0;
+}
+
+.card-title {
+  width: 100%;
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---headings--h4--font-size);
+  line-height: var(--_website--typography---headings--h4--line-height);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.card-description {
+  width: 100%;
+  margin: 0;
+  color: var(--_website--semantic-colours---on-surface-variant);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---body--small--font-size);
+  line-height: var(--_website--typography---body--small--line-height);
+  letter-spacing: 0.2px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.card-feature-action {
+  display: flex;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   7. Global Support Section (#psa-support) + Interactive 3D Globe
+   ========================================================================== */
+
+.support-surface {
+  background-color: var(--_website--semantic-colours---surface-container-low);
+  overflow: hidden;
+}
+
+.support-content {
+  position: relative;
+  z-index: 1;
+  width: 83.333%;
+  min-width: 0;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-block: var(--_website--spacing---padding--section--lg);
+  pointer-events: none;
+}
+
+.support-layout {
+  display: flex;
+  align-items: center;
+  gap: var(--_website--spacing---gap--inline--lg);
+  width: 100%;
+  min-width: 0;
+}
+
+.support-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  row-gap: var(--_website--spacing---gap--inline--lg);
+  width: 36%;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.globe-slot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: 61.6667%;
+  min-width: 0;
+  height: 752px;
+  overflow: hidden;
+}
+
+.globe-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.globe-surface {
+  position: absolute;
+  inset: -27.5% auto auto -27.5%;
+  z-index: 1;
+  width: 155%;
+  height: 155%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.globe-surface canvas {
+  display: block;
+}
+
+/* ==========================================================================
+   8. Final Contact CTA Band (#psa-contact)
+   ========================================================================== */
+
+.contact-surface {
+  background-color: #0094f8;
+}
+
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: var(--_website--spacing---gap--inline--2xl);
+  width: 100%;
+  text-align: center;
+}
+
+.contact-heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: var(--_website--spacing---gap--inline--md);
+  width: 100%;
+}
+
+.contact-title {
+  max-width: 600px;
+  margin: 0;
+  color: #edf1f4;
+  font-size: var(--_website--typography---headings--h2--font-size);
+  line-height: var(--_website--typography---headings--h2--line-height);
+  font-weight: 700;
+  white-space: pre-line;
+}
+
+.contact-description {
+  max-width: 600px;
+  margin: 0;
+  color: var(--_website--semantic-colours---on-inverse-surface);
+  font-family: Lato, sans-serif;
+  font-size: var(--_website--typography---body--default--font-size);
+  line-height: var(--_website--typography---body--default--line-height);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Webflow exact: 991px and 767px)
+   ========================================================================== */
+
+@media screen and (max-width: 991px) {
+  .hero-flow {
+    width: 90%;
+    min-height: 600px;
+  }
+
+  .hero-statement {
+    font-size: 40px;
+    line-height: 46px;
+  }
+
+  .implementation-layout {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .implementation-diagram {
+    flex-basis: auto;
+    width: 100%;
+    padding-top: 24px;
+  }
+
+  .stage-heading-row {
+    flex-direction: column;
+    row-gap: 24px;
+    width: 90%;
+  }
+
+  .intro-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intro-copy,
+  .product-portal {
+    width: 100%;
+  }
+
+  .module-grid {
+    flex-wrap: wrap;
+  }
+
+  .module-cell {
+    width: 46%;
+  }
+
+  .support-content {
+    width: 90%;
+  }
+
+  .support-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .support-copy {
+    width: 100%;
+  }
+
+  .globe-slot {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: 540px;
+    margin-top: -48px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #psa-hero > .visual-rail {
+    border-inline-width: 0;
+    outline: none;
+  }
+
+  .hero-flow {
+    width: 100%;
+    min-height: 0;
+    padding: 112px 20px 48px;
+  }
+
+  .hero-statement {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .hero-toolbar {
+    align-items: flex-start;
+  }
+
+  .metrics-layout {
+    flex-direction: column;
+  }
+
+  .metric-column {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .metric-value {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .metric-title {
+    font-size: 25px;
+    line-height: 32px;
+  }
+
+  #psa-implementation > .visual-layer > .grid-frame::before {
+    background-size: 3.3333333cqw 3.3333333cqw;
+  }
+
+  .inverse-title,
+  .contact-title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .implementation-node {
+    width: 96px;
+    height: 96px;
+    font-size: 48px;
+    line-height: 56px;
+  }
+
+  .implementation-connector {
+    width: 48px;
+  }
+
+  .stage-heading-row {
+    width: 100%;
+    padding: 48px 20px 32px;
+  }
+
+  .stage-grid {
+    flex-direction: column;
+  }
+
+  .stage-card {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 704px;
+  }
+
+  .module-cell {
+    width: 100%;
+  }
+
+  .support-content {
+    width: 100%;
+    padding: 48px 20px;
+  }
+
+  .globe-slot {
+    height: 390px;
+  }
+}

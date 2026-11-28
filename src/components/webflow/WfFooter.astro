@@ -1,0 +1,134 @@
+---
+/**
+ * WfFooter — Exact Webflow PSA 2.0 Site Footer.
+ *
+ * Uses native `<details class="footer-group">` disclosures: always expanded
+ * and non-collapsible on desktop (`> 991px`), and collapsible accordions on
+ * tablet/mobile (`<= 991px`) via a minimal viewport sync script matching
+ * Webflow's footer IA behavior 1:1.
+ */
+
+import { FOOTER_GROUPS } from '../../data/webflow/navigation';
+import WfIcons from './WfIcons.astro';
+---
+
+<footer class="site-footer" data-wf-footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="PSA home" class="footer-logo">
+          <WfIcons name="psa-logo-footer" />
+        </a>
+
+        <div class="footer-certifications">
+          <img
+            src="/assets/webflow-home/pronto-authorised-reseller.png"
+            alt="Pronto authorised reseller"
+            width="120"
+            height="24"
+            loading="lazy"
+            decoding="async"
+            class="footer-reseller-image"
+          />
+          <img
+            src="/assets/webflow-home/soc2-badge.png"
+            alt="SOC 2"
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async"
+            class="footer-soc2-image"
+          />
+        </div>
+      </div>
+
+      <nav aria-label="Footer navigation" class="footer-navigation">
+        {FOOTER_GROUPS.map((group) => (
+          <details class="footer-group" open>
+            <summary class="footer-group-toggle">
+              <span>{group.title}</span>
+              <span aria-hidden="true" class="footer-group-chevron">
+                <WfIcons name="chevron-12" />
+              </span>
+            </summary>
+
+            <div class="footer-group-content">
+              {group.items.map((item) =>
+                item.href ? (
+                  <a
+                    href={item.href}
+                    class="footer-link"
+                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <p class="footer-link">{item.label}</p>
+                )
+              )}
+
+              {group.socials && (
+                <div class="footer-socials">
+                  <p class="footer-title">{group.socials.title}</p>
+                  {group.socials.items.map((social) => (
+                    <a
+                      href={social.href}
+                      class="footer-link"
+                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    >
+                      {social.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </details>
+        ))}
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-meta">© 2026 Pronto Solutions Alliance Inc.</p>
+      <a
+        href="https://www.psainc.ca/privacy-policy"
+        rel="noopener noreferrer"
+        class="footer-meta"
+      >
+        Privacy policy
+      </a>
+      <div aria-hidden="true" class="outline-center-top"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const footer = document.querySelector<HTMLElement>('[data-wf-footer]');
+  if (footer) {
+    const groups = Array.from(footer.querySelectorAll<HTMLDetailsElement>('details.footer-group'));
+    const mobileQuery = window.matchMedia('(max-width: 991px)');
+
+    // Desktop keeps all 4 columns permanently open; mobile collapses into accordions.
+    const syncViewport = () => {
+      for (const group of groups) {
+        group.open = !mobileQuery.matches;
+        const summary = group.querySelector('summary');
+        if (!summary) continue;
+        if (mobileQuery.matches) summary.removeAttribute('tabindex');
+        else summary.setAttribute('tabindex', '-1');
+      }
+    };
+
+    for (const group of groups) {
+      const summary = group.querySelector('summary');
+      summary?.addEventListener('click', (event) => {
+        if (!mobileQuery.matches) event.preventDefault();
+      });
+      group.addEventListener('toggle', () => {
+        if (!mobileQuery.matches && !group.open) group.open = true;
+      });
+    }
+
+    syncViewport();
+    mobileQuery.addEventListener('change', syncViewport);
+  }
+</script>

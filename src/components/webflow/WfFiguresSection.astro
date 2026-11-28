@@ -1,0 +1,31 @@
+---
+/**
+ * WfFiguresSection — `#psa-figures` 3-column metrics strip (`15+`, `400+`, `20+`).
+ */
+
+import { METRIC_FIGURES } from '../../data/webflow/homeContent';
+import WfButton from './WfButton.astro';
+---
+
+<section id="psa-figures" class="visual-section">
+  <div class="visual-rail">
+    <div class="visual-content">
+      <div class="metrics-layout">
+        {METRIC_FIGURES.map((metric) => (
+          <div class="metric-column">
+            <p class="metric-value">{metric.value}</p>
+            <h2 class="metric-title">{metric.title}</h2>
+            <p class="visual-body">{metric.body}</p>
+            <WfButton
+              id={metric.id}
+              href={metric.href}
+              label={metric.actionLabel}
+              variant="text-primary-medium"
+              showArrow
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

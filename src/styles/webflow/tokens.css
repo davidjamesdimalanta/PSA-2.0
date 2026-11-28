@@ -1,0 +1,564 @@
+/**
+ * PSA 2.0 Webflow Design System — Native CSS Custom Properties
+ *
+ * Extracted 1:1 from Webflow Site "PSA Website (2.0)" (6ae2390a7fa37a9d7e3730b6)
+ * across all 6 variable collections:
+ *   1. Website / Primitive Colours (70 tokens)
+ *   2. Website / Semantic Colours (28 tokens × 8 brand/light-dark modes)
+ *   3. Website / Typography (44 tokens × desktop/mobile modes)
+ *   4. Website / Spacing (31 tokens × desktop/mobile modes)
+ *   5. Components / Button (10 tokens × base/medium/large/expressive modes)
+ *   6. Components / Product Card (5 tokens)
+ */
+
+:root {
+
+  /* 1. Website / Primitive Colours */
+  --_website--primitive-colours---primary--psa-blue--2: #bfffff;
+  --_website--primitive-colours---primary--psa-blue--1: #40d4ff;
+  --_website--primitive-colours---primary--psa-blue--0: #0094f8;
+  --_website--primitive-colours---primary--psa-blue--1-2: #0054b8;
+  --_website--primitive-colours---primary--psa-blue--2-2: #001579;
+  --_website--primitive-colours---primary--psa-blue--1-3: #0054b8;
+  --_website--primitive-colours---primary--psa-blue--2-3: #001579;
+  --_website--primitive-colours---primary--psa-orange--2: #fff2db;
+  --_website--primitive-colours---primary--psa-orange--1: #ffa440;
+  --_website--primitive-colours---primary--psa-orange--0: #f86400;
+  --_website--primitive-colours---primary--psa-orange--1-2: #b82400;
+  --_website--primitive-colours---primary--psa-orange--2-2: #790000;
+  --_website--primitive-colours---primary--psa-orange--1-3: #b82400;
+  --_website--primitive-colours---primary--psa-orange--2-3: #790000;
+  --_website--primitive-colours---primary--psa-indigo--2: #d1d9ff;
+  --_website--primitive-colours---primary--psa-indigo--1: #4058ff;
+  --_website--primitive-colours---primary--psa-indigo--0: #0018f8;
+  --_website--primitive-colours---primary--psa-indigo--1-2: #0000b8;
+  --_website--primitive-colours---primary--psa-indigo--2-2: #000079;
+  --_website--primitive-colours---primary--psa-indigo--1-3: #0000b8;
+  --_website--primitive-colours---primary--psa-indigo--2-3: #000079;
+  --_website--primitive-colours---primary--psa-turquoise--2: #00ffe6;
+  --_website--primitive-colours---primary--psa-turquoise--1: #00ffe6;
+  --_website--primitive-colours---primary--psa-turquoise--0: #00f8e0;
+  --_website--primitive-colours---primary--psa-turquoise--1-2: #00b8a0;
+  --_website--primitive-colours---primary--psa-turquoise--2-2: #007961;
+  --_website--primitive-colours---primary--psa-turquoise--3: #003921;
+  --_website--primitive-colours---primary--psa-turquoise--1-3: #00b8a0;
+  --_website--primitive-colours---primary--psa-turquoise--2-3: #007961;
+  --_website--primitive-colours---neutral--10: #f8fafc;
+  --_website--primitive-colours---neutral--20: #edf1f4;
+  --_website--primitive-colours---neutral--30: #dee4e8;
+  --_website--primitive-colours---neutral--40: #c7d0d6;
+  --_website--primitive-colours---neutral--50: #a7b2ba;
+  --_website--primitive-colours---neutral--60: #84929d;
+  --_website--primitive-colours---neutral--70: #63727e;
+  --_website--primitive-colours---neutral--80: #485763;
+  --_website--primitive-colours---neutral--90: #303d47;
+  --_website--primitive-colours---neutral--100: #1b2730;
+  --_website--primitive-colours---state-opacity--hover: 8px;
+  --_website--primitive-colours---state-opacity--focus: 10px;
+  --_website--primitive-colours---state-opacity--pressed: 10px;
+  --_website--primitive-colours---state-opacity--dragged: 16px;
+  --_website--primitive-colours---success--psa-green--3: #d0ffff;
+  --_website--primitive-colours---success--psa-green--2: #91fcd4;
+  --_website--primitive-colours---success--psa-green--1: #51bc94;
+  --_website--primitive-colours---success--psa-green--0: #117c54;
+  --_website--primitive-colours---success--psa-green--1-2: #003c14;
+  --_website--primitive-colours---success--psa-green--1-3: #003c14;
+  --_website--primitive-colours---error--psa-pink--2: #ffb4c4;
+  --_website--primitive-colours---error--psa-pink--3: #fff3ff;
+  --_website--primitive-colours---error--psa-pink--1: #dd7484;
+  --_website--primitive-colours---error--psa-pink--0: #9d3444;
+  --_website--primitive-colours---error--psa-pink--1-2: #5d0004;
+  --_website--primitive-colours---error--psa-pink--1-3: #5d0004;
+  --_website--primitive-colours---product-shots--docreg--purple: #2f2863;
+  --_website--primitive-colours---product-shots--docreg--canvas: #f6f7fc;
+  --_website--primitive-colours---product-shots--docreg--white: #ffffff;
+  --_website--primitive-colours---product-shots--docreg--border: #d6dde4;
+  --_website--primitive-colours---product-shots--docreg--pdf: #b92a3d;
+  --_website--primitive-colours---product-shots--docreg--ink: #17232c;
+  --_website--primitive-colours---product-shots--global-upload--surface: #fdfdfd;
+  --_website--primitive-colours---product-shots--global-upload--foreground: #444444;
+  --_website--primitive-colours---product-shots--global-upload--outline: #808080;
+  --_website--primitive-colours---product-shots--global-upload--confirmation: #f3c1b6;
+  --_website--primitive-colours---product-shots--global-upload--confirmationoutline: #9b756d;
+  --_website--primitive-colours---product-shots--global-upload--status: #1600d5;
+  --_website--primitive-colours---product-shots--global-upload--markertop: #7a3ed3;
+  --_website--primitive-colours---product-shots--global-upload--markerbottom: #4d20a0;
+  --_website--primitive-colours---product-shots--global-upload--icon: #ffffff;
+
+  /* 2. Website / Semantic Colours (Base Mode: PSA Blue / Light) */
+  --_website--semantic-colours---surface-container-lowest: #ffffff;
+  --_website--semantic-colours---outline-inverse-variant-subtle: #48576380;
+  --_website--semantic-colours---background: var(--_website--primitive-colours---neutral--10);
+  --_website--semantic-colours---surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---inverse-surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---on-inverse-surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---on-surface: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---on-surface-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---outline: var(--_website--primitive-colours---neutral--70);
+  --_website--semantic-colours---outline-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---surface-container-low: var(--_website--primitive-colours---neutral--10);
+  --_website--semantic-colours---surface-container: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---surface-container-high: var(--_website--primitive-colours---neutral--30);
+  --_website--semantic-colours---surface-container-highest: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---surface-tint: var(--_website--primitive-colours---primary--psa-blue--0);
+  --_website--semantic-colours---error: var(--_website--primitive-colours---error--psa-pink--0);
+  --_website--semantic-colours---success: var(--_website--primitive-colours---success--psa-green--0);
+  --_website--semantic-colours---on-inverse-surface-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---primary-gradient-1: var(--_website--primitive-colours---primary--psa-blue--1);
+  --_website--semantic-colours---outline-inverse: var(--_website--primitive-colours---neutral--60);
+  --_website--semantic-colours---outline-inverse-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---primary: var(--_website--primitive-colours---primary--psa-blue--0);
+  --_website--semantic-colours---on-primary: var(--_website--primitive-colours---primary--psa-blue--2);
+  --_website--semantic-colours---on-success: var(--_website--primitive-colours---success--psa-green--3);
+  --_website--semantic-colours---on-error: var(--_website--primitive-colours---error--psa-pink--3);
+  --_website--semantic-colours---primary-gradient-end: var(--_website--primitive-colours---primary--psa-blue--1-2);
+  --_website--semantic-colours---state-layers--primary-container--pressed: #0015791a;
+  --_website--semantic-colours---flow-chart--grid-guide: #4857633d;
+
+  /* 3. Website / Typography (Desktop Base Mode) */
+  --_website--typography---headings--h1--font-size: 47.78px;
+  --_website--typography---headings--h1--line-height: 48px;
+  --_website--typography---headings--h2--font-size: 40px;
+  --_website--typography---headings--h2--line-height: 48px;
+  --_website--typography---headings--h3--font-size: 33.18px;
+  --_website--typography---headings--h3--line-height: 36px;
+  --_website--typography---headings--h4--font-size: 27.65px;
+  --_website--typography---headings--h4--line-height: 36px;
+  --_website--typography---headings--h5--font-size: 23.04px;
+  --_website--typography---headings--h5--line-height: 32px;
+  --_website--typography---headings--h6--font-size: 19.2px;
+  --_website--typography---headings--h6--line-height: 24px;
+  --_website--typography---label--default--font-size: 14px;
+  --_website--typography---label--default--line-height: 20px;
+  --_website--typography---button--default--font-size: 14px;
+  --_website--typography---button--default--line-height: 20px;
+  --_website--typography---button--small--font-size: 14px;
+  --_website--typography---button--small--line-height: 20px;
+  --_website--typography---button--large--font-size: 16px;
+  --_website--typography---button--large--line-height: 24px;
+  --_website--typography---button--small-uppercase--font-size: 11.11px;
+  --_website--typography---button--small-uppercase--line-height: 16px;
+  --_website--typography---body--large--font-size: 19.2px;
+  --_website--typography---body--large--line-height: 28px;
+  --_website--typography---body--large-bold--font-size: 19.2px;
+  --_website--typography---body--large-bold--line-height: 28px;
+  --_website--typography---body--default--font-size: 16px;
+  --_website--typography---body--default--line-height: 24px;
+  --_website--typography---body--bold--font-size: 16px;
+  --_website--typography---body--bold--line-height: 24px;
+  --_website--typography---body--small-bold--font-size: 13.33px;
+  --_website--typography---body--small-bold--line-height: 20px;
+  --_website--typography---body--small--font-size: 13.33px;
+  --_website--typography---body--small--line-height: 20px;
+  --_website--typography---caption--default--font-size: 11.11px;
+  --_website--typography---caption--default--line-height: 16px;
+  --_website--typography---caption--bold--font-size: 11.11px;
+  --_website--typography---caption--bold--line-height: 16px;
+  --_website--typography---overline--default--font-size: 11.11px;
+  --_website--typography---overline--default--line-height: 16px;
+  --_website--typography---link--default--font-size: 16px;
+  --_website--typography---link--default--line-height: 24px;
+  --_website--typography---link--small--font-size: 13.33px;
+  --_website--typography---link--small--line-height: 20px;
+
+  /* 4. Website / Spacing (Desktop Base Mode) */
+  --_website--spacing---padding--inline--xs: 8px;
+  --_website--spacing---padding--inline--sm: 12px;
+  --_website--spacing---padding--inline--md: 16px;
+  --_website--spacing---padding--inline--lg: 24px;
+  --_website--spacing---padding--inline--xl: 32px;
+  --_website--spacing---padding--section--sm: 40px;
+  --_website--spacing---padding--section--md: 56px;
+  --_website--spacing---padding--section--lg: 72px;
+  --_website--spacing---padding--section--xl: 96px;
+  --_website--spacing---padding--section--footer: 64px;
+  --_website--spacing---padding--block--xs: 8px;
+  --_website--spacing---padding--block--sm: 12px;
+  --_website--spacing---padding--block--md: 16px;
+  --_website--spacing---padding--block--lg: 24px;
+  --_website--spacing---padding--block--xl: 32px;
+  --_website--spacing---padding--block--badge: 4px;
+  --_website--spacing---gap--inline--2xl: 48px;
+  --_website--spacing---gap--inline--xs: 8px;
+  --_website--spacing---gap--inline--sm: 12px;
+  --_website--spacing---gap--inline--md: 16px;
+  --_website--spacing---gap--inline--lg: 24px;
+  --_website--spacing---gap--inline--xl: 32px;
+  --_website--spacing---gap--block--xs: 8px;
+  --_website--spacing---gap--block--sm: 12px;
+  --_website--spacing---gap--block--md: 16px;
+  --_website--spacing---gap--block--lg: 24px;
+  --_website--spacing---gap--block--xl: 32px;
+  --_website--spacing---gap--block--footer: 40px;
+  --_website--spacing---gap--block--brand: 20px;
+  --_website--spacing---radius--flow-card: 8px;
+  --_website--spacing---radius--badge: 4px;
+
+  /* 5. Components / Button (Base Mode) */
+  --_components--button---height: 32px;
+  --_components--button---iconsize: 16px;
+  --_components--button---paddinginline: 16px;
+  --_components--button---iconreserve: 64px;
+  --_components--button---radius: 0px;
+  --_components--button---gap: 0px;
+  --_components--button---border: 1px;
+  --_components--button---focus: 2px;
+  --_components--button---hoveropacity: 8px;
+  --_components--button---pressedopacity: 16px;
+
+  /* 6. Components / Product Card */
+  --_components--product-card---reveal: 0%;
+  --_components--product-card---border-reveal: 0%;
+  --_components--product-card---product-card--title-foreground: var(--_website--semantic-colours---on-surface);
+  --_components--product-card---product-card--description-foreground: var(--_website--semantic-colours---on-surface-variant);
+  --_components--product-card---product-card--action-foreground: var(--_website--semantic-colours---primary);
+}
+
+/* Semantic Colour Modes — switch any subtree via data-wf-theme="..." */
+[data-wf-theme="psa-blue-dark"] {
+  --_website--semantic-colours---surface-container-lowest: #000000;
+  --_website--semantic-colours---outline-inverse-variant-subtle: #c7d0d680;
+  --_website--semantic-colours---background: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---inverse-surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---on-inverse-surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---on-surface: var(--_website--primitive-colours---neutral--30);
+  --_website--semantic-colours---on-surface-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---outline: var(--_website--primitive-colours---neutral--60);
+  --_website--semantic-colours---outline-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-container-low: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---surface-container: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---surface-container-high: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-container-highest: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-tint: var(--_website--primitive-colours---primary--psa-blue--1);
+  --_website--semantic-colours---error: var(--_website--primitive-colours---error--psa-pink--1);
+  --_website--semantic-colours---success: var(--_website--primitive-colours---success--psa-green--1);
+  --_website--semantic-colours---on-inverse-surface-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---primary-gradient-1: var(--_website--primitive-colours---primary--psa-blue--1);
+  --_website--semantic-colours---outline-inverse: var(--_website--primitive-colours---neutral--70);
+  --_website--semantic-colours---outline-inverse-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---primary: var(--_website--primitive-colours---primary--psa-blue--1);
+  --_website--semantic-colours---on-primary: var(--_website--primitive-colours---primary--psa-blue--2-2);
+  --_website--semantic-colours---on-success: var(--_website--primitive-colours---success--psa-green--1-2);
+  --_website--semantic-colours---on-error: var(--_website--primitive-colours---error--psa-pink--1-2);
+  --_website--semantic-colours---primary-gradient-end: var(--_website--primitive-colours---primary--psa-blue--1-2);
+  --_website--semantic-colours---state-layers--primary-container--pressed: #bfffff1a;
+  --_website--semantic-colours---flow-chart--grid-guide: #c7d0d63d;
+}
+
+[data-wf-theme="psa-indigo-light"] {
+  --_website--semantic-colours---surface-container-lowest: #ffffff;
+  --_website--semantic-colours---outline-inverse-variant-subtle: #48576380;
+  --_website--semantic-colours---background: var(--_website--primitive-colours---neutral--10);
+  --_website--semantic-colours---surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---inverse-surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---on-inverse-surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---on-surface: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---on-surface-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---outline: var(--_website--primitive-colours---neutral--70);
+  --_website--semantic-colours---outline-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---surface-container-low: var(--_website--primitive-colours---neutral--10);
+  --_website--semantic-colours---surface-container: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---surface-container-high: var(--_website--primitive-colours---neutral--30);
+  --_website--semantic-colours---surface-container-highest: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---surface-tint: var(--_website--primitive-colours---primary--psa-indigo--0);
+  --_website--semantic-colours---error: var(--_website--primitive-colours---error--psa-pink--0);
+  --_website--semantic-colours---success: var(--_website--primitive-colours---success--psa-green--0);
+  --_website--semantic-colours---on-inverse-surface-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---primary-gradient-1: var(--_website--primitive-colours---primary--psa-indigo--1);
+  --_website--semantic-colours---outline-inverse: var(--_website--primitive-colours---neutral--60);
+  --_website--semantic-colours---outline-inverse-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---primary: var(--_website--primitive-colours---primary--psa-indigo--0);
+  --_website--semantic-colours---on-primary: var(--_website--primitive-colours---primary--psa-indigo--2);
+  --_website--semantic-colours---on-success: var(--_website--primitive-colours---success--psa-green--3);
+  --_website--semantic-colours---on-error: var(--_website--primitive-colours---error--psa-pink--3);
+  --_website--semantic-colours---primary-gradient-end: var(--_website--primitive-colours---primary--psa-indigo--1-2);
+  --_website--semantic-colours---state-layers--primary-container--pressed: #0000791a;
+  --_website--semantic-colours---flow-chart--grid-guide: #4857633d;
+}
+
+[data-wf-theme="psa-indigo-dark"] {
+  --_website--semantic-colours---surface-container-lowest: #000000;
+  --_website--semantic-colours---outline-inverse-variant-subtle: #c7d0d680;
+  --_website--semantic-colours---background: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---inverse-surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---on-inverse-surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---on-surface: var(--_website--primitive-colours---neutral--30);
+  --_website--semantic-colours---on-surface-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---outline: var(--_website--primitive-colours---neutral--60);
+  --_website--semantic-colours---outline-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-container-low: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---surface-container: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---surface-container-high: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-container-highest: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-tint: var(--_website--primitive-colours---primary--psa-indigo--1);
+  --_website--semantic-colours---error: var(--_website--primitive-colours---error--psa-pink--1);
+  --_website--semantic-colours---success: var(--_website--primitive-colours---success--psa-green--1);
+  --_website--semantic-colours---on-inverse-surface-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---primary-gradient-1: var(--_website--primitive-colours---primary--psa-indigo--1);
+  --_website--semantic-colours---outline-inverse: var(--_website--primitive-colours---neutral--70);
+  --_website--semantic-colours---outline-inverse-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---primary: var(--_website--primitive-colours---primary--psa-indigo--1);
+  --_website--semantic-colours---on-primary: var(--_website--primitive-colours---primary--psa-indigo--2-2);
+  --_website--semantic-colours---on-success: var(--_website--primitive-colours---success--psa-green--1-2);
+  --_website--semantic-colours---on-error: var(--_website--primitive-colours---error--psa-pink--1-2);
+  --_website--semantic-colours---primary-gradient-end: var(--_website--primitive-colours---primary--psa-indigo--1-2);
+  --_website--semantic-colours---state-layers--primary-container--pressed: #d1d9ff1a;
+  --_website--semantic-colours---flow-chart--grid-guide: #c7d0d63d;
+}
+
+[data-wf-theme="psa-orange-light"] {
+  --_website--semantic-colours---surface-container-lowest: #ffffff;
+  --_website--semantic-colours---outline-inverse-variant-subtle: #48576380;
+  --_website--semantic-colours---background: var(--_website--primitive-colours---neutral--10);
+  --_website--semantic-colours---surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---inverse-surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---on-inverse-surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---on-surface: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---on-surface-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---outline: var(--_website--primitive-colours---neutral--70);
+  --_website--semantic-colours---outline-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---surface-container-low: var(--_website--primitive-colours---neutral--10);
+  --_website--semantic-colours---surface-container: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---surface-container-high: var(--_website--primitive-colours---neutral--30);
+  --_website--semantic-colours---surface-container-highest: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---surface-tint: var(--_website--primitive-colours---primary--psa-orange--0);
+  --_website--semantic-colours---error: var(--_website--primitive-colours---error--psa-pink--0);
+  --_website--semantic-colours---success: var(--_website--primitive-colours---success--psa-green--0);
+  --_website--semantic-colours---on-inverse-surface-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---primary-gradient-1: var(--_website--primitive-colours---primary--psa-orange--1);
+  --_website--semantic-colours---outline-inverse: var(--_website--primitive-colours---neutral--60);
+  --_website--semantic-colours---outline-inverse-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---primary: var(--_website--primitive-colours---primary--psa-orange--0);
+  --_website--semantic-colours---on-primary: var(--_website--primitive-colours---primary--psa-orange--2);
+  --_website--semantic-colours---on-success: var(--_website--primitive-colours---success--psa-green--3);
+  --_website--semantic-colours---on-error: var(--_website--primitive-colours---error--psa-pink--3);
+  --_website--semantic-colours---primary-gradient-end: var(--_website--primitive-colours---primary--psa-orange--1-2);
+  --_website--semantic-colours---state-layers--primary-container--pressed: #7900001a;
+  --_website--semantic-colours---flow-chart--grid-guide: #4857633d;
+}
+
+[data-wf-theme="psa-orange-dark"] {
+  --_website--semantic-colours---surface-container-lowest: #000000;
+  --_website--semantic-colours---outline-inverse-variant-subtle: #c7d0d680;
+  --_website--semantic-colours---background: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---inverse-surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---on-inverse-surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---on-surface: var(--_website--primitive-colours---neutral--30);
+  --_website--semantic-colours---on-surface-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---outline: var(--_website--primitive-colours---neutral--60);
+  --_website--semantic-colours---outline-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-container-low: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---surface-container: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---surface-container-high: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-container-highest: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-tint: var(--_website--primitive-colours---primary--psa-orange--1);
+  --_website--semantic-colours---error: var(--_website--primitive-colours---error--psa-pink--1);
+  --_website--semantic-colours---success: var(--_website--primitive-colours---success--psa-green--1);
+  --_website--semantic-colours---on-inverse-surface-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---primary-gradient-1: var(--_website--primitive-colours---primary--psa-orange--1);
+  --_website--semantic-colours---outline-inverse: var(--_website--primitive-colours---neutral--70);
+  --_website--semantic-colours---outline-inverse-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---primary: var(--_website--primitive-colours---primary--psa-orange--1);
+  --_website--semantic-colours---on-primary: var(--_website--primitive-colours---primary--psa-orange--2-2);
+  --_website--semantic-colours---on-success: var(--_website--primitive-colours---success--psa-green--1-2);
+  --_website--semantic-colours---on-error: var(--_website--primitive-colours---error--psa-pink--1-2);
+  --_website--semantic-colours---primary-gradient-end: var(--_website--primitive-colours---primary--psa-orange--1-2);
+  --_website--semantic-colours---state-layers--primary-container--pressed: #fff2db1a;
+  --_website--semantic-colours---flow-chart--grid-guide: #c7d0d63d;
+}
+
+[data-wf-theme="psa-turquoise-light"] {
+  --_website--semantic-colours---surface-container-lowest: #ffffff;
+  --_website--semantic-colours---outline-inverse-variant-subtle: #48576380;
+  --_website--semantic-colours---background: var(--_website--primitive-colours---neutral--10);
+  --_website--semantic-colours---surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---inverse-surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---on-inverse-surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---on-surface: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---on-surface-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---outline: var(--_website--primitive-colours---neutral--70);
+  --_website--semantic-colours---outline-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---surface-container-low: var(--_website--primitive-colours---neutral--10);
+  --_website--semantic-colours---surface-container: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---surface-container-high: var(--_website--primitive-colours---neutral--30);
+  --_website--semantic-colours---surface-container-highest: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---surface-tint: var(--_website--primitive-colours---primary--psa-turquoise--0);
+  --_website--semantic-colours---error: var(--_website--primitive-colours---error--psa-pink--0);
+  --_website--semantic-colours---success: var(--_website--primitive-colours---success--psa-green--0);
+  --_website--semantic-colours---on-inverse-surface-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---primary-gradient-1: var(--_website--primitive-colours---primary--psa-turquoise--1);
+  --_website--semantic-colours---outline-inverse: var(--_website--primitive-colours---neutral--60);
+  --_website--semantic-colours---outline-inverse-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---primary: var(--_website--primitive-colours---primary--psa-turquoise--1-2);
+  --_website--semantic-colours---on-primary: var(--_website--primitive-colours---primary--psa-turquoise--1);
+  --_website--semantic-colours---on-success: var(--_website--primitive-colours---success--psa-green--3);
+  --_website--semantic-colours---on-error: var(--_website--primitive-colours---error--psa-pink--3);
+  --_website--semantic-colours---primary-gradient-end: var(--_website--primitive-colours---primary--psa-turquoise--1-2);
+  --_website--semantic-colours---state-layers--primary-container--pressed: #0039211a;
+  --_website--semantic-colours---flow-chart--grid-guide: #4857633d;
+}
+
+[data-wf-theme="psa-turquoise-dark"] {
+  --_website--semantic-colours---surface-container-lowest: #000000;
+  --_website--semantic-colours---outline-inverse-variant-subtle: #c7d0d680;
+  --_website--semantic-colours---background: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---inverse-surface: var(--_website--primitive-colours---neutral--20);
+  --_website--semantic-colours---on-inverse-surface: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---on-surface: var(--_website--primitive-colours---neutral--30);
+  --_website--semantic-colours---on-surface-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---outline: var(--_website--primitive-colours---neutral--60);
+  --_website--semantic-colours---outline-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-container-low: var(--_website--primitive-colours---neutral--100);
+  --_website--semantic-colours---surface-container: var(--_website--primitive-colours---neutral--90);
+  --_website--semantic-colours---surface-container-high: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-container-highest: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---surface-tint: var(--_website--primitive-colours---primary--psa-turquoise--1);
+  --_website--semantic-colours---error: var(--_website--primitive-colours---error--psa-pink--1);
+  --_website--semantic-colours---success: var(--_website--primitive-colours---success--psa-green--1);
+  --_website--semantic-colours---on-inverse-surface-variant: var(--_website--primitive-colours---neutral--80);
+  --_website--semantic-colours---primary-gradient-1: var(--_website--primitive-colours---primary--psa-turquoise--1);
+  --_website--semantic-colours---outline-inverse: var(--_website--primitive-colours---neutral--70);
+  --_website--semantic-colours---outline-inverse-variant: var(--_website--primitive-colours---neutral--40);
+  --_website--semantic-colours---primary: var(--_website--primitive-colours---primary--psa-turquoise--0);
+  --_website--semantic-colours---on-primary: var(--_website--primitive-colours---primary--psa-turquoise--2-2);
+  --_website--semantic-colours---on-success: var(--_website--primitive-colours---success--psa-green--1-2);
+  --_website--semantic-colours---on-error: var(--_website--primitive-colours---error--psa-pink--1-2);
+  --_website--semantic-colours---primary-gradient-end: var(--_website--primitive-colours---primary--psa-turquoise--1-2);
+  --_website--semantic-colours---state-layers--primary-container--pressed: #00ffe61a;
+  --_website--semantic-colours---flow-chart--grid-guide: #c7d0d63d;
+}
+
+/* Components / Button Size Modes */
+[data-wf-button-size="medium"] {
+  --_components--button---height: 40px;
+  --_components--button---iconsize: 16px;
+  --_components--button---paddinginline: 16px;
+  --_components--button---iconreserve: 64px;
+  --_components--button---radius: 0px;
+  --_components--button---gap: 0px;
+  --_components--button---border: 1px;
+  --_components--button---focus: 2px;
+  --_components--button---hoveropacity: 8px;
+  --_components--button---pressedopacity: 16px;
+}
+
+[data-wf-button-size="large"] {
+  --_components--button---height: 48px;
+  --_components--button---iconsize: 16px;
+  --_components--button---paddinginline: 16px;
+  --_components--button---iconreserve: 64px;
+  --_components--button---radius: 0px;
+  --_components--button---gap: 0px;
+  --_components--button---border: 1px;
+  --_components--button---focus: 2px;
+  --_components--button---hoveropacity: 8px;
+  --_components--button---pressedopacity: 16px;
+}
+
+[data-wf-button-size="expressive"] {
+  --_components--button---height: 48px;
+  --_components--button---iconsize: 20px;
+  --_components--button---paddinginline: 16px;
+  --_components--button---iconreserve: 64px;
+  --_components--button---radius: 0px;
+  --_components--button---gap: 0px;
+  --_components--button---border: 1px;
+  --_components--button---focus: 2px;
+  --_components--button---hoveropacity: 8px;
+  --_components--button---pressedopacity: 16px;
+}
+
+/* Website / Typography Mobile Mode (scoped identically to Webflow <= 991px) */
+@media screen and (max-width: 991px) {
+  [data-wf-typography="mobile"],
+  .text-buttondefault,
+  .button,
+  .card-feature {
+    --_website--typography---headings--h1--font-size: 32.44px;
+    --_website--typography---headings--h1--line-height: 32px;
+    --_website--typography---headings--h2--font-size: 28.92px;
+    --_website--typography---headings--h2--line-height: 36px;
+    --_website--typography---headings--h3--font-size: 25.63px;
+    --_website--typography---headings--h3--line-height: 28px;
+    --_website--typography---headings--h4--font-size: 22.78px;
+    --_website--typography---headings--h4--line-height: 28px;
+    --_website--typography---headings--h5--font-size: 20.25px;
+    --_website--typography---headings--h5--line-height: 28px;
+    --_website--typography---headings--h6--font-size: 18px;
+    --_website--typography---headings--h6--line-height: 24px;
+    --_website--typography---label--default--font-size: 14.68px;
+    --_website--typography---label--default--line-height: 20px;
+    --_website--typography---button--default--font-size: 14px;
+    --_website--typography---button--default--line-height: 20px;
+    --_website--typography---button--small--font-size: 14.68px;
+    --_website--typography---button--small--line-height: 20px;
+    --_website--typography---button--large--font-size: 16px;
+    --_website--typography---button--large--line-height: 24px;
+    --_website--typography---button--small-uppercase--font-size: 12.64px;
+    --_website--typography---button--small-uppercase--line-height: 20px;
+    --_website--typography---body--large--font-size: 18px;
+    --_website--typography---body--large--line-height: 28px;
+    --_website--typography---body--large-bold--font-size: 18px;
+    --_website--typography---body--large-bold--line-height: 28px;
+    --_website--typography---body--default--font-size: 16px;
+    --_website--typography---body--default--line-height: 24px;
+    --_website--typography---body--bold--font-size: 16px;
+    --_website--typography---body--bold--line-height: 24px;
+    --_website--typography---body--small-bold--font-size: 14.22px;
+    --_website--typography---body--small-bold--line-height: 20px;
+    --_website--typography---body--small--font-size: 14.22px;
+    --_website--typography---body--small--line-height: 20px;
+    --_website--typography---caption--default--font-size: 12.64px;
+    --_website--typography---caption--default--line-height: 20px;
+    --_website--typography---caption--bold--font-size: 12.64px;
+    --_website--typography---caption--bold--line-height: 20px;
+    --_website--typography---overline--default--font-size: 12.64px;
+    --_website--typography---overline--default--line-height: 20px;
+    --_website--typography---link--default--font-size: 16px;
+    --_website--typography---link--default--line-height: 24px;
+    --_website--typography---link--small--font-size: 14.22px;
+    --_website--typography---link--small--line-height: 20px;
+  }
+}
+
+/* Website / Spacing Mobile Mode (scoped identically to Webflow <= 767px) */
+@media screen and (max-width: 767px) {
+  [data-wf-spacing="mobile"],
+  .card-feature {
+    --_website--spacing---padding--inline--xs: 4px;
+    --_website--spacing---padding--inline--sm: 8px;
+    --_website--spacing---padding--inline--md: 12px;
+    --_website--spacing---padding--inline--lg: 16px;
+    --_website--spacing---padding--inline--xl: 24px;
+    --_website--spacing---padding--section--sm: 24px;
+    --_website--spacing---padding--section--md: 32px;
+    --_website--spacing---padding--section--lg: 48px;
+    --_website--spacing---padding--section--xl: 64px;
+    --_website--spacing---padding--section--footer: 64px;
+    --_website--spacing---padding--block--xs: 4px;
+    --_website--spacing---padding--block--sm: 8px;
+    --_website--spacing---padding--block--md: 12px;
+    --_website--spacing---padding--block--lg: 16px;
+    --_website--spacing---padding--block--xl: 24px;
+    --_website--spacing---padding--block--badge: 4px;
+    --_website--spacing---gap--inline--2xl: 24px;
+    --_website--spacing---gap--inline--xs: 8px;
+    --_website--spacing---gap--inline--sm: 12px;
+    --_website--spacing---gap--inline--md: 16px;
+    --_website--spacing---gap--inline--lg: 24px;
+    --_website--spacing---gap--inline--xl: 32px;
+    --_website--spacing---gap--block--xs: 8px;
+    --_website--spacing---gap--block--sm: 12px;
+    --_website--spacing---gap--block--md: 16px;
+    --_website--spacing---gap--block--lg: 24px;
+    --_website--spacing---gap--block--xl: 32px;
+    --_website--spacing---gap--block--footer: 40px;
+    --_website--spacing---gap--block--brand: 20px;
+    --_website--spacing---radius--flow-card: 8px;
+    --_website--spacing---radius--badge: 4px;
+  }
+}
