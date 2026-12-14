@@ -2135,7 +2135,7 @@ textarea.w-input, textarea.w-select {
 
 @font-face {
   font-family: Lato;
-  src: url("/PSA-2.0-gemini/assets/webflow/fonts/6aea14d92d264833f732c425-Lato-SemiboldItalic.woff2") format("woff2");
+  src: url("/PSA-2.0/assets/webflow/fonts/6aea14d92d264833f732c425-Lato-SemiboldItalic.woff2") format("woff2");
   font-weight: 600;
   font-style: italic;
   font-display: swap;
@@ -2143,7 +2143,7 @@ textarea.w-input, textarea.w-select {
 
 @font-face {
   font-family: Lato;
-  src: url("/PSA-2.0-gemini/assets/webflow/fonts/6aea14d9ac4e6154dbf62a3d-Lato-Semibold.woff2") format("woff2");
+  src: url("/PSA-2.0/assets/webflow/fonts/6aea14d9ac4e6154dbf62a3d-Lato-Semibold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -2151,7 +2151,7 @@ textarea.w-input, textarea.w-select {
 
 @font-face {
   font-family: Lato;
-  src: url("/PSA-2.0-gemini/assets/webflow/fonts/6ae431b5dd8b4904bca054e6-Lato-Regular.ttf") format("truetype");
+  src: url("/PSA-2.0/assets/webflow/fonts/6ae431b5dd8b4904bca054e6-Lato-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -2386,7 +2386,7 @@ textarea.w-input, textarea.w-select {
 
 .w-checkbox-input--inputType-custom.w--redirected-checked {
   background-color: #3898ec;
-  background-image: url("/PSA-2.0-gemini/assets/webflow/images/custom-checkbox-checkmark.589d534424.svg");
+  background-image: url("/PSA-2.0/assets/webflow/images/custom-checkbox-checkmark.589d534424.svg");
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
