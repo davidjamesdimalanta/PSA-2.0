@@ -1,0 +1,426 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="rotables-loop-title rotables-loop-desc">
+  <title id="rotables-loop-title">PSA Rotables closed-loop component changeout lifecycle in Pronto Xi</title>
+  <desc id="rotables-loop-desc">Isometric process diagram showing a rotable work order and pick slip issuing replacement engine E00B to haul truck TR001 while removed engine E00A returns on a return pick slip to the repairs warehouse on automatic QA hold, routes through an internal or external refurbishment rework project, passes QA release and transfer to stock, and returns to the spare parts warehouse alongside fleet trucks TR002, TR003, and TR004.</desc>
+
+  <defs>
+    <style>
+      .t-title { font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15.5px; font-weight: 700; fill: #1b2730; }
+      .t-sub { font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 400; fill: #485763; }
+      .t-action { font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #1b2730; }
+      .t-doc { font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 600; fill: #485763; }
+      .t-truck { font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #1b2730; }
+      .t-pill { font-family: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+
+    <!-- Subtle Isometric Background Grid (matches Tekton OS reference) -->
+    <pattern id="iso-grid-bg" width="52" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 26 0 L 52 15 L 26 30 L 0 15 Z" fill="none" stroke="#c7d0d6" stroke-width="0.65" stroke-opacity="0.45"/>
+    </pattern>
+    <radialGradient id="iso-grid-fade" cx="50%" cy="50%" r="52%">
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="iso-grid-mask">
+      <rect width="1200" height="700" fill="url(#iso-grid-fade)"/>
+    </mask>
+
+    <!-- Existing PSA Isometric Mining Haul Truck (recentered at 0,0) -->
+    <g id="iso-truck" transform="translate(-366, -198)">
+      <path d="M338 194.9l0.5-5.1l1.6-5.4l2.6-5.3l3.3-4.8l3.8-4.1l4.2-3l4.1-1.8L362 165l3.3 1.1l9.6 5.5l2.5 2.4l1.6 3.5l0.6 4.5l-0.6 5l-1.6 5.4l-2.5 5.3l-3.3 4.9l-3.9 4l-4.1 3.1l-4.2 1.7l-3.8 0.4l-3.3-1l-9.6-5.6l-2.6-2.3l-1.6-3.6Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M347.6 200.4l0.5-5.1l1.6-5.4l2.6-5.2l3.3-4.9l3.8-4.1l4.2-3l4.1-1.7l3.9-0.4l3.3 1l2.5 2.4l1.6 3.5l0.6 4.5l-0.6 5l-1.6 5.4l-2.5 5.3l-3.3 4.9l-3.9 4l-4.1 3.1l-4.2 1.7l-3.8 0.4l-3.3-1l-2.6-2.4l-1.6-3.5Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M354.6 196.4l0.3-2.9l0.9-3l1.4-3l1.9-2.7l2.2-2.3l2.3-1.7l2.3-0.9l2.2-0.3l1.8 0.6l1.4 1.3l0.9 2l0.3 2.5l-0.3 2.9l-0.9 3l-1.4 2.9l-1.8 2.7l-2.2 2.3l-2.3 1.7l-2.3 1l-2.2 0.2l-1.9-0.6l-1.4-1.3l-0.9-1.9Z" fill="#f8fafc" stroke="#26333d" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M348.6 201l0.6-5.1l1.6-5.3l2.5-5.3l3.3-4.9l3.9-4l4.1-3.1l4.2-1.7l3.8-0.4l3.3 1l9.6 5.6l2.6 2.3l1.6 3.5l0.5 4.5l-0.5 5.1l-1.6 5.4l-2.6 5.3l-3.3 4.8l-3.8 4.1l-4.2 3l-4.1 1.8l-3.9 0.4l-3.3-1.1l-9.6-5.5l-2.5-2.4l-1.6-3.5Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M358.2 206.6l0.6-5.1l1.6-5.4l2.5-5.3l3.3-4.8l3.9-4.1l4.1-3l4.2-1.8l3.8-0.4l3.3 1.1l2.6 2.3l1.6 3.5l0.5 4.5l-0.5 5.1l-1.6 5.4l-2.6 5.3l-3.3 4.8l-3.8 4.1l-4.2 3l-4.1 1.8l-3.9 0.4l-3.3-1.1l-2.5-2.3l-1.6-3.6Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M365.3 202.5l0.3-2.8l0.9-3l1.4-3l1.9-2.7l2.1-2.3l2.3-1.7l2.3-1l2.2-0.2l1.9 0.6l1.4 1.3l0.9 2l0.3 2.5l-0.3 2.8l-0.9 3l-1.4 3l-1.9 2.7l-2.2 2.3l-2.3 1.7l-2.3 1l-2.1 0.2l-1.9-0.6l-1.4-1.3l-0.9-2Z" fill="#f8fafc" stroke="#26333d" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M282 230.3l0.5-5.1l1.6-5.4l2.6-5.3l3.3-4.8l3.9-4.1l4.1-3l4.1-1.8l3.9-0.4l3.3 1.1l9.6 5.5l2.5 2.4l1.6 3.5l0.6 4.5l-0.6 5l-1.6 5.4l-2.5 5.3l-3.3 4.9l-3.9 4l-4.1 3.1l-4.1 1.7l-3.9 0.4l-3.3-1l-9.6-5.6l-2.6-2.3l-1.6-3.6Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M291.6 235.8l0.5-5.1l1.6-5.4l2.6-5.2l3.3-4.9l3.9-4.1l4.1-3l4.1-1.7l3.9-0.4l3.3 1l2.6 2.4l1.5 3.5l0.6 4.5l-0.6 5l-1.5 5.4l-2.6 5.3l-3.3 4.9l-3.9 4l-4.1 3.1l-4.1 1.7l-3.9 0.4l-3.3-1l-2.6-2.4l-1.6-3.5Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M298.6 231.8l0.3-2.9l0.9-3l1.5-3l1.8-2.7l2.2-2.3l2.3-1.7l2.3-0.9l2.2-0.3l1.8 0.6l1.4 1.3l0.9 2l0.3 2.5l-0.3 2.9l-0.9 3l-1.4 2.9l-1.8 2.8l-2.2 2.2l-2.3 1.7l-2.3 1l-2.2 0.2l-1.8-0.5l-1.5-1.4l-0.9-1.9Z" fill="#f8fafc" stroke="#26333d" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M433.4 213l-98.6 57V257.7l98.6-57Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M334.8 270l-48-27.7V230l48 27.7Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M385.4 173l48 27.7l-98.6 57l-48-27.7Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M358.8 243.8l-26.7 15.4V237.7l26.7-15.4Z" fill="#384854" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M332.1 259.2l-48-27.7V210l48 27.7Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M310.8 194.6l48 27.7l-26.7 15.4l-48-27.7Z" fill="#526472" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M286.8 230l42.7 24.6V239.2l-42.7-24.6Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M289.5 225.4l37.3 21.5" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M393.4 119.2L305.5 170l13.3 32.3l82.6-66.2Z" fill="#91a5b4" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M401.4 136.1L460.1 170l-93.3 60l-48-27.7Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M401.4 136.1L460.1 170v3l-58.7-33.8Z" fill="#91a5b4" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M364.1 231.5l-24 13.8V217.7l24-13.9Z" fill="#edf1f4" stroke="#5a6b78" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M340.1 245.4l-18.6-10.8V206.9l18.6 10.8Z" fill="#ccd7df" stroke="#5a6b78" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M345.4 193l18.7 10.8l-24 13.9l-18.6-10.8Z" fill="#f8fafc" stroke="#5a6b78" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M324.1 226.9l13.4 7.7V219.2l-13.4-7.7Z" fill="#35536b" stroke="#1b2730" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M361.4 223.8l-18.6 10.8V219.2l18.6-10.8Z" fill="#35536b" stroke="#1b2730" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M342.8 213l-29.3 17v-3.1L342.8 210Z" fill="#ccd7df" stroke="#5a6b78" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M313.5 230l-34.7-20v-3.1l34.7 20Z" fill="#ccd7df" stroke="#5a6b78" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M308.1 190l34.7 20l-29.3 16.9l-34.7-20Z" fill="#f8fafc" stroke="#5a6b78" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M305.5 170l69.3 40V197.7l-69.3-40.1Z" fill="#c94000" stroke="#7a2200" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M305.5 170l69.3 40l-8 20l-48-27.7Z" fill="#c94000" stroke="#7a2200" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M393.4 119.2l2.7 1.5l-88 50.8l-2.6-1.5Z" fill="#ffa440" stroke="#7a2200" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M460.1 169.9L366.8 230l8-20l87.9-50.8Z" fill="#f86400" stroke="#7a2200" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M462.7 159.2L374.8 210l-2.7-1.6l88-50.8Z" fill="#ffa440" stroke="#7a2200" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M438.8 176.1l-8 10.8" stroke="#7a2200" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M401.4 197.7l-8 10.7" stroke="#7a2200" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M302.8 156.1l74.6 43.1l-31.9 18.5l-74.7-43.1Z" fill="#ffa440" stroke="#7a2200" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M270.8 174.6l74.7 43.1v3l-74.7-43.1Z" fill="#c94000" stroke="#7a2200" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M391.3 225.7l0.5-5.1l1.6-5.4l2.6-5.3l3.3-4.8l3.8-4.1l4.2-3l4.1-1.8l3.9-0.4l3.3 1l9.6 5.6l2.5 2.3l1.6 3.6l0.6 4.4l-0.6 5.1l-1.6 5.4l-2.5 5.3l-3.3 4.9l-3.9 4l-4.1 3l-4.2 1.8l-3.8 0.4l-3.3-1L396 236l-2.6-2.3l-1.6-3.6Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M400.9 231.2l0.5-5.1l1.6-5.4l2.6-5.3l3.3-4.8l3.8-4.1l4.2-3l4.1-1.8l3.9-0.3l3.3 1l2.5 2.3l1.6 3.6l0.6 4.4l-0.6 5.1l-1.6 5.4l-2.5 5.3l-3.3 4.9l-3.9 4l-4.1 3l-4.2 1.8l-3.8 0.4l-3.3-1l-2.6-2.4l-1.6-3.5Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M407.9 227.1l0.3-2.8l0.9-3l1.4-3l1.9-2.7l2.2-2.3l2.3-1.7l2.3-1l2.2-0.2l1.8 0.6l1.4 1.3l0.9 2l0.3 2.5l-0.3 2.9l-0.9 3l-1.4 2.9l-1.8 2.7l-2.2 2.3l-2.3 1.7l-2.3 1l-2.2 0.2l-1.9-0.6l-1.4-1.3l-0.9-2Z" fill="#f8fafc" stroke="#26333d" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M402 231.8l0.5-5.1l1.6-5.4l2.5-5.2l3.4-4.9l3.8-4.1l4.2-3l4.1-1.7L426 202l3.3 1l9.6 5.5l2.5 2.4l1.6 3.5l0.5 4.5L443 224l-1.6 5.4l-2.5 5.3l-3.3 4.8l-3.9 4.1l-4.1 3l-4.2 1.8l-3.8 0.3l-3.4-1l-9.6-5.5l-2.5-2.4l-1.6-3.5Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M411.6 237.4l0.5-5.1l1.6-5.4l2.5-5.3l3.4-4.9l3.8-4l4.2-3l4.1-1.8l3.9-0.4l3.3 1l2.5 2.4l1.6 3.5l0.6 4.5L443 224l-1.6 5.4l-2.5 5.3l-3.3 4.8l-3.9 4.1l-4.1 3l-4.2 1.8l-3.8 0.3l-3.4-1l-2.5-2.3l-1.6-3.6Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M418.6 233.3l0.3-2.9l0.9-3l1.4-2.9l1.9-2.8l2.1-2.2l2.4-1.7l2.3-1l2.1-0.2l1.9 0.6l1.4 1.3l0.9 2l0.3 2.5l-0.3 2.8l-0.9 3l-1.4 3l-1.9 2.7l-2.1 2.3l-2.3 1.7l-2.4 1l-2.1 0.2l-1.9-0.6l-1.4-1.3l-0.9-2Z" fill="#f8fafc" stroke="#26333d" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M340.7 264.1l0.5-5.1l1.6-5.3l2.5-5.3l3.4-4.9l3.8-4l4.1-3.1l4.2-1.7l3.8-0.4l3.4 1l9.5 5.6l2.6 2.3l1.6 3.5l0.5 4.5l-0.5 5.1l-1.6 5.4l-2.6 5.3l-3.3 4.8l-3.8 4.1l-4.2 3l-4.1 1.8l-3.9 0.4l-3.3-1.1l-9.6-5.5l-2.5-2.4l-1.6-3.5Z" fill="#1b2730" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M350.3 269.7l0.5-5.1l1.6-5.4l2.5-5.3l3.4-4.8l3.8-4.1l4.1-3l4.2-1.8l3.8-0.4l3.4 1.1l2.5 2.3l1.6 3.5l0.5 4.5l-0.5 5.1l-1.6 5.4l-2.5 5.3l-3.4 4.8l-3.8 4.1l-4.2 3l-4.1 1.8l-3.8 0.4l-3.4-1.1l-2.5-2.3l-1.6-3.6Z" fill="#26333d" stroke="#141e26" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M357.3 265.6l0.3-2.8l0.9-3l1.4-3l1.9-2.7l2.1-2.3l2.3-1.7l2.3-1l2.2-0.2l1.9 0.6l1.4 1.3l0.9 2l0.3 2.5l-0.3 2.8l-0.9 3l-1.4 3l-1.9 2.7l-2.2 2.3l-2.3 1.7l-2.3 1l-2.1 0.2l-1.9-0.6l-1.4-1.3l-0.9-2Z" fill="#f8fafc" stroke="#26333d" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M334.8 270l-5.3 3.1v-6.2l5.3-3.1Z" fill="#c4d2dc" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M329.5 273.1l-53.4-30.8v-6.2l53.4 30.8Z" fill="#91a5b4" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M281.5 233.1l53.3 30.7l-5.3 3.1l-53.4-30.8Z" fill="#e6edf2" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M278.8 243.8V216.1l29.3-16.9" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M324.1 276.1V245.4" stroke="#465764" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M316.1 271.5V240.7" stroke="#465764" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M316.1 268.5l8 4.6" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M316.1 259.2l8 4.6" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M316.1 250l8 4.6" stroke="#465764" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M278.8 237.7l10.7 6.1" stroke="#f86400" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Existing PSA Isometric Rotable Component (Blue serviceable, recentered at 0,0) -->
+    <g id="iso-rotable-blue" transform="translate(-246, -276)">
+      <path d="M213.5 281l-1.7-1.5l-1.4-2.1l-0.8-2.6l-0.2-3l0.2-3.4l0.8-3.5l1.4-3.6l1.7-3.5l2.2-3.3l2.4-3l2.7-2.4l2.8-2l2.8-1.2l2.6-0.6h2.5l2.1 0.9l-10.9-6.4l-2.1-0.8l-2.5-0.1l-2.7 0.6l-2.8 1.3l-2.7 1.9l-2.7 2.5l-2.4 3l-2.2 3.2l-1.8 3.6l-1.3 3.6l-0.8 3.5l-0.3 3.4l0.3 3l0.8 2.6l1.3 2.1l1.8 1.5Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M209.4 271.8l0.2-3.4l0.8-3.5l1.4-3.6l1.7-3.5l2.2-3.3l2.4-3l2.7-2.4l2.8-2l2.8-1.2l2.6-0.7l2.5 0.1l2.1 0.8l1.8 1.5l1.3 2.1l0.8 2.6l0.3 3l-0.3 3.4l-0.8 3.6l-1.3 3.6l-1.8 3.5l-2.1 3.3l-2.5 2.9l-2.6 2.5l-2.8 1.9l-2.8 1.3l-2.7 0.6l-2.4-0.1l-2.2-0.8l-1.7-1.5l-1.4-2.1l-0.8-2.6Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M205 297l39.4 22.8V284.4L205 261.7Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M281.6 298.3l-37.2 21.5V284.4l37.2-21.5Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M242.2 240.2l39.4 22.7l-37.2 21.5L205 261.7Z" fill="#f8fafc" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M207.2 297l5.4 3.2V274.9l-5.4-3.1Z" fill="#e0e7ec" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M215.9 298.3l-3.3 1.9V274.9l3.3-1.9Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M210.5 269.9l5.4 3.1l-3.3 1.9l-5.4-3.1Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M218.1 303.3l5.5 3.2V281.2l-5.5-3.1Z" fill="#e0e7ec" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M226.9 304.6l-3.3 1.9V281.2l3.3-1.8Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M221.4 276.2l5.5 3.2l-3.3 1.8l-5.5-3.1Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M229.1 309.7l5.4 3.1V287.6l-5.4-3.2Z" fill="#e0e7ec" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M237.8 310.9l-3.3 1.9V287.6l3.3-1.9Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M232.3 282.5l5.5 3.2l-3.3 1.9l-5.4-3.2Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M230.2 252.2l30.6 17.7V259.8l-30.6-17.7Z" fill="#303d47" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M272.8 262.9l-12 7V259.8l12-7Z" fill="#1b2730" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M242.2 235.1l30.6 17.7l-12 7l-30.6-17.7Z" fill="#485763" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M213.7 261.7l30.7 17.7V269.2l-30.7-17.6Z" fill="#303d47" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M256.4 272.4l-12 6.9V269.2l12-6.9Z" fill="#1b2730" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M225.8 244.6l30.6 17.7l-12 6.9l-30.7-17.6Z" fill="#485763" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M224.7 250.3l21.9 12.6v-6.3L224.7 244Z" fill="#0094f8" stroke="#003e8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M261.9 254.1l-15.3 8.8v-6.3l15.3-8.8Z" fill="#0054b8" stroke="#003e8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M240 235.1l21.9 12.7l-15.3 8.8L224.7 244Z" fill="#40d4ff" stroke="#003e8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M261.7 310l-1.8-1.4l-1.3-2.1l-0.8-2.6l-0.3-3.1l0.3-3.3l0.8-3.6l1.3-3.6l1.8-3.5l2.1-3.3l2.5-2.9l2.6-2.5l2.8-1.9l2.8-1.3l2.7-0.6l2.4 0.1l2.2 0.8l-8.8-5.1l-2.1-0.8l-2.5-0.1l-2.7 0.7l-2.7 1.2l-2.8 2l-2.7 2.4l-2.4 3l-2.2 3.3l-1.8 3.5l-1.3 3.6l-0.8 3.5l-0.3 3.4l0.3 3l0.8 2.6l1.3 2.1l1.8 1.5Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M257.5 300.8l0.3-3.3l0.8-3.6l1.3-3.6l1.8-3.5l2.1-3.3l2.5-2.9l2.6-2.5l2.8-1.9l2.8-1.3l2.7-0.6l2.4 0.1l2.2 0.8l1.7 1.5l1.4 2l0.8 2.6l0.2 3.1l-0.2 3.4l-0.8 3.5l-1.4 3.6l-1.7 3.5l-2.2 3.3l-2.4 2.9l-2.7 2.5l-2.8 1.9l-2.8 1.3l-2.6 0.6l-2.5-0.1l-2.1-0.8l-1.8-1.4l-1.3-2.1l-0.8-2.6Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M270.2 307.8l-1.2-1l-0.9-1.4l-0.6-1.8l-0.2-2.1l0.2-2.4l0.6-2.4l0.9-2.5l1.2-2.5l1.5-2.2l1.7-2.1l1.9-1.7l1.9-1.3l1.9-0.9l1.9-0.4l1.7 0.1l1.5 0.5l-5.5-3.1l-1.5-0.6l-1.7-0.1l-1.9 0.4l-1.9 0.9l-1.9 1.4l-1.8 1.7l-1.7 2l-1.5 2.3l-1.3 2.4l-0.9 2.5l-0.5 2.5l-0.2 2.3l0.2 2.1l0.5 1.8l0.9 1.5l1.3 1Z" fill="#0094f8" stroke="#003e8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M267.3 301.5l0.2-2.4l0.6-2.4l0.9-2.5l1.2-2.4l1.5-2.3l1.7-2.1l1.9-1.7l1.9-1.3l1.9-0.9l1.9-0.4l1.7 0.1l1.5 0.5l1.2 1l0.9 1.5l0.5 1.8l0.2 2.1l-0.2 2.3l-0.5 2.5l-0.9 2.4l-1.2 2.5l-1.5 2.3l-1.7 2l-1.9 1.7l-1.9 1.3l-1.9 0.9l-1.9 0.4h-1.7l-1.5-0.6l-1.2-1l-0.9-1.4l-0.6-1.8Z" fill="#0054b8" stroke="#003e8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M281.7 308.2l-1.3-1.5l-0.5-2.4l0.5-2.9l1.3-3.1l1.9-2.6l2.3-1.8l2.3-0.8l2 0.3l-8.8-5l-1.9-0.4l-2.3 0.8l-2.3 1.9l-2 2.6l-1.3 3l-0.4 2.9l0.4 2.4l0.6 0.9l0.7 0.6Z" fill="#303d47" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M279.9 304.3l0.5-2.9l1.3-3l1.9-2.7l1.2-1l2.3-1.4l1.1-0.2l2 0.4l0.7 0.6l0.9 2v2.7l-0.3 1.5l-1.3 3l-2 2.6l-2.3 1.9l-2.3 0.8l-1.9-0.4l-1.3-1.5l-0.4-1.1Z" fill="#1b2730" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Existing PSA Isometric Rotable Component (Orange removed/repair, recentered at 0,0) -->
+    <g id="iso-rotable-orange" transform="translate(-143, -322)">
+      <path d="M125.6 323.4l-0.9-0.7l-0.7-1l-0.5-2.9l0.5-3.4l1.6-3.6l2.3-3.1l2.7-2.2l2.7-0.9h1.3l1 0.4l-5.4-3.2l-1.1-0.3l-1.2-0.1l-2.8 0.9l-2.7 2.2l-2.3 3.2l-1.5 3.5l-0.6 3.5l0.6 2.8l0.6 1l0.9 0.8Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M123.5 318.8l0.5-3.4l1.6-3.6l2.3-3.1l1.3-1.2l2.8-1.6l1.3-0.3h1.2l1.1 0.4l0.9 0.8l0.7 1l0.5 2.8l-0.5 3.5l-1.6 3.5l-2.3 3.1l-2.7 2.2l-2.7 1l-1.2-0.1l-1.1-0.4l-0.9-0.7l-0.7-1l-0.4-1.3Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M121.9 329.9l21.8 12.6V326.1l-21.8-12.6Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M161.2 332.4l-17.5 10.1V326.1L161.2 316Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M139.4 303.3L161.2 316l-17.5 10.1l-21.8-12.7Z" fill="#f8fafc" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M128.4 313.5l15.3 8.8v-5.1l-15.3-8.8Z" fill="#303d47" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M154.7 316l-11 6.3v-5.1l11-6.3Z" fill="#1b2730" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M139.3 302.1l15.4 8.8l-11 6.3l-15.3-8.8Z" fill="#485763" stroke="#1b2730" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M133.9 309l8.7 5.1v-4.4l-8.7-5.1Z" fill="#f86400" stroke="#8c2800" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M149.2 310.3l-6.6 3.8v-4.4l6.6-3.8Z" fill="#b82400" stroke="#8c2800" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M140.5 300.8l8.7 5.1l-6.6 3.8l-8.7-5.1Z" fill="#ffa440" stroke="#8c2800" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M153.3 339.2l-0.8-0.7l-0.6-1l-0.5-2.6l0.5-3.2l1.4-3.2l2.1-2.9l2.5-2l2.6-0.9h1.1l1 0.4l-5.5-3.2l-1-0.3l-1.1-0.1l-2.5 0.9l-2.5 2l-2.2 2.9l-1.4 3.3l-0.5 3.2l0.5 2.6l0.6 0.9l0.8 0.7Z" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M151.4 334.9l0.5-3.2l0.6-1.6l1.8-3.2l2.4-2.5l2.5-1.4l1.3-0.3h1.1l1 0.4l0.8 0.7l0.6 0.9l0.5 2.6l-0.5 3.2l-1.4 3.3l-2.1 2.9l-1.3 1.1l-2.5 1.5l-2.4 0.2l-1-0.3l-0.8-0.7l-0.6-1l-0.4-1.2Z" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M159.2 339l-0.9-1.1l-0.3-1.7l0.3-2.1l0.9-2.2l1.5-1.9l1.6-1.4L164 328l1.4 0.3l-4.4-2.5l-1.4-0.3l-1.6 0.6l-1.7 1.3l-1.4 1.9l-1 2.2l-0.3 2.2l0.3 1.7l1 1.1Z" fill="#f86400" stroke="#8c2800" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M157.9 336.2l0.8-3.2l1.9-3l1.7-1.4L164 328h0.8l1.2 0.8l0.6 1.4v2l-1.2 3.3l-1.4 1.9l-1.7 1.3l-0.8 0.4l-1.6 0.2l-1.2-0.7l-0.7-1.5Z" fill="#b82400" stroke="#8c2800" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Isometric Document (30-degree projection, light paper + accent header) -->
+    <g id="iso-doc-blue">
+      <polygon points="0,12 22,0 44,12 22,24" fill="#1b2730" fill-opacity="0.08" transform="translate(0,5)"/>
+      <polygon points="0,12 22,0 44,12 22,24" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linejoin="round" transform="translate(0,2.5)"/>
+      <polygon points="0,12 22,0 44,12 22,24" fill="#ffffff" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="10,6.5 22,0 34,6.5 22,13" fill="#0094f8" fill-opacity="0.2"/>
+      <line x1="12" y1="12" x2="24" y2="5.5" stroke="#004C83" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="16" y1="15.5" x2="30" y2="8" stroke="#84929d" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="20" y1="18.5" x2="33" y2="11.5" stroke="#84929d" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <g id="iso-doc-orange">
+      <polygon points="0,12 22,0 44,12 22,24" fill="#1b2730" fill-opacity="0.08" transform="translate(0,5)"/>
+      <polygon points="0,12 22,0 44,12 22,24" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linejoin="round" transform="translate(0,2.5)"/>
+      <polygon points="0,12 22,0 44,12 22,24" fill="#ffffff" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="10,6.5 22,0 34,6.5 22,13" fill="#f86400" fill-opacity="0.22"/>
+      <line x1="12" y1="12" x2="24" y2="5.5" stroke="#BD4A00" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="16" y1="15.5" x2="30" y2="8" stroke="#84929d" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="20" y1="18.5" x2="33" y2="11.5" stroke="#84929d" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <g id="iso-doc-teal">
+      <polygon points="0,12 22,0 44,12 22,24" fill="#1b2730" fill-opacity="0.08" transform="translate(0,5)"/>
+      <polygon points="0,12 22,0 44,12 22,24" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linejoin="round" transform="translate(0,2.5)"/>
+      <polygon points="0,12 22,0 44,12 22,24" fill="#ffffff" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="10,6.5 22,0 34,6.5 22,13" fill="#00a291" fill-opacity="0.22"/>
+      <line x1="12" y1="12" x2="24" y2="5.5" stroke="#00534A" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="16" y1="15.5" x2="30" y2="8" stroke="#84929d" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="20" y1="18.5" x2="33" y2="11.5" stroke="#84929d" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Isometric Available Stock Warehouse (open shelving + teal gabled roof) -->
+    <g id="iso-warehouse">
+      <polygon points="0,58 58,25 116,58 58,91" fill="#1b2730" fill-opacity="0.07"/>
+      <polygon points="10,56 58,29 106,56 58,83" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <!-- Back/side walls -->
+      <polygon points="14,54 14,24 58,-1 58,29" fill="#f8fafc" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="58,-1 102,24 102,54 58,29" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <!-- Open bay interior + shelves -->
+      <polygon points="14,54 58,79 58,49 14,24" fill="#e0e7ec" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="22,55 50,71 50,48 22,32" fill="#303d47" stroke="#1b2730" stroke-width="0.9" stroke-linejoin="round"/>
+      <!-- Shelf bars inside bay -->
+      <line x1="23" y1="45" x2="49" y2="60" stroke="#84929d" stroke-width="1.4"/>
+      <polygon points="27,45 35,40 43,45 35,50" fill="#0094f8" stroke="#003e8a" stroke-width="0.7"/>
+      <polygon points="35,56 43,51 49,55 41,60" fill="#40d4ff" stroke="#003e8a" stroke-width="0.7"/>
+      <!-- Right wall -->
+      <polygon points="58,79 102,54 102,24 58,49" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <!-- Gabled roof (Teal) -->
+      <polygon points="8,24 58,-14 108,14 58,52" fill="#00a291" stroke="#00534A" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="58,-14 108,14 108,22 58,52" fill="#00534A" stroke="#00302a" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="8,24 58,52 58,58 8,30" fill="#00796d" stroke="#00534A" stroke-width="0.9" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Isometric Repairs Warehouse (covered receiving bay + orange roof, proper painter's order) -->
+    <g id="iso-repairs-bay">
+      <polygon points="0,56 54,26 108,56 54,86" fill="#1b2730" fill-opacity="0.07"/>
+      <polygon points="10,54 54,30 98,54 54,78" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <!-- Back pillar (behind bench) -->
+      <line x1="54" y1="32" x2="54" y2="10" stroke="#63727e" stroke-width="2" stroke-linecap="round"/>
+      <!-- Side pillars -->
+      <line x1="20" y1="54" x2="20" y2="24" stroke="#485763" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="88" y1="54" x2="88" y2="24" stroke="#485763" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Inspection bench inside -->
+      <polygon points="38,52 54,43 70,52 54,61" fill="#ccd7df" stroke="#485763" stroke-width="0.9" stroke-linejoin="round"/>
+      <polygon points="38,52 54,61 54,66 38,57" fill="#91a5b4" stroke="#485763" stroke-width="0.9" stroke-linejoin="round"/>
+      <polygon points="54,61 70,52 70,57 54,66" fill="#63727e" stroke="#485763" stroke-width="0.9" stroke-linejoin="round"/>
+      <!-- Front pillar (in front of bench) -->
+      <line x1="54" y1="74" x2="54" y2="46" stroke="#485763" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Canopy roof (Mining Orange, topmost layer) -->
+      <polygon points="8,22 54,-6 100,20 54,48" fill="#ffa18a" stroke="#BD4A00" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="8,22 54,48 54,53 8,27" fill="#f86400" stroke="#853200" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="54,48 100,20 100,25 54,53" fill="#BD4A00" stroke="#853200" stroke-width="1" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Isometric Internal Workshop (on-site maintenance shed + indigo roof + open roller door) -->
+    <g id="iso-internal-workshop">
+      <polygon points="0,54 52,25 104,54 52,83" fill="#1b2730" fill-opacity="0.07"/>
+      <polygon points="10,52 10,22 52,-1 52,29" fill="#f8fafc" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="10,52 52,75 52,45 10,22" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="52,75 94,52 94,22 52,45" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <!-- Wide workshop roller door -->
+      <polygon points="18,56 44,70 44,46 18,32" fill="#303d47" stroke="#1b2730" stroke-width="0.9" stroke-linejoin="round"/>
+      <line x1="19" y1="39" x2="43" y2="52" stroke="#63727e" stroke-width="0.9"/>
+      <line x1="19" y1="45" x2="43" y2="58" stroke="#63727e" stroke-width="0.9"/>
+      <!-- Side windows -->
+      <polygon points="62,53 72,47.5 72,39.5 62,45" fill="#87b9ff" stroke="#004C83" stroke-width="0.8"/>
+      <polygon points="77,44.5 87,39 87,31 77,36.5" fill="#87b9ff" stroke="#004C83" stroke-width="0.8"/>
+      <!-- Gabled roof (Indigo) -->
+      <polygon points="5,22 52,-12 99,14 52,48" fill="#5458ff" stroke="#000b9c" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="52,-12 99,14 99,20 52,48" fill="#0018f8" stroke="#000b9c" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="5,22 52,48 52,53 5,27" fill="#000b9c" stroke="#00024b" stroke-width="0.9" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Isometric External Vendor Workshop (specialist facility + delivery van) -->
+    <g id="iso-external-vendor">
+      <polygon points="0,54 54,24 108,54 54,84" fill="#1b2730" fill-opacity="0.07"/>
+      <!-- Vendor building (back right) -->
+      <polygon points="28,44 68,66 68,36 28,14" fill="#edf1f4" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="68,66 102,47 102,17 68,36" fill="#ccd7df" stroke="#63727e" stroke-width="1" stroke-linejoin="round"/>
+      <!-- Loading bay -->
+      <polygon points="36,48 56,59 56,41 36,30" fill="#303d47" stroke="#1b2730" stroke-width="0.9"/>
+      <!-- Flat industrial roof with teal trim -->
+      <polygon points="25,13 62,-7 105,16 68,36" fill="#00a291" stroke="#00534A" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="25,13 68,36 68,40 25,17" fill="#00534A" stroke="#00302a" stroke-width="0.9"/>
+      <polygon points="68,36 105,16 105,20 68,40" fill="#00302a" stroke="#001411" stroke-width="0.9"/>
+      <!-- Isometric delivery truck docked out front -->
+      <g transform="translate(8, 38)">
+        <polygon points="0,19 20,8 36,17 16,28" fill="#f8fafc" stroke="#485763" stroke-width="0.9" stroke-linejoin="round"/>
+        <polygon points="0,19 16,28 16,38 0,29" fill="#e0e7ec" stroke="#485763" stroke-width="0.9" stroke-linejoin="round"/>
+        <polygon points="16,28 36,17 36,27 16,38" fill="#ccd7df" stroke="#485763" stroke-width="0.9" stroke-linejoin="round"/>
+        <!-- Cab -->
+        <polygon points="16,28 24,32.5 24,39 16,34.5" fill="#0094f8" stroke="#004C83" stroke-width="0.8"/>
+        <polygon points="24,32.5 32,28 32,34.5 24,39" fill="#0054b8" stroke="#004C83" stroke-width="0.8"/>
+        <polygon points="16,28 24,23.5 32,28 24,32.5" fill="#87b9ff" stroke="#004C83" stroke-width="0.8"/>
+        <!-- Wheels -->
+        <circle cx="8" cy="34" r="3" fill="#1b2730"/>
+        <circle cx="22" cy="39" r="3" fill="#1b2730"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Borderless Open Canvas with Subtle Faded Isometric Grid -->
+  <rect width="1200" height="700" fill="url(#iso-grid-bg)" mask="url(#iso-grid-mask)"/>
+
+  <!-- =====================================================================
+       CLOSED-LOOP FLOW RAILS (Color-coded by stage, crisp arrowheads)
+       ===================================================================== -->
+  <!-- Top Issue Rail: Spare parts warehouse -> Fleet in service -->
+  <path d="M 164 156 V 68 H 904 V 104" fill="none" stroke="#004C83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 897 96 L 904 106 L 911 96" fill="none" stroke="#004C83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Return Rail: Fleet in service -> Repairs warehouse -->
+  <path d="M 964 380 V 494" fill="none" stroke="#BD4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 957 486 L 964 496 L 971 486" fill="none" stroke="#BD4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Split from Repairs warehouse -> Internal refurbishment (upper) & External refurbishment (lower) -->
+  <path d="M 888 566 H 828" fill="none" stroke="#BD4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 828 566 V 486 H 774" fill="none" stroke="#0018F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 782 479 L 772 486 L 782 493" fill="none" stroke="#0018F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M 828 566 V 620 H 774" fill="none" stroke="#00534A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 782 613 L 772 620 L 782 627" fill="none" stroke="#00534A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Converge from Internal & External -> Rising QA Rail -> Spare parts warehouse -->
+  <path d="M 404 486 H 354 V 554" fill="none" stroke="#0018F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 404 620 H 354 V 554" fill="none" stroke="#00534A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 354 554 H 164 V 324" fill="none" stroke="#00534A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 157 332 L 164 322 L 171 332" fill="none" stroke="#00534A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- =====================================================================
+       TOP RAIL: ROTABLE WORK ORDER + PICK SLIP + BLUE ROTABLE
+       ===================================================================== -->
+  <g transform="translate(336, 30)">
+    <rect x="0" y="0" width="304" height="76" rx="8" fill="#FFFFFF" stroke="#004C83" stroke-width="1.5"/>
+    <use href="#iso-doc-blue" x="14" y="22"/>
+    <g transform="translate(94, 38) scale(0.46)">
+      <use href="#iso-rotable-blue"/>
+    </g>
+    <text x="132" y="24" class="t-action">Rotable work order</text>
+    <text x="132" y="40" class="t-doc">Pick slip</text>
+    <rect x="132" y="47" width="148" height="21" rx="4" fill="#EBF3FA" stroke="#004C83" stroke-width="1"/>
+    <text x="206" y="61" text-anchor="middle" class="t-pill" fill="#004C83">Issue E00B → TR001</text>
+  </g>
+
+  <!-- =====================================================================
+       TOP-LEFT: SPARE PARTS WAREHOUSE (ISOMETRIC WAREHOUSE)
+       ===================================================================== -->
+  <g transform="translate(106, 168)">
+    <use href="#iso-warehouse"/>
+  </g>
+  <text x="164" y="272" text-anchor="middle" class="t-title">Spare parts warehouse</text>
+  <text x="164" y="290" text-anchor="middle" class="t-sub">Available for issue</text>
+  <rect x="136" y="298" width="56" height="20" rx="4" fill="#E8F5F3" stroke="#00534A" stroke-width="1"/>
+  <text x="164" y="312" text-anchor="middle" class="t-pill" fill="#00534A">E00A</text>
+
+  <!-- =====================================================================
+       TOP-RIGHT: FLEET IN SERVICE (4 ISOMETRIC HAUL TRUCKS, LABELED UNDER EACH)
+       ===================================================================== -->
+  <rect x="656" y="114" width="500" height="266" rx="10" fill="#F8FAFC" stroke="#C7D0D6" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="676" y="138" class="t-title">Fleet in service</text>
+
+  <!-- Truck 1: TR001 (explicit Installed E00B and Removed E00A) -->
+  <g transform="translate(784, 174) scale(0.39)">
+    <use href="#iso-truck"/>
+  </g>
+  <text x="784" y="220" text-anchor="middle" class="t-truck">TR001</text>
+  <rect x="684" y="227" width="96" height="20" rx="4" fill="#004C83"/>
+  <text x="732" y="241" text-anchor="middle" class="t-pill" fill="#FFFFFF">Installed E00B</text>
+  <rect x="786" y="227" width="98" height="20" rx="4" fill="#FFF1E8" stroke="#BD4A00" stroke-width="1"/>
+  <text x="835" y="241" text-anchor="middle" class="t-pill" fill="#BD4A00">Removed E00A</text>
+
+  <!-- Truck 2: TR002 / E00C -->
+  <g transform="translate(1030, 174) scale(0.39)">
+    <use href="#iso-truck"/>
+  </g>
+  <text x="1002" y="224" text-anchor="middle" class="t-truck">TR002</text>
+  <rect x="1030" y="210" width="46" height="20" rx="4" fill="#FFFFFF" stroke="#B5B6BA" stroke-width="1"/>
+  <text x="1053" y="224" text-anchor="middle" class="t-pill" fill="#48494D">E00C</text>
+
+  <!-- Truck 3: TR003 / E00D -->
+  <g transform="translate(784, 304) scale(0.39)">
+    <use href="#iso-truck"/>
+  </g>
+  <text x="756" y="354" text-anchor="middle" class="t-truck">TR003</text>
+  <rect x="784" y="340" width="46" height="20" rx="4" fill="#FFFFFF" stroke="#B5B6BA" stroke-width="1"/>
+  <text x="807" y="354" text-anchor="middle" class="t-pill" fill="#48494D">E00D</text>
+
+  <!-- Truck 4: TR004 / E00E -->
+  <g transform="translate(1030, 304) scale(0.39)">
+    <use href="#iso-truck"/>
+  </g>
+  <text x="1002" y="354" text-anchor="middle" class="t-truck">TR004</text>
+  <rect x="1030" y="340" width="46" height="20" rx="4" fill="#FFFFFF" stroke="#B5B6BA" stroke-width="1"/>
+  <text x="1053" y="354" text-anchor="middle" class="t-pill" fill="#48494D">E00E</text>
+
+  <!-- =====================================================================
+       RIGHT RAIL: COMPONENT CHANGEOUT + RETURN PICK SLIP + ORANGE ROTABLE
+       ===================================================================== -->
+  <g transform="translate(812, 396)">
+    <rect x="0" y="0" width="304" height="76" rx="8" fill="#FFFFFF" stroke="#BD4A00" stroke-width="1.5"/>
+    <use href="#iso-doc-orange" x="14" y="22"/>
+    <g transform="translate(86, 38) scale(0.85)">
+      <use href="#iso-rotable-orange"/>
+    </g>
+    <text x="122" y="24" class="t-action">Component changeout</text>
+    <text x="122" y="40" class="t-doc">Return pick slip</text>
+    <rect x="122" y="47" width="160" height="21" rx="4" fill="#FFF1E8" stroke="#BD4A00" stroke-width="1"/>
+    <text x="202" y="61" text-anchor="middle" class="t-pill" fill="#BD4A00">Return E00A ← TR001</text>
+  </g>
+
+  <!-- =====================================================================
+       BOTTOM-RIGHT: REPAIRS WAREHOUSE (ISOMETRIC RECEIVING BAY)
+       ===================================================================== -->
+  <g transform="translate(910, 508)">
+    <use href="#iso-repairs-bay"/>
+  </g>
+  <text x="964" y="612" text-anchor="middle" class="t-title">Repairs warehouse</text>
+  <text x="964" y="630" text-anchor="middle" class="t-sub">Auto QA hold, assess or scrap</text>
+  <rect x="936" y="638" width="56" height="20" rx="4" fill="#FFF1E8" stroke="#BD4A00" stroke-width="1"/>
+  <text x="964" y="652" text-anchor="middle" class="t-pill" fill="#BD4A00">E00A</text>
+
+  <!-- =====================================================================
+       BOTTOM-CENTER UPPER: INTERNAL REFURBISHMENT (ISOMETRIC SHED + ROTABLE)
+       ===================================================================== -->
+  <g transform="translate(414, 434)">
+    <g transform="translate(0, 12)">
+      <use href="#iso-internal-workshop"/>
+    </g>
+    <g transform="translate(124, 62) scale(0.75)">
+      <use href="#iso-rotable-orange"/>
+    </g>
+    <text x="160" y="42" class="t-title">Internal refurbishment</text>
+    <text x="160" y="60" class="t-sub">Rework project, parts and labor</text>
+    <rect x="160" y="70" width="56" height="20" rx="4" fill="#EEEEFE" stroke="#0018F8" stroke-width="1"/>
+    <text x="188" y="84" text-anchor="middle" class="t-pill" fill="#0018F8">E00A</text>
+  </g>
+
+  <!-- =====================================================================
+       BOTTOM-CENTER LOWER: EXTERNAL REFURBISHMENT (ISOMETRIC FACILITY + TRUCK)
+       ===================================================================== -->
+  <g transform="translate(414, 568)">
+    <g transform="translate(0, 10)">
+      <use href="#iso-external-vendor"/>
+    </g>
+    <g transform="translate(124, 60) scale(0.75)">
+      <use href="#iso-rotable-orange"/>
+    </g>
+    <text x="160" y="42" class="t-title">External refurbishment</text>
+    <text x="160" y="60" class="t-sub">Rework project and vendor PO</text>
+    <rect x="160" y="70" width="56" height="20" rx="4" fill="#E8F5F3" stroke="#00534A" stroke-width="1"/>
+    <text x="188" y="84" text-anchor="middle" class="t-pill" fill="#00534A">E00A</text>
+  </g>
+
+  <!-- =====================================================================
+       LEFT RAIL: QA RELEASE + TRANSFER TO STOCK + REBUILT BLUE ROTABLE
+       ===================================================================== -->
+  <g transform="translate(48, 396)">
+    <rect x="0" y="0" width="232" height="76" rx="8" fill="#FFFFFF" stroke="#00534A" stroke-width="1.5"/>
+    <use href="#iso-doc-teal" x="14" y="22"/>
+    <g transform="translate(88, 38) scale(0.46)">
+      <use href="#iso-rotable-blue"/>
+    </g>
+    <text x="124" y="24" class="t-action">QA release</text>
+    <text x="124" y="40" class="t-doc">Transfer to stock</text>
+    <rect x="124" y="47" width="60" height="21" rx="4" fill="#E8F5F3" stroke="#00534A" stroke-width="1"/>
+    <text x="154" y="61" text-anchor="middle" class="t-pill" fill="#00534A">E00A</text>
+  </g>
+</svg>

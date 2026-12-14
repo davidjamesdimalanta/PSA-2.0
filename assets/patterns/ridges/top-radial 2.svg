@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1792" height="1008" viewBox="0 0 1792 1008" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect id="Radial opacity / Centre to outer edge" width="1792" height="1008" fill="url(#paint0_radial_0_20)"/>
+<defs>
+<radialGradient id="paint0_radial_0_20" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(896 504) scale(896 504)">
+<stop stop-color="white"/>
+<stop offset="0.4" stop-color="white" stop-opacity="0.95"/>
+<stop offset="0.75" stop-color="white" stop-opacity="0.35"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
